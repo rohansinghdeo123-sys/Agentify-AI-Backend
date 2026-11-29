@@ -3,17 +3,21 @@
 from __future__ import annotations
 
 import importlib.util
+from datetime import date
 import os
 from pathlib import Path
 import subprocess
 import sys
 
 import sqlalchemy as sa
+import pytest
 from alembic.migration import MigrationContext
 from alembic.operations import Operations
+from alembic.script import ScriptDirectory
 
 import models  # noqa: F401 - register the complete legacy schema
 from database import Base
+from scripts.migrate import _alembic_config
 
 
 HQ_TABLES = (
@@ -22,6 +26,8 @@ HQ_TABLES = (
     "agent_hq_schedules",
     "agent_hq_runs",
 )
+NOTES_TABLES = ("notes_study_days", "notes_study_events")
+HEAD = ScriptDirectory.from_config(_alembic_config()).get_current_head()
 
 
 MIGRATION_PATH = (
@@ -116,12 +122,13 @@ def test_migration_entrypoint_bootstraps_and_reopens_a_clean_database(tmp_path: 
         tables = set(inspector.get_table_names())
         assert {"user_progress", "content_chapters", "planning_learning_events"} <= tables
         assert set(HQ_TABLES) <= tables
+        assert set(NOTES_TABLES) <= tables
         columns = {
             item["name"] for item in inspector.get_columns("content_chapters")
         }
         assert "published_source_hash" in columns
         version = connection.execute(sa.text("SELECT version_num FROM alembic_version")).scalar_one()
-        assert version == "20261117_0020"
+        assert version == HEAD
 
 
 def test_deployment_commands_run_schema_entrypoint_before_server() -> None:
@@ -150,10 +157,11 @@ def test_migration_entrypoint_accepts_empty_local_database_url(tmp_path: Path) -
     engine = sa.create_engine(f"sqlite:///{(tmp_path / 'ai_educator.db').as_posix()}")
     with engine.connect() as connection:
         version = connection.execute(sa.text("SELECT version_num FROM alembic_version")).scalar_one()
-        assert version == "20261117_0020"
+        assert version == HEAD
 
 
-def test_migration_entrypoint_upgrades_an_unversioned_legacy_database(tmp_path: Path) -> None:
+@pytest.mark.parametrize("existing_notes", [False, True])
+def test_migration_entrypoint_upgrades_an_unversioned_legacy_database(tmp_path: Path, existing_notes: bool) -> None:
     root = Path(__file__).parents[1]
     database_path = tmp_path / "legacy-agentify.db"
     database_url = f"sqlite:///{database_path.as_posix()}"
@@ -162,6 +170,16 @@ def test_migration_entrypoint_upgrades_an_unversioned_legacy_database(tmp_path: 
     with legacy_engine.begin() as connection:
         for table_name in HQ_TABLES:
             Base.metadata.tables[table_name].drop(connection)
+        if existing_notes:
+            notes = Base.metadata.tables["notes_study_days"]
+            connection.execute(notes.insert().values(
+                id="saved-day", user_id="learner", curriculum_key="chemistry", unit_id="matter",
+                study_date=date(2026, 11, 29), lesson={"tasks": []},
+            ))
+            connection.execute(sa.text("DROP INDEX ix_notes_study_scope"))
+        else:
+            for table_name in NOTES_TABLES:
+                Base.metadata.tables[table_name].drop(connection)
         connection.execute(
             sa.text("ALTER TABLE content_chapters DROP COLUMN published_source_hash")
         )
@@ -182,7 +200,12 @@ def test_migration_entrypoint_upgrades_an_unversioned_legacy_database(tmp_path: 
 
     with legacy_engine.connect() as connection:
         inspector = sa.inspect(connection)
-        assert set(HQ_TABLES) <= set(inspector.get_table_names())
+        assert set(HQ_TABLES + NOTES_TABLES) <= set(inspector.get_table_names())
+        assert {index["name"] for index in inspector.get_indexes("notes_study_events")} == {
+            "ix_notes_study_scope", "ix_notes_study_activity",
+        }
+        if existing_notes:
+            assert connection.execute(sa.text("SELECT id FROM notes_study_days")).scalar_one() == "saved-day"
         assert any(
             item["name"] == "uq_agent_hq_run_request"
             and item["column_names"] == ["actor_uid", "request_id"]
@@ -193,4 +216,4 @@ def test_migration_entrypoint_upgrades_an_unversioned_legacy_database(tmp_path: 
         }
         assert "published_source_hash" in columns
         version = connection.execute(sa.text("SELECT version_num FROM alembic_version")).scalar_one()
-        assert version == "20261117_0020"
+        assert version == HEAD
