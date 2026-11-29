@@ -417,6 +417,9 @@ def advance_route(db, *, user_id, completed_unit_id, interaction_id, answers=Non
     if event is None:
         db.rollback()
         raise StudyRouteError('This assessment could not be mapped to the curriculum')
+    if len(unit.get('ncert_subtopics') or []) == 1:
+        from services.daily_notes_service import record_planning_check
+        record_planning_check(db, user_id, state.active_curriculum_key, unit, questions, correct, 'UTC')
     db.flush()
     fresh = _build_portfolio_from_state(db, state)
     refreshed_unit = _unit(_chapter(fresh, state), completed_unit_id)

@@ -17,7 +17,7 @@ from datetime import datetime
 from hashlib import sha256
 from pathlib import Path
 from statistics import median
-from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple
+from typing import Any, Dict, Iterable, List, Literal, Optional, Sequence, Tuple
 
 from pydantic import BaseModel, Field, ValidationError, field_validator, model_validator
 from sqlalchemy.orm import Session
@@ -129,6 +129,27 @@ STOPWORDS = {
 }
 
 
+class NoteCheckPayload(BaseModel):
+    evidence_kind: Literal["core", "application", "recall"]
+    question: str = Field(min_length=1, max_length=500)
+    answer: str = Field(min_length=1, max_length=1500)
+    accepted_answers: List[str] = Field(min_length=1, max_length=20)
+
+    @field_validator("question", "answer")
+    @classmethod
+    def require_text(cls, value: str) -> str:
+        if not value.strip():
+            raise ValueError("A reviewed check requires content")
+        return value.strip()
+
+    @field_validator("accepted_answers")
+    @classmethod
+    def require_answer_keys(cls, values: List[str]) -> List[str]:
+        if any(not value.strip() or len(value.strip()) > 250 for value in values):
+            raise ValueError("A reviewed check requires short, objective answer keys")
+        return list(dict.fromkeys(value.strip() for value in values))
+
+
 class ContentConceptPayload(BaseModel):
     concept_id: str = Field(min_length=2, max_length=140)
     title: str = Field(min_length=2, max_length=220)
@@ -152,6 +173,8 @@ class ContentConceptPayload(BaseModel):
     # here as aliases.  This is persisted inside ContentConcept.raw_json (no DB
     # schema change) so legacy bookmarks and saved plans remain resolvable.
     source_concept_ids: List[str] = Field(default_factory=list)
+    # Optional, editor-reviewed checks scoped to this exact concept.
+    note_checks: Optional[List[NoteCheckPayload]] = Field(default=None, max_length=30, exclude_if=lambda value: value is None)
 
     @field_validator("concept_id")
     @classmethod

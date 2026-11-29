@@ -1,0 +1,47 @@
+{
+  "1.8": [
+    ["In the mole formula n = m / M, which symbol stands for molar mass? Answer with the symbol.", ["M"], "M is the molar mass in grams per mole. Lowercase m is the measured mass."],
+    ["Using M(H₂O) = 18.02 g mol⁻¹, how many moles are in 9.010 g of water? Enter the number in mol.", ["0.5000", "0.500", "0.50", "0.5", ".5", "0.5 mol", "0.5000 mol"], "Use n = m / M. Dividing 9.010 g by 18.02 g mol⁻¹ gives 0.5000 mol."],
+    ["You have 0.50 mol of O₂ molecules. How many moles of O atoms does that contain? Enter the number in mol.", ["1", "1.0", "1.00", "1 mol", "1.0 mol"], "Each O₂ molecule contains two oxygen atoms. Multiply 0.50 mol by 2 to get 1.0 mol of O atoms."]
+  ],
+  "2.5.1": [
+    ["In λ = h / p, which symbol represents momentum?", ["p"], "The momentum is p. Planck’s constant is h and λ is the wavelength."],
+    ["A particle’s momentum doubles. What fraction of its original de Broglie wavelength remains? Enter a fraction or decimal.", ["1/2", "1 / 2", "0.5", ".5", "½"], "The wavelength is inversely proportional to momentum. Doubling p divides λ by two."],
+    ["Particles A and B have the same mass. A moves at three times B’s speed in the nonrelativistic range. What is λB / λA? Enter a number.", ["3", "3.0"], "At the same mass, p = mv, so A has three times B’s momentum and one-third of its wavelength."]
+  ],
+  "unit_ncert_class_11_chemistry_chapter_3_classification_of_elements_and_periodicity_in_properties_5cf5ab3a1e": [
+    ["How many covalent radii make up the internuclear distance of a homonuclear single bond? Enter a number.", ["2", "2.0"], "The covalent radius is half the internuclear distance of the identical, bonded atoms."],
+    ["A homonuclear single bond is 150 pm long. Give its covalent radius as a number in pm.", ["75", "75.0", "75 pm"], "The same radius is assigned to each atom. Half of 150 pm is 75 pm."],
+    ["An element’s covalent radius is 65 pm. What internuclear distance in pm corresponds to that radius in a homonuclear single bond?", ["130", "130.0", "130 pm"], "The internuclear distance is the sum of the two identical radii, 2 × 65 pm = 130 pm."]
+  ],
+  "unit_ncert_class_11_chemistry_chapter_4_chemical_bonding_and_molecular_structure_bdbc324725": [
+    ["In VSEPR, how many electron domains does one double bond count as? Enter a number.", ["1", "1.0"], "A multiple bond is one region of electron density for determining the basic electron-domain geometry."],
+    ["How many electron domains surround the carbon atom in O=C=O? Enter a number.", ["2", "2.0"], "Each C=O double bond counts as one domain. There are two bonding domains and zero lone pairs on carbon."],
+    ["In H₂O the oxygen has two bonds and two lone pairs. What is its molecular shape? Use ‘bent’ or ‘linear’.", ["bent", "Bent"], "The lone pairs count for electron-domain geometry. Only the atoms define the molecular shape. The two O–H bonds form a bent shape."]
+  ],
+  "unit_ncert_class_11_chemistry_chapter_5_thermodynamics_9cbe0ae807": [
+    ["Using the chemistry convention, is w positive or negative when work is done on the system?", ["positive", "Positive", "+"], "The system receives energy as work, so w is positive in ΔU = q + w."],
+    ["A gas releases 250 J as heat and receives 100 J of work. Give ΔU as a signed number in J.", ["-150", "-150.0", "-150 J"], "Heat leaves, q = −250 J. Work enters, w = +100 J. Their sum is −150 J."],
+    ["An adiabatic compression does 75 J of work on the gas. Give its ΔU as a signed number in J.", ["75", "+75", "75.0", "75 J", "+75 J"], "Adiabatic means q = 0. Compression does work on the gas, so ΔU = +75 J."]
+  ],
+  "unit_ncert_class_11_chemistry_chapter_6_equilibrium_5be83987b9": [
+    ["In the concentration expression for a reaction, what exponent is used for a species with stoichiometric coefficient 2? Enter a number.", ["2", "2.0"], "The stoichiometric coefficient is the exponent in the equilibrium expression."],
+    ["A ⇌ B has K = 4. Give the equilibrium constant for B ⇌ A as a decimal or fraction.", ["0.25", ".25", "1/4", "1 / 4", "¼"], "Reversing the reaction exchanges the numerator and denominator, so the new constant is 1/4."],
+    ["A ⇌ B has K = 3. Give the equilibrium constant for 2A ⇌ 2B at the same temperature.", ["9", "9.0"], "Doubling all coefficients squares the equilibrium constant. The new value is 3² = 9."]
+  ],
+  "unit_ncert_class_11_chemistry_chapter_7_redox_reactions_96eba327ff": [
+    ["Does oxidation raise or lower the oxidation number of the species being oxidised? Answer ‘raise’ or ‘lower’.", ["raise", "Raise", "raises", "increase"], "Oxidation is an increase in the oxidation number."],
+    ["In CaCO₃ → CaO + CO₂, give the oxidation number of carbon in both carbon-containing compounds as a single number.", ["+4", "4", "+4.0"], "Carbon is +4 in carbonate and in CO₂, so it has not undergone oxidation or reduction."],
+    ["In water, H is +1. What is the oxidation number of oxygen in H₂O? Enter a signed number.", ["-2", "-2.0"], "The sum for a neutral molecule is zero. The two H atoms contribute +2, so O is −2."]
+  ],
+  "unit_ncert_class_11_chemistry_chapter_8_organic_chemistry_some_basic_principles_and_techniques_1e06fb051d": [
+    ["For a TLC spot, which travelled distance is the denominator of R_f: the spot distance or the solvent-front distance? Answer ‘spot’ or ‘solvent front’.", ["solvent front", "Solvent front", "solvent-front"], "R_f is the spot distance divided by the solvent-front distance, both measured from the same starting line."],
+    ["On a TLC plate, the solvent front moves 8 cm and a spot moves 2 cm. Give the spot’s R_f as a decimal or fraction.", ["0.25", ".25", "1/4", "1 / 4", "¼"], "R_f = 2 cm / 8 cm = 0.25. The length units cancel."],
+    ["On a TLC plate, a spot has R_f = 0.60 and the solvent front travels 10 cm. Give the spot’s distance as a number in cm.", ["6", "6.0", "6 cm", "6.0 cm"], "Multiply R_f by the solvent-front distance. The spot travels 0.60 × 10 cm = 6 cm."]
+  ],
+  "unit_ncert_class_11_chemistry_chapter_9_hydrocarbons_d69d90b2ac": [
+    ["How many π bonds make up part of one carbon–carbon triple bond? Enter a number.", ["2", "2.0"], "One carbon–carbon triple bond consists of one σ bond and two π bonds."],
+    ["How many σ bonds in total are in ethyne, H–C≡C–H? Enter a number.", ["3", "3.0"], "The carbon–carbon triple bond contributes one σ bond. The two C–H bonds add two more."],
+    ["How many π bonds in total are in propyne, CH₃–C≡CH? Enter a number.", ["2", "2.0"], "The triple bond contributes two π bonds. The single bonds contribute no π bonds."]
+  ]
+}

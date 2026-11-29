@@ -3,9 +3,10 @@
 from __future__ import annotations
 
 import re
-from typing import Any, Dict, Optional
+from typing import Any, Dict, Literal, Optional
 
-from fastapi import APIRouter, Depends, HTTPException, Query, status
+from fastapi import APIRouter, Depends, HTTPException, Path, Query, status
+from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
 from app.request_models import (
@@ -371,6 +372,7 @@ def get_chapter_notes(
     content_version: Optional[str] = Query(None),
     planned: bool = Query(False),
     start_session: bool = Query(False),
+    study_timezone: Optional[str] = Query(None, max_length=64),
     db: Session = Depends(get_db),
     current_user: Dict[str, Any] = Depends(verify_firebase_user),
 ):
@@ -381,7 +383,8 @@ def get_chapter_notes(
                          subject=subject if isinstance(subject,str) else None,
                          class_level=class_level if isinstance(class_level,str) else None,
                          content_version=content_version if isinstance(content_version,str) else None,
-                         planned=planned is True, start_session=start_session is True)
+                         planned=planned is True, start_session=start_session is True,
+                         study_timezone=study_timezone if isinstance(study_timezone,str) else None)
     if mapped is not None:
         db.commit()
         return mapped
@@ -391,3 +394,31 @@ def get_chapter_notes(
     # or select one of several chapters by database insertion order.
     raise HTTPException(status_code=status.HTTP_404_NOT_FOUND,
                         detail="Chapter notes not found for the selected class and subject.")
+
+
+class DailyNotesEventRequest(BaseModel):
+    kind: Literal["time", "check", "read"]
+    skill_id: Optional[str] = Field(default=None, max_length=250)
+    item_id: Optional[str] = Field(default=None, pattern=r"^[0-9a-f]{64}$")
+    answer: Optional[str] = Field(default=None, max_length=250)
+    assisted: bool = False
+    seconds: int = Field(default=0, ge=0, le=20)
+
+
+@router.post("/notes/daily/{day_id}/events")
+def save_daily_notes_event(
+    request: DailyNotesEventRequest,
+    day_id: str = Path(pattern=r"^[0-9a-f]{64}$"),
+    db: Session = Depends(get_db),
+    current_user: Dict[str, Any] = Depends(verify_firebase_user),
+):
+    from services.daily_notes_service import record_daily_event
+
+    try:
+        result = record_daily_event(db, require_authenticated_user_id(current_user), day_id, **request.model_dump())
+        db.commit()
+    except LookupError as exc:
+        raise HTTPException(404, str(exc)) from exc
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
+    return result

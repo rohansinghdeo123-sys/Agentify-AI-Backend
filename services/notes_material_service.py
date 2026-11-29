@@ -3,6 +3,7 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+from functools import lru_cache
 from pathlib import Path
 from models import ContentConcept
 from services.notes_scope_service import identity, published_chapter
@@ -13,6 +14,23 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def digest(value):
     return hashlib.sha256(json.dumps(value,sort_keys=True,ensure_ascii=False,default=str).encode()).hexdigest()
+
+
+@lru_cache(maxsize=1)
+def _chemistry_checks():
+    return json.loads((ROOT / "data/notes/daily_chemistry_checks.json").read_text(encoding="utf-8"))
+
+
+def _reviewed_checks(curriculum, ids):
+    if str(curriculum["subject"]).casefold() != "chemistry" or len(ids) != 1:
+        return []
+    skill = ids[0]
+    return [
+        {"question": question, "answer": answer, "accepted_answers": accepted, "evidence_kind": kind}
+        for kind, (question, accepted, answer) in zip(
+            ("core", "application", "recall"), _chemistry_checks().get(skill, [])
+        )
+    ]
 
 
 def _sentences(text):
@@ -58,6 +76,7 @@ def _reviewed_sections(db, curriculum, unit, missing):
         sections.append({'id':'reviewed-ncert:'+page['id'],'title':page['title'],
             'text':'\n\n'.join(b['text'] for b in page['blocks']), 'blocks':page['blocks'],
             'questions':lesson['questions'] if page['page_number'] == len(lesson['pages']) else [],
+            'daily_checks':_reviewed_checks(curriculum, ids),
             'subtopic_ids':ids,'source_pages':_source_pages(old_unit,ids),'source_type':'NCERT',
             'teaching_format':'guided_lesson','source_document':{'title':curriculum['chapter_title'],'sha256':expected,'role':'NCERT'},
             'derivation':'reviewed_teacher_explanation'})
@@ -114,6 +133,7 @@ def ncert_sections(db, curriculum, unit, missing):
         if len(matched) != 1:
             continue
         concept = matched[0]
+        daily_checks = (concept.raw_json or {}).get('note_checks')
         blocks = []
         seen = set()
         def add(kind,text,level='essential'):
@@ -136,6 +156,7 @@ def ncert_sections(db, curriculum, unit, missing):
         if blocks:
             sections.append({'id':'ncert-concept:'+concept.concept_id,'title':concept.title,'text':'\n\n'.join(b['text'] for b in blocks),
                 'blocks':blocks,'source_type':'NCERT','subtopic_ids':[gap],
+                'daily_checks':[q for q in daily_checks if isinstance(q,dict)] if isinstance(daily_checks,list) else [],
                 'source_pages':concept.source_pages or [],
                 'teaching_format':'numerical' if any(b['kind']=='worked_example' for b in blocks) else 'concept',
                 'source_document':{'id':row.id,'title':row.chapter_name,'sha256':row.published_source_hash or row.source_hash,'role':'NCERT'},
@@ -152,6 +173,7 @@ def retrieve_material(db, curriculum, unit, requested_subtopic_ids=None):
     covered = {sid for section in sections for sid in section['subtopic_ids']}
     if not covered <= requested:
         raise ValueError('NCERT material crossed the requested subtopics')
-    fingerprint = digest({'requested': sorted(requested), 'sections': sections, 'unit': unit['id']})
+    teaching_sections = [{k: v for k, v in s.items() if k != 'daily_checks'} for s in sections]
+    fingerprint = digest({'requested': sorted(requested), 'sections': teaching_sections, 'unit': unit['id']})
     return {'curriculum': curriculum, 'unit': unit, 'sections': sections, 'conflicts': [],
             'missing_subtopics': sorted(requested - covered), 'source_fingerprint': fingerprint}

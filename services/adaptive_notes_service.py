@@ -159,7 +159,7 @@ def session_portion(pages, unit, *, start_page=0, session_minutes=None):
             'additional_practice_needed':end<len(pages)-1 or remaining < -1e-9}
 
 
-def notes_response(db, chapter_ref, topic_id, user_id, *, subject=None,class_level=None,content_version=None,planned=False,start_session=False):
+def notes_response(db, chapter_ref, topic_id, user_id, *, subject=None,class_level=None,content_version=None,planned=False,start_session=False,study_timezone=None):
     curriculum = resolve_notes_curriculum(db,chapter_ref,subject=subject,class_level=class_level)
     if not curriculum:
         return None
@@ -210,7 +210,12 @@ def notes_response(db, chapter_ref, topic_id, user_id, *, subject=None,class_lev
                 starts[unit['id']] = progress['saved_page']
                 state.runtime_json = runtime
     start = starts.get(unit['id'],progress['saved_page'])
+    daily = None
+    if study_timezone and payload['pages']:
+        from services.daily_notes_service import daily_notes
+        daily = daily_notes(db, user_id, material, payload['pages'], topic_id, allocation, study_timezone)
     return {**payload,**progress,'chapter':chapter,'topic_id':unit['id'],'topic_title':unit['title'],'requested_topic_id':topic_id,
+        'daily':daily,
         'study_session':session,'topic_read':bool(state and unit['id'] in (state.runtime_json or {}).get('read_unit_ids',[])),
         'estimated_minutes':dict(unit['estimated_minutes']),'subtopics':unit['ncert_subtopics'],
         'catalog_source':'published' if curriculum['source']['authority']=='approved_content_pipeline' else 'planning_manifest',

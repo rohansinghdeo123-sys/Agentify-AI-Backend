@@ -1138,3 +1138,35 @@ class StudentExamWeakness(Base):
 
     created_at = Column(DateTime, default=_utcnow_naive)
     updated_at = Column(DateTime, default=_utcnow_naive, onupdate=_utcnow_naive)
+
+
+class NotesStudyDay(Base):
+    __tablename__ = "notes_study_days"
+
+    id = Column(String(64), primary_key=True)
+    user_id = Column(String(128), nullable=False)
+    curriculum_key = Column(String, nullable=False)
+    unit_id = Column(String, nullable=False)
+    study_date = Column(Date, nullable=False)
+    lesson = Column(JSON, nullable=False)
+
+
+class NotesStudyEvent(Base):
+    __tablename__ = "notes_study_events"
+    __table_args__ = (
+        Index("ix_notes_study_scope", "user_id", "curriculum_key", "unit_id", "study_date"),
+        Index("ix_notes_study_activity", "user_id", "study_date"),
+    )
+
+    id = Column(String(64), primary_key=True)
+    user_id = Column(String(128), nullable=False)
+    curriculum_key = Column(String, nullable=False)
+    unit_id = Column(String, nullable=False)
+    skill_id = Column(String, nullable=False)
+    study_date = Column(Date, nullable=False)
+    kind = Column(String(16), nullable=False)
+    item_id = Column(String(64), nullable=False, default="")
+    correct = Column(Boolean)
+    assisted = Column(Boolean, nullable=False, default=False)
+    seconds = Column(Integer, nullable=False, default=0)
+    created_at = Column(DateTime, nullable=False, default=_utcnow_naive)

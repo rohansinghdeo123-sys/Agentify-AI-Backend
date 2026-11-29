@@ -14,6 +14,7 @@ from sqlalchemy.orm import Session
 from sqlalchemy.pool import StaticPool
 
 from app.security import verify_firebase_user
+from Logic.content_pipeline import NoteCheckPayload
 from database import Base, get_db
 from models import AdaptiveNoteLesson, AICoachProfile, ContentChapter, ContentConcept, TestHistory as History
 from routers.study import router as study_router
@@ -127,6 +128,31 @@ def _get(client,chapter,unit,**params):
         'class_level':chapter.class_level,**params})
     assert response.status_code==200,response.text
     return response.json()
+
+
+def test_daily_notes_use_approved_exact_skill_checks_for_future_subjects(future):
+    db, client, chapter, curriculum, concepts = future
+    unit = curriculum['units'][0]
+    skill = unit['ncert_subtopics'][0]['id']
+    source = concepts[skill]
+    question, answer = (
+        ('Enter the degree of a quadratic equation.', '2') if chapter.subject == 'Mathematics'
+        else ('Enter the quantity per unit time that defines velocity.', 'displacement')
+    )
+    check = NoteCheckPayload(evidence_kind='core', question=question, answer=source.definition, accepted_answers=[answer])
+    source.raw_json = {'note_checks': [check.model_dump()]}
+    db.commit()
+    data = _get(client, chapter, {**unit, 'id': skill}, study_timezone='Asia/Kolkata')
+    task = data['daily']['tasks'][0]
+    assert task['skill_id'] == skill
+    assert task['mode'] == 'new_to_it'
+    assert task['check']['kind'] == 'core'
+    receipt = client.post(f"/notes/daily/{data['daily']['id']}/events", json={
+        'kind': 'check', 'skill_id': skill, 'item_id': task['check']['id'],
+        'answer': source.raw_json['note_checks'][0]['accepted_answers'][0],
+    })
+    assert receipt.status_code == 200, receipt.text
+    assert receipt.json()['feedback']['correct'] is True
 
 
 def test_future_subject_every_topic_subtopic_and_all_nine_views_are_scoped(future):
