@@ -51,6 +51,7 @@ def unavailable_release_readiness(status: str = "database_unavailable") -> Dict[
             "digest": "",
             "restored_at": None,
         },
+        "graded_notes": {"ready": False, "covered_subtopics": 0, "expected_subtopics": 0},
     }
 
 
@@ -118,11 +119,32 @@ def _release_provenance(job: ContentIngestionJob | None) -> Dict[str, Any]:
     }
 
 
+def _graded_notes_readiness(chapters) -> Dict[str, Any]:
+    from services.notes_material_service import _chemistry_checks
+    from services.teacher_notes_service import teacher_curricula
+
+    source_hashes = {}
+    for row in chapters:
+        number = row.chapter_number
+        source_hash = (row.published_source_hash or row.source_hash or "").lower()
+        source_hashes[number] = None if number in source_hashes else source_hash
+    bank = _chemistry_checks()
+    expected = covered = 0
+    for curriculum in teacher_curricula():
+        source_matches = source_hashes.get(curriculum["chapter_number"]) == curriculum["source"]["sha256"].lower()
+        for unit in curriculum["units"]:
+            for skill in unit["ncert_subtopics"]:
+                expected += 1
+                if source_matches and len(bank.get(skill["id"], [])) == 3:
+                    covered += 1
+    return {"ready": bool(expected and covered == expected), "covered_subtopics": covered, "expected_subtopics": expected}
+
+
 def content_release_readiness(db: Session) -> Dict[str, Any]:
     """Return exact, content-free production inventory and release provenance."""
 
     chapter_rows = (
-        db.query(ContentChapter.id, ContentChapter.chapter_number)
+        db.query(ContentChapter.id, ContentChapter.chapter_number, ContentChapter.published_source_hash, ContentChapter.source_hash)
         .filter(
             func.lower(ContentChapter.board) == "ncert",
             func.lower(ContentChapter.class_level).in_(_CLASS_11_VALUES),
@@ -184,4 +206,5 @@ def content_release_readiness(db: Session) -> Dict[str, Any]:
         "expected": dict(RELEASE_EXPECTED_INVENTORY),
         "published": published,
         "release": release,
+        "graded_notes": _graded_notes_readiness(chapter_rows),
     }

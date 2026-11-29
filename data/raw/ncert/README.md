@@ -38,3 +38,19 @@ Pipeline rule:
 - Review validation report.
 - Approve or publish only after coverage is acceptable.
 - Study Lab retrieval uses only `approved` or `published` chapters from the pipeline.
+
+### Adaptive notes for new subjects
+
+Add `note_checks` to each concept in the reviewed concept JSON. Keep each check
+within that concept’s NCERT `source_pages`. Each set needs a distinct `core`
+check for the central idea, an `application` check in a different example, and
+a `recall` check for a later study day. Each item contains `evidence_kind`,
+`question`, `answer` (feedback explaining the result), and `accepted_answers`
+(short responses that are scientifically equivalent). Include the appropriate
+unit, notation and rounding variants in the answer keys.
+
+Verify `notes_modes_ready` in the validation report before approving an adaptive
+chapter. A chapter with a partial or invalid check bank is blocked at approval.
+Older chapters with no imported check bank can still serve full notes. Class XI
+Chemistry’s reviewed release includes a separate bank for its existing
+curriculum IDs.

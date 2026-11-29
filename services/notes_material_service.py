@@ -21,12 +21,10 @@ def _chemistry_checks():
     return json.loads((ROOT / "data/notes/daily_chemistry_checks.json").read_text(encoding="utf-8"))
 
 
-def _reviewed_checks(curriculum, ids):
-    if str(curriculum["subject"]).casefold() != "chemistry" or len(ids) != 1:
-        return []
-    skill = ids[0]
+def _reviewed_checks(skill, source_pages):
     return [
-        {"question": question, "answer": answer, "accepted_answers": accepted, "evidence_kind": kind}
+        {"question": question, "answer": answer, "accepted_answers": accepted, "evidence_kind": kind,
+         "source_section_ids": [skill], "source_pages": source_pages}
         for kind, (question, accepted, answer) in zip(
             ("core", "application", "recall"), _chemistry_checks().get(skill, [])
         )
@@ -68,15 +66,23 @@ def _reviewed_sections(db, curriculum, unit, missing):
         return []
     _verify_source(original['source']['path'],expected)
     lesson = _load_lesson(unit['id'])
+    pages = [page for page in lesson['pages'] if set(page['source_section_ids']) <= missing]
+    checks_by_page = {}
+    for skill in (subtopic['id'] for subtopic in old_unit['ncert_subtopics'] if subtopic['id'] in missing):
+        # Prefer a page devoted to this subtopic. Some sections share every
+        # teaching page, so use the tightest mapped page and retain exact skill
+        # attribution on the questions and their own NCERT page range.
+        page = min((page for page in pages if skill in page['source_section_ids']),
+                   key=lambda page: len(page['source_section_ids']), default=None)
+        if page:
+            checks_by_page.setdefault(page['id'], []).extend(_reviewed_checks(skill, _source_pages(old_unit,[skill])))
     sections = []
-    for page in lesson['pages']:
+    for page in pages:
         ids = page['source_section_ids']
-        if not set(ids) <= missing:
-            continue
         sections.append({'id':'reviewed-ncert:'+page['id'],'title':page['title'],
             'text':'\n\n'.join(b['text'] for b in page['blocks']), 'blocks':page['blocks'],
             'questions':lesson['questions'] if page['page_number'] == len(lesson['pages']) else [],
-            'daily_checks':_reviewed_checks(curriculum, ids),
+            'daily_checks':checks_by_page.get(page['id'], []),
             'subtopic_ids':ids,'source_pages':_source_pages(old_unit,ids),'source_type':'NCERT',
             'teaching_format':'guided_lesson','source_document':{'title':curriculum['chapter_title'],'sha256':expected,'role':'NCERT'},
             'derivation':'reviewed_teacher_explanation'})

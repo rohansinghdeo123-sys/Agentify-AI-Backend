@@ -12,9 +12,10 @@ from database import Base, get_db
 from models import NotesStudyEvent, TestHistory as AssessmentHistory
 from routers.study import router
 from services import daily_notes_service as daily
-from services.adaptive_notes_service import notes_response
+from services.content_release_readiness import content_release_readiness
 from services.notes_material_service import _chemistry_checks, retrieve_material
 from services.teacher_notes_service import teacher_curricula
+from scripts.audit_notes_endpoints import _restore_sources
 
 
 @pytest.fixture
@@ -98,22 +99,54 @@ def test_chemistry_daily_modes_follow_scored_evidence_through_day_30(workspace):
                        json={"kind": "time", "seconds": 20}).status_code == 404
 
 
-def test_daily_cards_cover_reviewed_chemistry_scopes(workspace):
-    db, _, _ = workspace
-    graded_skills = set()
+def test_every_released_chemistry_subtopic_reaches_all_three_modes(workspace):
+    db, client, clock = workspace
+    _restore_sources(db)
+    assert content_release_readiness(db)["graded_notes"] == {
+        "ready": True, "covered_subtopics": 129, "expected_subtopics": 129,
+    }
+    covered_skills = set()
+    stages = [("new_to_it", "core"), ("know_the_basics", "application"),
+              ("know_the_basics", "recall"), ("mostly_confident", None)]
     for chapter in teacher_curricula():
         for unit in chapter["units"]:
             material = retrieve_material(db, chapter, unit)
+            assert not material["missing_subtopics"], unit["id"]
             for skill in unit["ncert_subtopics"]:
-                grades = [item for item in daily._checks(material["sections"], skill["id"]) if item["accepted"]]
-                if grades:
-                    graded_skills.add(skill["id"])
-                    assert {item["kind"] for item in grades} == {"core", "application", "recall"}
-            reader = notes_response(db, chapter["chapter_slug"], unit["id"], "audit", subject="Chemistry",
-                                    class_level="Class 11", study_timezone="Asia/Kolkata")
-            assert reader["daily"]["tasks"][0]["blocks"] or reader["daily"]["tasks"][0]["page_id"]
-            assert reader["daily"]["tasks"][0]["mode"] == "new_to_it"
-    assert graded_skills == set(_chemistry_checks())
+                sid = skill["id"]
+                covered_skills.add(sid)
+                bank = {item["kind"]: item for item in daily._checks(material["sections"], sid) if item["accepted"]}
+                assert set(bank) == {"core", "application", "recall"}, sid
+                assert len({item["id"] for item in bank.values()}) == 3, sid
+                assert all(item["source_pages"] and item["answer"].strip() for item in bank.values()), sid
+                previous_version = None
+                for day, (mode, kind) in enumerate(stages, 1):
+                    clock["day"] = date(2026, 11, day)
+                    response = client.get(f'/notes/{chapter["chapter_slug"]}', params={
+                        "topic_id": sid, "class_level": chapter["class_level"], "subject": chapter["subject"],
+                        "study_timezone": "Asia/Kolkata",
+                    })
+                    assert response.status_code == 200, (sid, response.text)
+                    notes = response.json()
+                    assert not previous_version or notes["content_version"] == previous_version, sid
+                    previous_version = notes["content_version"]
+                    plan = notes["daily"]
+                    assert [task["skill_id"] for task in plan["tasks"]] == [sid]
+                    task = plan["tasks"][0]
+                    assert task["mode"] == mode, (sid, day, task["mode"])
+                    assert task["blocks"] or task["page_id"], sid
+                    if not kind:
+                        continue
+                    item = task["check"]
+                    assert item["kind"] == kind and item["id"] == bank[kind]["id"], (sid, day, item)
+                    assert {"answer", "accepted", "accepted_answers"}.isdisjoint(item)
+                    result = client.post(f'/notes/daily/{plan["id"]}/events', json={
+                        "kind": "check", "skill_id": sid, "item_id": item["id"], "answer": bank[kind]["accepted"][0],
+                    })
+                    assert result.status_code == 200 and result.json()["feedback"]["correct"] is True, (sid, result.text)
+    assert covered_skills == set(_chemistry_checks())
+    assert len(covered_skills) == 129
+    assert db.query(NotesStudyEvent).filter(NotesStudyEvent.correct.is_(True)).count() == 387
 
 
 def test_delayed_recall_ignores_same_day_and_two_misses_restore_scaffolding():
@@ -139,3 +172,14 @@ def test_study_day_uses_timezone_and_falls_back_safely():
     now = datetime(2026, 11, 29, 20, tzinfo=timezone.utc)
     assert daily.study_date("Asia/Kolkata", now) == date(2026, 11, 30)
     assert daily.study_date("invalid/timezone", now) == now.date()
+
+
+def test_self_checks_cannot_shift_the_due_date_of_an_earned_recall():
+    day = date(2026, 11, 4)
+    events = [
+        NotesStudyEvent(kind="core", item_id="one", study_date=day, correct=True),
+        NotesStudyEvent(kind="application", item_id="two", study_date=day, correct=True),
+        NotesStudyEvent(kind="recall", item_id="three", study_date=day + timedelta(days=1), correct=True),
+        NotesStudyEvent(kind="self_check", item_id="four", study_date=day + timedelta(days=3)),
+    ]
+    assert daily.progress(events)[:2] == ("mostly_confident", day + timedelta(days=4))

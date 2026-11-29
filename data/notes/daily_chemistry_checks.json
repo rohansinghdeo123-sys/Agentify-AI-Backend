@@ -1,47 +1,647 @@
 {
+  "intro.development_of_chemistry": [
+    ["Which branch of science studies the composition, structure, properties and reactions of substances?",["chemistry","Chemistry"],"Chemistry explains what substances contain, how they are arranged and how they change."],
+    ["In ancient pottery, firing turns soft shaped clay into a harder material. Which is the treatment that changes the clay: shaping or firing?",["firing","Firing"],"Firing uses heat to change the material. Shaping determines its form before firing."],
+    ["When a craft worker compared different ores to obtain a metal, which result addresses composition: what the ore contains or how round it looks? Answer contains or shape.",["contains","Contains"],"Composition describes what a substance contains. Empirical crafts provided observations that chemistry could explain systematically."]
+  ],
+  "1.1": [
+    ["What agricultural products supply nutrients to crops? Give the general term.",["fertilisers","fertilizers","fertiliser","fertilizer"],"Fertilisers supply plant nutrients and are one application of chemistry to food production."],
+    ["Which property guides the choice of a material for an optical fibre: its interaction with light or its interaction with sound? Answer light or sound.",["light","Light"],"Optical fibres transmit light, so optical behaviour is relevant."],
+    ["Which environmental layer motivated the replacement of ozone-depleting CFC refrigerants? Give the layer’s name.",["ozone layer","Ozone layer","the ozone layer"],"The ozone layer was being depleted by CFCs. Chemistry helped identify alternatives."]
+  ],
+  "1.2": [
+    ["Matter occupies space and has which measurable quantity: mass or colour?",["mass","Mass"],"Matter occupies space and has mass, including matter that is difficult to see."],
+    ["A sealed ball becomes heavier when air is pumped into it. Which quantity did the added air increase? Answer mass or temperature.",["mass","Mass"],"Added air adds matter and therefore mass to the ball."],
+    ["An inverted empty-looking cup traps air and keeps water out. Which property of matter does this demonstrate directly: occupying space or having colour? Answer space or colour.",["space","Space","occupying space"],"The trapped air already occupies volume in the cup."]
+  ],
+  "1.2.1": [
+    ["Which state has a definite volume but takes the shape of its container: solid, liquid or gas?",["liquid","Liquid"],"A liquid has a definite volume and can flow to take the container’s shape."],
+    ["A sample occupies all the space in a closed container and expands when released into a bigger one. What state is it in?",["gas","Gas"],"A gas has no fixed volume and spreads through the available space."],
+    ["Pure water becomes ice. Has the number of elements in each water molecule changed? Answer yes or no.",["no","No"],"Freezing changes the state and arrangement of particles. Water molecules remain H₂O."]
+  ],
+  "1.2.2": [
+    ["What is a mixture with uniform composition throughout called? Enter the term homogeneous or heterogeneous.",["homogeneous","Homogeneous","homogeneous mixture"],"Uniform composition is the defining feature of a homogeneous mixture."],
+    ["A sample contains visibly separate layers of oil and water. Is it homogeneous or heterogeneous?",["heterogeneous","Heterogeneous","heterogeneous mixture"],"The composition varies from the oil layer to the water layer."],
+    ["Is H₂O an element or a compound?",["compound","Compound","a compound"],"Hydrogen and oxygen are combined chemically in a definite composition in H₂O."]
+  ],
+  "1.3": [
+    ["A physical measurement states a number and what else?",["unit","Unit","a unit"],"A unit gives an agreed standard for interpreting the numerical value."],
+    ["Which report can someone reproduce with a measuring cylinder: ‘a little water’ or ‘6.0 mL of water’? Enter 6.0 mL or a little.",["6.0 mL","6 mL"],"A stated volume and unit make the quantity reproducible."],
+    ["Which measurement is a volume: 8 cm³ or 8 cm? Enter the volume.",["8 cm³","8 cm^3"],"Cubic centimetres measure volume. Centimetres measure length."]
+  ],
+  "1.3.1": [
+    ["Can a physical property be measured without changing the chemical identity? Answer yes or no.",["yes","Yes"],"A physical property can be measured without forming a different substance."],
+    ["Iron forms rust. Is the tendency to rust a physical or chemical property?",["chemical","Chemical","chemical property"],"Rusting forms new substances, so it illustrates a chemical property."],
+    ["Is the boiling point of pure ethanol a physical or chemical property?",["physical","Physical","physical property"],"Boiling changes the state without changing the chemical identity of pure ethanol."]
+  ],
+  "1.3.2": [
+    ["In the measurement 6.0 cm, what is the unit symbol?",["cm"],"The number is 6.0. The unit cm is centimetre."],
+    ["Two recorded lengths are 2 cm and 2 m. Which is longer? Enter the reading.",["2 m"],"Two metres equal 200 centimetres, which is greater than two centimetres."],
+    ["A lab book records only ‘6.0’ for the length of a sample. What needs to be added: a unit or another decimal place?",["unit","a unit","Unit"],"A unit makes it possible to tell what amount of length the number represents."]
+  ],
+  "1.3.3": [
+    ["What is the SI base-unit symbol for mass?",["kg"],"The kilogram is the SI base unit of mass."],
+    ["Convert 3 km to metres. Enter the number in m.",["3000","3000 m","3,000"],"Kilo means 10³, so 3 km = 3,000 m."],
+    ["Convert 4 mm to metres. Enter the number in m.",["0.004",".004","0.004 m","4e-3","4 × 10⁻³"],"Milli means 10⁻³, so 4 mm = 0.004 m."]
+  ],
+  "1.3.4": [
+    ["Which is the gravitational force on an object: mass or weight?",["weight","Weight"],"Weight is the gravitational force on the mass."],
+    ["The same sample is brought to a place with weaker gravity. Which is smaller there: its mass or its weight?",["weight","Weight"],"The amount of matter stays the same. Its weight is smaller because gravity is weaker."],
+    ["A sample is moved between places without losing matter. Which quantity stays constant even if gravity changes?",["mass","Mass"],"Mass is independent of the local gravitational field."]
+  ],
+  "1.3.5": [
+    ["What is the SI derived unit of volume? Enter its symbol.",["m³","m^3","m3"],"A cubic metre is the volume of a cube with sides of one metre."],
+    ["Convert 1.50 L to millilitres. Enter the number in mL.",["1500","1500 mL","1,500"],"One litre equals 1,000 mL."],
+    ["A sample occupies 25 cm³. Give the same volume as a number in mL.",["25","25 mL"],"One cubic centimetre is exactly one millilitre."]
+  ],
+  "1.3.6": [
+    ["For density ρ = m / V, which quantity is in the denominator: mass or volume?",["volume","Volume"],"Density is mass per unit volume."],
+    ["A 24 g sample occupies 8 cm³. Enter the density as a number in g cm⁻³.",["3","3 g cm⁻³","3 g/cm³","3 g/cm^3"],"Divide mass by volume: 24 ÷ 8 = 3 g cm⁻³."],
+    ["Two objects have the same volume. A has a mass of 12 g and B has a mass of 20 g. Which is denser? Enter A or B.",["B","b"],"At the same volume, the larger mass gives the greater density."]
+  ],
+  "1.3.7": [
+    ["What is the SI symbol for the kelvin?",["K"],"The unit symbol is K, written without a degree sign."],
+    ["Convert 27 °C to kelvin. Enter the number in K.",["300.15","300.15 K"],"Add 273.15 to the Celsius temperature: 27 + 273.15 = 300.15 K."],
+    ["At 300.15 K, what is the temperature in °C? Enter the number.",["27","27 °C","27 C"],"Subtract 273.15 from the temperature in kelvin."]
+  ],
+  "1.4": [
+    ["Does a measured value generally come with uncertainty? Answer yes or no.",["yes","Yes"],"Measurements are limited by the instrument and method."],
+    ["A display resolves 0.1 g. Does it directly resolve changes of 0.01 g? Answer yes or no.",["no","No"],"A change of 0.01 g is smaller than one displayed increment of 0.1 g."],
+    ["Several measurements are tightly grouped. What does this demonstrate directly: precision or accuracy?",["precision","Precision"],"Precision concerns agreement among repeated measurements. Accuracy requires comparison with a reference."]
+  ],
+  "1.4.1": [
+    ["In 1.6 × 10⁻⁴, what is the exponent of 10? Enter the signed number.",["-4"],"The exponent is −4. It means divide by 10⁴."],
+    ["Write 0.00035 in scientific notation. Enter the exponent only.",["-4"],"0.00035 = 3.5 × 10⁻⁴, with a coefficient between 1 and 10."],
+    ["For 7.2 × 10³, enter the ordinary decimal value.",["7200","7,200"],"Multiplying by 10³ moves the decimal point three places to the right."]
+  ],
+  "1.4.2": [
+    ["How many significant figures are in 0.200 g?",["3","three","Three"],"Leading zeros locate the decimal point. The two recorded zeros after 2 are significant."],
+    ["Round 3.786 to three significant figures. Enter the rounded number.",["3.79"],"The fourth significant digit is 6, so round up the third digit."],
+    ["What is 2.5 × 3.42 to the appropriate number of significant figures? Enter the number.",["8.6"],"The product is 8.55, rounded to the two significant figures of the least precise factor."]
+  ],
+  "1.4.3": [
+    ["When converting cm to m by multiplication, should cm be in the numerator or denominator of the conversion factor?",["denominator","Denominator"],"Put the starting unit in the denominator so it cancels with the original unit."],
+    ["Convert 200 cm to metres. Enter the number in m.",["2","2 m"],"200 cm × (1 m / 100 cm) = 2 m."],
+    ["Convert 2 L to cubic metres. Enter the number in m³.",["0.002",".002","0.002 m³","2e-3","2 × 10⁻³"],"Since 1 L = 10⁻³ m³, 2 L = 0.002 m³."]
+  ],
+  "1.5": [
+    ["The laws of chemical combination are based on measurements made during chemical changes. Are gas volumes or gas colours used by the law of combining gaseous volumes?",["gas volumes","volumes","volume","Volumes"],"The law compares gas volumes measured under the same temperature and pressure."],
+    ["Two pure samples of a compound have the same elemental mass ratio. Is this evidence of definite proportions or multiple proportions? Answer definite or multiple.",["definite","Definite","definite proportions"],"The observation compares samples of the same pure compound."],
+    ["A sealed vessel contains 40 g of reactants before a reaction. What does conservation predict for the total mass in grams afterward?",["40","40 g"],"The combined mass of everything in the closed vessel remains 40 g."]
+  ],
+  "1.5.1": [
+    ["Which quantity is conserved in an ordinary reaction in a closed system: total mass or gas volume?",["mass","Mass","total mass"],"Conservation of mass applies to the total mass of the system."],
+    ["In a closed vessel, 12 g of A reacts completely with 8 g of B to give one product. Enter the product mass in g.",["20","20 g"],"With no other products or escaping matter, the product has mass 12 + 8 = 20 g."],
+    ["A reaction in an open flask produces gas and the flask’s measured mass falls. What left the measured system: gas or massless energy? Answer gas or energy.",["gas","Gas"],"Escaping gas carries mass beyond the boundary of the measured system."]
+  ],
+  "1.5.2": [
+    ["For a given pure compound, do its constituent elements combine in a fixed or variable ratio by mass?",["fixed","Fixed","fixed ratio"],"The law of definite proportions assigns the same elemental mass ratio to every pure sample of the compound."],
+    ["A pure water sample contains 16 g oxygen per 2 g hydrogen. How many grams of oxygen combine with 1 g hydrogen in pure water?",["8","8 g"],"Halving each mass preserves the ratio: 8 g oxygen per 1 g hydrogen."],
+    ["Pure water samples from two places give different hydrogen-to-oxygen mass ratios. Can both measured ratios be correct for pure water under this law? Answer yes or no.",["no","No"],"The ratio by mass is fixed for pure water. A discrepancy requires checking purity or measurement."]
+  ],
+  "1.5.3": [
+    ["For a fixed mass of one element, are the masses of the other element in two compounds related by a small whole-number ratio? Answer yes or no.",["yes","Yes"],"This is the law of multiple proportions for two elements forming more than one compound."],
+    ["With the same hydrogen mass, water contains 16 g oxygen and hydrogen peroxide contains 32 g oxygen. Enter their simplified oxygen-mass ratio as water:peroxide.",["1:2","1 : 2","1/2"],"Combine the same mass of hydrogen with each oxygen mass, then simplify 16:32 to 1:2."],
+    ["For a fixed carbon mass, CO₂ contains how many times the oxygen mass of CO? Enter the number.",["2","two","Two"],"For each carbon atom, CO₂ has two oxygen atoms while CO has one."]
+  ],
+  "1.5.4": [
+    ["When comparing combining gaseous volumes under this law, must pressure match as well as temperature? Answer yes or no.",["yes","Yes"],"Gas volumes are compared at the same temperature and pressure."],
+    ["At the same temperature and pressure, 2 volumes H₂ react with 1 volume O₂. How many volumes of O₂ are needed for 6 volumes of H₂?",["3","3 volumes"],"Scale the 2:1 volume ratio by three."],
+    ["Which is directly related by small whole-number ratios in Gay-Lussac’s combining-volumes law: gas volume or liquid volume?",["gas volume","Gas volume","gas"],"The law concerns volumes of reacting gaseous substances and gaseous products at matched conditions."]
+  ],
+  "1.5.5": [
+    ["At the same pressure and temperature, equal volumes of gases contain equal numbers of what? Answer molecules or grams.",["molecules","Molecules"],"Avogadro’s law compares the number of molecules for equal volumes under the same conditions."],
+    ["At fixed temperature and pressure, the amount of a gas triples. How many times larger is its volume?",["3","three","Three"],"Volume is proportional to amount in moles at fixed temperature and pressure."],
+    ["Equal volumes of He and O₂ at the same temperature and pressure are compared. Which sample contains more atoms? Enter the formula.",["O₂","O2"],"The entity counts are equal, but each O₂ molecule contains two atoms while each He entity is one atom."]
+  ],
+  "1.6": [
+    ["In Dalton’s model, are atoms rearranged or destroyed in a chemical reaction?",["rearranged","Rearranged"],"Dalton’s theory explains chemical reactions as rearrangements of atoms."],
+    ["Two compounds contain two types of atoms in ratios 1:1 and 1:2. Are both consistent with Dalton’s small whole-number postulate? Answer yes or no.",["yes","Yes"],"Different compounds of the same elements can contain different simple whole-number combinations of atoms."],
+    ["Which evidence requires revising Dalton’s claim that all atoms of an element have the same mass: isotopes or compounds?",["isotopes","Isotopes"],"Isotopes of an element can have different masses while sharing the same atomic number."]
+  ],
+  "1.7": [
+    ["Which unit commonly expresses the mass of an atom or molecule: u or mol?",["u"],"The unified atomic mass unit u expresses atomic-scale masses."],
+    ["An atom has mass 12 u and a molecule has mass 24 u. How many times as large is the molecule’s mass?",["2","two","Two"],"Both masses use the same unit, so their ratio is 24 ÷ 12 = 2."],
+    ["Does the mass of one water molecule in u describe a single molecule or a mole? Answer molecule or mole.",["molecule","a molecule","single molecule"],"The value in u describes an individual molecule. Molar mass uses mass per mole."]
+  ],
+  "1.7.1": [
+    ["One atomic mass unit is what fraction of the mass of a carbon-12 atom? Enter a fraction.",["1/12","1 / 12"],"The unified atomic mass unit is defined as one-twelfth of the carbon-12 atom’s mass."],
+    ["If the reference carbon-12 atom is assigned 12 u, what is the mass of half of that reference mass, in u?",["6","6 u"],"Half of 12 u is 6 u."],
+    ["Which isotope defines the unified atomic mass unit: carbon-12 or carbon-13? Enter 12 or 13.",["12","carbon-12","C-12"],"One atom of carbon-12 has an assigned mass of exactly 12 u."]
+  ],
+  "1.7.2": [
+    ["Is the average atomic mass of an element with multiple isotopes a simple or abundance-weighted average? Answer simple or weighted.",["weighted","Weighted","abundance-weighted"],"Each isotope’s mass is weighted by its fractional natural abundance."],
+    ["Two isotopes have masses 10 u and 12 u, with abundances 75% and 25%. Enter their average atomic mass in u.",["10.5","10.5 u"],"Use 0.75 × 10 u + 0.25 × 12 u = 10.5 u."],
+    ["For two isotopes of masses 20 u and 22 u, an average of 20.2 u is closer to which isotope mass? Enter the number in u.",["20","20 u"],"The weighted average lies closer to the mass of the more abundant isotope."]
+  ],
+  "1.7.3": [
+    ["Which part of a molecular formula tells how many atoms of an element it contains: the subscript or the element’s mass? Answer subscript or mass.",["subscript","Subscript"],"A subscript counts atoms of the element in the molecule."],
+    ["Use C = 12 u and H = 1 u. Enter the molecular mass of CH₄ in u.",["16","16 u"],"CH₄ contains one carbon and four hydrogen atoms, so the mass is 12 + 4(1) = 16 u."],
+    ["Use H = 1 u and O = 16 u. What is the difference, in u, between the molecular masses of H₂O₂ and H₂O?",["16","16 u"],"H₂O₂ has one additional oxygen atom, adding 16 u."]
+  ],
+  "1.7.4": [
+    ["For an ionic solid such as NaCl, is the sum of atomic masses in its simplest formula called formula mass or molecular mass?",["formula mass","Formula mass","formula"],"The formula describes a ratio of ions in the lattice, so we use formula mass."],
+    ["Use Na = 23 u and Cl = 35.5 u. Enter the formula mass of NaCl in u.",["58.5","58.5 u"],"NaCl contains one Na and one Cl per formula unit: 23 + 35.5 = 58.5 u."],
+    ["Use Ca = 40 u and Cl = 35.5 u. Give the formula mass of CaCl₂ in u.",["111","111 u"],"One Ca and two Cl contribute 40 + 2(35.5) = 111 u."]
+  ],
   "1.8": [
-    ["In the mole formula n = m / M, which symbol stands for molar mass? Answer with the symbol.", ["M"], "M is the molar mass in grams per mole. Lowercase m is the measured mass."],
-    ["Using M(H₂O) = 18.02 g mol⁻¹, how many moles are in 9.010 g of water? Enter the number in mol.", ["0.5000", "0.500", "0.50", "0.5", ".5", "0.5 mol", "0.5000 mol"], "Use n = m / M. Dividing 9.010 g by 18.02 g mol⁻¹ gives 0.5000 mol."],
-    ["You have 0.50 mol of O₂ molecules. How many moles of O atoms does that contain? Enter the number in mol.", ["1", "1.0", "1.00", "1 mol", "1.0 mol"], "Each O₂ molecule contains two oxygen atoms. Multiply 0.50 mol by 2 to get 1.0 mol of O atoms."]
+    ["In the mole formula n = m / M, which symbol stands for molar mass? Answer with the symbol.",["M"],"M is the molar mass in grams per mole. Lowercase m is the measured mass."],
+    ["Using M(H₂O) = 18.02 g mol⁻¹, how many moles are in 9.010 g of water? Enter the number in mol.",["0.5000","0.500","0.50","0.5",".5","0.5 mol","0.5000 mol"],"Use n = m / M. Dividing 9.010 g by 18.02 g mol⁻¹ gives 0.5000 mol."],
+    ["You have 0.50 mol of O₂ molecules. How many moles of O atoms does that contain? Enter the number in mol.",["1","1.0","1.00","1 mol","1.0 mol"],"Each O₂ molecule contains two oxygen atoms. Multiply 0.50 mol by 2 to get 1.0 mol of O atoms."]
+  ],
+  "1.9": [
+    ["To find an element’s mass percentage, divide its mass contribution by which mass: the element’s own mass or the total compound mass? Answer element or compound.",["compound","Compound","total compound mass"],"The denominator is the mass of the whole compound."],
+    ["A pure 20 g sample has 5 g of one element. Enter that element’s mass percentage.",["25","25%","25 %"],"(5 g / 20 g) × 100 = 25%."],
+    ["A compound contains only two elements. One contributes 60% of the mass. Enter the other element’s mass percentage.",["40","40%","40 %"],"The mass percentages of all elements in the compound add to 100%."]
+  ],
+  "1.9.1": [
+    ["Which formula gives the simplest whole-number ratio of atoms: empirical or molecular?",["empirical","Empirical","empirical formula"],"An empirical formula gives the simplest ratio rather than the actual atom count per molecule."],
+    ["A molecular formula is C₆H₁₂O₆. Enter its empirical formula.",["CH₂O","CH2O"],"Divide all subscripts by six to obtain CH₂O."],
+    ["An empirical formula has mass 30 g mol⁻¹ and the molar mass is 60 g mol⁻¹. By what factor must its subscripts be multiplied?",["2","two","Two"],"The multiplier is the molecular molar mass divided by the empirical-formula molar mass: 60 ÷ 30 = 2."]
+  ],
+  "1.10": [
+    ["A balanced equation’s coefficients give ratios of amounts in moles or grams. Which one?",["moles","Moles","mol"],"The coefficients show relative entity counts or mole amounts."],
+    ["For CH₄ + 2O₂ → CO₂ + 2H₂O, how many moles of H₂O form from 3 mol CH₄ with excess oxygen?",["6","6 mol"],"The equation gives two moles of water for each mole of methane."],
+    ["In 2H₂ + O₂ → 2H₂O, the starting amounts are 2 mol H₂ and 1 mol O₂. How much H₂ remains after complete reaction? Enter the amount in mol.",["0","0 mol","none"],"The 2:1 starting amounts match the balanced reaction, leaving no H₂."]
+  ],
+  "1.10.box.balancing": [
+    ["Which may be adjusted to balance an equation without changing the substances: coefficients or subscripts?",["coefficients","Coefficients"],"Coefficients change the number of units. Changing a subscript changes a chemical formula."],
+    ["Balance 2H₂ + O₂ → ? H₂O. What coefficient replaces the question mark?",["2","two","Two"],"Two H₂O match both the four H atoms and two O atoms on the left."],
+    ["Balance P₄ + ? O₂ → P₄O₁₀. Enter the required coefficient of O₂.",["5","five","Five"],"Five O₂ molecules supply the ten oxygen atoms in P₄O₁₀."]
+  ],
+  "1.10.1": [
+    ["What is the reactant that is consumed first and sets the maximum product amount called?",["limiting reagent","limiting reactant","Limiting reagent","Limiting reactant"],"The limiting reagent runs out first according to the mole ratios of the reaction."],
+    ["For 2H₂ + O₂ → 2H₂O, which is limiting if there are 2 mol H₂ and 2 mol O₂? Enter the formula.",["H₂","H2"],"Two moles of H₂ require only one mole of O₂, so H₂ runs out first."],
+    ["For N₂ + 3H₂ → 2NH₃, which is limiting if there are 1 mol N₂ and 2 mol H₂? Enter the formula.",["H₂","H2"],"One mole of N₂ requires three moles of H₂. Only two moles of H₂ are available."]
+  ],
+  "1.10.2": [
+    ["Molarity is moles of solute per litre of which: solvent or solution?",["solution","Solution"],"Molarity uses the final volume of the solution."],
+    ["A solution contains 0.10 mol solute in 250 mL. Enter its molarity as a number in mol L⁻¹.",["0.40","0.4",".4","0.40 M","0.4 M"],"250 mL = 0.250 L. Dividing 0.10 mol by 0.250 L gives 0.40 mol L⁻¹."],
+    ["A stock solution is diluted by adding solvent only. Which is unchanged: solute moles or solution volume? Answer moles or volume.",["moles","Moles","solute moles"],"Dilution adds solvent and changes volume while keeping the amount of solute fixed."]
+  ],
+  "2.1": [
+    ["Which subatomic particle carries negative charge?",["electron","Electron","an electron"],"Electrons carry negative charge. Protons are positive and neutrons are neutral."],
+    ["A beam in an electric field bends toward a positive plate. What sign of charge does it carry?",["negative","Negative","-"],"Opposite charges attract. The deflection toward the positive plate indicates a negative beam."],
+    ["A neutral constituent of an atom has a mass comparable to a proton’s. Name it.",["neutron","Neutron","a neutron"],"A neutron is electrically neutral and has a mass close to a proton’s."]
+  ],
+  "2.1.1": [
+    ["Cathode rays travel from which electrode: cathode or anode?",["cathode","Cathode","the cathode"],"Cathode rays originate at the cathode in a discharge tube."],
+    ["The same cathode-ray properties are observed with different gases. Do the particles appear universal or specific to one gas?",["universal","Universal"],"The same behaviour across gases supports electrons as constituents of different kinds of matter."],
+    ["Which plate attracts a cathode-ray beam: positive or negative?",["positive","Positive","+"],"Cathode rays are negatively charged electrons and are attracted to a positive plate."]
+  ],
+  "2.1.2": [
+    ["What ratio did Thomson determine for the electron? Answer charge-to-mass or mass-to-charge.",["charge-to-mass","charge to mass","e/m","charge-to-mass ratio"],"Thomson measured the electron’s charge-to-mass ratio from its deflection."],
+    ["Two particles have equal charge magnitude. Particle A has half the mass of B. How many times as large is A’s charge-to-mass magnitude?",["2","two","Two"],"With equal charge, the charge-to-mass ratio is inversely proportional to mass."],
+    ["A particle’s charge magnitude is 6 in chosen units and its charge-to-mass magnitude is 3. What is its mass in the corresponding units?",["2"],"Rearrange |q|/m = 3 to get m = 6 ÷ 3 = 2."]
+  ],
+  "2.1.3": [
+    ["What experiment measured the magnitude of the charge on an electron? Give the two-word name.",["oil drop","oil-drop","oil drop experiment","Millikan oil drop","Millikan’s oil drop experiment"],"Millikan inferred the elementary charge from charged oil droplets."],
+    ["An oil drop has charge magnitude 4.8 × 10⁻¹⁹ C. Using e = 1.6 × 10⁻¹⁹ C, how many elementary charges is that?",["3","three","Three"],"The magnitude is an integer multiple: 4.8 ÷ 1.6 = 3."],
+    ["Can an ordinary oil drop carry a net charge magnitude of exactly 1.5e in the oil-drop experiment? Answer yes or no.",["no","No"],"The measured net charges occur in whole-number multiples of e."]
+  ],
+  "2.1.4": [
+    ["Which particle in the nucleus has positive charge?",["proton","Proton","a proton"],"Protons are positively charged nuclear particles."],
+    ["A particle is electrically neutral and has approximately a proton’s mass. Identify the particle.",["neutron","Neutron","a neutron"],"A neutron has no net electric charge and has approximately the proton’s mass."],
+    ["What is the total electric charge of one proton plus one neutron, in units of e?",["1","+1","1e","+e"],"A proton contributes +e and a neutron contributes zero."]
+  ],
+  "2.2": [
+    ["What tiny region of the atom contains most of its mass in the nuclear model?",["nucleus","Nucleus","the nucleus"],"Protons and neutrons are concentrated in the nucleus."],
+    ["In alpha scattering, most particles travel nearly straight through the foil. What dominates the atom’s volume: empty space or nucleus?",["empty space","Empty space","space"],"The small proportion of large deflections means that most of the atom’s volume is empty space."],
+    ["Which model concentrates positive charge in a small nucleus: Thomson or Rutherford?",["Rutherford","rutherford","Rutherford model"],"Rutherford explained rare large deflections with a compact positively charged nucleus."]
+  ],
+  "2.2.1": [
+    ["In Thomson’s model, are electrons embedded in a spread-out positive region or in a tiny nucleus? Answer spread out or nucleus.",["spread out","spread-out","Spread out"],"Thomson placed electrons in a diffuse sphere of positive charge."],
+    ["A Thomson-model atom has electrons with total charge −3e. What positive charge is required for neutrality, in units of e?",["3","+3","+3e"],"A positive charge of +3e cancels the −3e from the electrons."],
+    ["Which scattering observation was especially hard for Thomson’s diffuse model to explain: rare backward deflections or most particles passing straight through? Answer backward or straight.",["backward","Backward","backward deflections"],"A diffuse positive charge cannot explain the very strong deflections produced by a small concentrated nucleus."]
+  ],
+  "2.2.2": [
+    ["In Rutherford’s atom, where is positive charge concentrated?",["nucleus","Nucleus","the nucleus"],"The alpha-scattering results indicate a small, positively charged nucleus."],
+    ["Which observation supports mostly empty space: most alpha particles passing through or a few bouncing back? Answer passing or bouncing.",["passing","Passing","passing through"],"Most particles pass through without large deflection, so they rarely approach concentrated positive charge."],
+    ["A positive alpha particle passes very close to a positive nucleus. Do their electric charges predominantly attract or repel?",["repel","Repel","repulsion"],"Both are positively charged. Repulsion grows strong at short distances, causing large deflections."]
+  ],
+  "2.2.3": [
+    ["Atomic number Z equals the number of which particles?",["protons","Protons"],"The number of protons identifies the element."],
+    ["A nucleus has mass number 23 and atomic number 11. How many neutrons are present?",["12","twelve"],"Neutrons = A − Z = 23 − 11 = 12."],
+    ["An ion has atomic number 17 and charge −1. How many electrons does it contain?",["18","eighteen"],"A singly negative ion has one more electron than its 17 protons."]
+  ],
+  "2.2.4": [
+    ["What are atoms with the same atomic number but different mass numbers called?",["isotopes","Isotopes"],"Isotopes have the same proton count and different neutron counts."],
+    ["Calcium-40 and argon-40 have different atomic numbers. Are they isotopes or isobars?",["isobars","Isobars"],"Isobars have the same mass number and different atomic numbers."],
+    ["Chlorine-35 and chlorine-37 differ by how many neutrons?",["2","two"],"The atomic number is the same, so the mass-number difference of two comes from neutrons."]
+  ],
+  "2.2.5": [
+    ["A circular orbit involves acceleration even when the electron’s speed is constant. Which changes: velocity direction or mass? Answer direction or mass.",["direction","Direction","velocity direction"],"Velocity changes when its direction changes, so circular motion is accelerated."],
+    ["In Rutherford’s classical picture, what would an orbiting electron lose as it radiates: energy or electric charge?",["energy","Energy"],"Classical radiation carries away energy, so the proposed orbit would be unstable."],
+    ["Which kind of spectrum did Rutherford’s model fail to explain: discrete line or continuous? Answer line or continuous.",["line","Line","discrete line"],"The model had no quantised electronic energies to explain discrete spectral lines."]
+  ],
+  "2.3": [
+    ["An excited atomic gas produces sharp lines. Does that suggest discrete or continuous energy differences?",["discrete","Discrete"],"Specific line frequencies show specific energy differences between atomic states."],
+    ["Which better indicates fixed energy gaps in the source: a few sharp coloured lines or a broad band of all wavelengths? Answer lines or band.",["lines","Lines","sharp lines"],"Sharp lines mark particular emitted photon energies, providing evidence for quantised transitions."],
+    ["A gas emits two lines at different frequencies. Are their photon energies the same or different?",["different","Different"],"Photon energy is E = hν, so different frequencies correspond to different energies."]
+  ],
+  "2.3.1": [
+    ["Which symbol commonly denotes wavelength: λ or ν?",["λ","lambda","Lambda"],"λ is wavelength. ν is frequency."],
+    ["In a vacuum, radiation has wavelength 1.00 m. Using c = 3.00 × 10⁸ m s⁻¹, give its frequency in Hz.",["3e8","3.0e8","3.00e8","300000000","3 × 10⁸","3 × 10^8"],"Use ν = c/λ = 3.00 × 10⁸ Hz."],
+    ["The wavelength doubles in a vacuum. What fraction of the original frequency remains?",["1/2","1 / 2","0.5",".5","½"],"At constant speed c, ν is inversely proportional to λ."]
+  ],
+  "2.3.2": [
+    ["In E = hν, what does ν represent?",["frequency","Frequency"],"Planck’s relation makes the photon energy proportional to frequency."],
+    ["Photon A has three times the frequency of photon B. How many times as large is A’s energy?",["3","three"],"E = hν, so tripling frequency triples the photon energy."],
+    ["Light is below a metal’s photoelectric threshold. Does increasing intensity alone cause photoemission in the ordinary single-photon experiment? Answer yes or no.",["no","No"],"Each photon still has too little energy to overcome the work function."]
+  ],
+  "2.3.3": [
+    ["What is a spectrum of sharply separated wavelengths called? Answer line or continuous.",["line","Line","line spectrum"],"A line spectrum has discrete wavelengths."],
+    ["An emission photon is produced when an electron moves from a higher state to a lower one. Is energy absorbed or released?",["released","Released","emitted"],"The atom releases the energy difference as a photon."],
+    ["Two emission lines correspond to gaps of 2 eV and 4 eV. Which has the higher photon frequency? Enter 2 or 4.",["4","4 eV"],"Frequency is proportional to the photon’s energy. The 4 eV transition has the higher frequency."]
+  ],
+  "2.4": [
+    ["Which principal quantum number labels hydrogen’s ground state in the Bohr model?",["1","n=1","n = 1"],"The ground state is the lowest energy state, with n = 1."],
+    ["Hydrogen’s Bohr orbit radius varies as n². What is r₂/r₁?",["4","four"],"The ratio is 2²/1² = 4."],
+    ["Hydrogen’s Bohr energy varies as −1/n². Which level is more tightly bound, n = 1 or n = 3? Enter 1 or 3.",["1","n=1","n = 1"],"n = 1 has the more negative energy, so more energy is required to ionise it."]
+  ],
+  "2.4.1": [
+    ["Does a downward transition in hydrogen absorb or emit a photon?",["emit","Emit","emits","emission"],"A downward transition releases the difference between electronic levels."],
+    ["To which final level do the Balmer transitions end? Enter the value of n.",["2","n=2","n = 2"],"The Balmer series ends at n = 2."],
+    ["The electron is just removed from hydrogen. What is its limiting energy relative to a free electron at rest? Enter the value in eV.",["0","0 eV","zero"],"The free-electron reference is zero energy, reached as n approaches infinity."]
+  ],
+  "2.4.2": [
+    ["Can the original Bohr model generally explain spectra of many-electron atoms? Answer yes or no.",["no","No"],"The simple quantised orbits work for hydrogen and hydrogen-like one-electron ions."],
+    ["Which is hydrogen-like: He⁺ or neutral He? Enter the formula.",["He⁺","He+"],"He⁺ has just one electron. Neutral He has two."],
+    ["Does a fixed Bohr orbit give a definite electron trajectory or a probability distribution? Answer trajectory or probability.",["trajectory","Trajectory","definite trajectory"],"Bohr specifies fixed paths. A probability distribution is a quantum-mechanical description."]
+  ],
+  "2.5": [
+    ["Which scientist proposed a wavelength associated with moving matter? Enter the surname.",["de Broglie","De Broglie","de broglie"],"De Broglie extended wave-particle duality to material particles."],
+    ["An electron beam forms a diffraction pattern. Which behaviour does that demonstrate: wave or classical trajectory? Answer wave or trajectory.",["wave","Wave","wave behaviour"],"Diffraction is characteristic of waves."],
+    ["Which quantity in the uncertainty relation is paired with position: momentum or electric charge?",["momentum","Momentum"],"Position and momentum cannot simultaneously be arbitrarily precise."]
   ],
   "2.5.1": [
-    ["In λ = h / p, which symbol represents momentum?", ["p"], "The momentum is p. Planck’s constant is h and λ is the wavelength."],
-    ["A particle’s momentum doubles. What fraction of its original de Broglie wavelength remains? Enter a fraction or decimal.", ["1/2", "1 / 2", "0.5", ".5", "½"], "The wavelength is inversely proportional to momentum. Doubling p divides λ by two."],
-    ["Particles A and B have the same mass. A moves at three times B’s speed in the nonrelativistic range. What is λB / λA? Enter a number.", ["3", "3.0"], "At the same mass, p = mv, so A has three times B’s momentum and one-third of its wavelength."]
+    ["In λ = h / p, which symbol represents momentum?",["p"],"The momentum is p. Planck’s constant is h and λ is the wavelength."],
+    ["A particle’s momentum doubles. What fraction of its original de Broglie wavelength remains? Enter a fraction or decimal.",["1/2","1 / 2","0.5",".5","½"],"The wavelength is inversely proportional to momentum. Doubling p divides λ by two."],
+    ["Particles A and B have the same mass. A moves at three times B’s speed in the nonrelativistic range. What is λB / λA? Enter a number.",["3","3.0"],"At the same mass, p = mv, so A has three times B’s momentum and one-third of its wavelength."]
+  ],
+  "2.5.2": [
+    ["Which pair is linked by the Heisenberg uncertainty relation: position and momentum, or pressure and temperature? Enter position and momentum or pressure and temperature.",["position and momentum","Position and momentum","position–momentum","position-momentum"],"The relation sets a lower bound on the product of position and momentum uncertainties."],
+    ["At the uncertainty limit, position uncertainty is halved. By what factor must the minimum momentum uncertainty increase?",["2","two"],"For a fixed lower-bound product, reducing one uncertainty increases the other reciprocally."],
+    ["Can a perfect instrument make both the position and momentum uncertainties zero at once? Answer yes or no.",["no","No"],"The nonzero lower bound is a property of the quantum state."]
+  ],
+  "2.6": [
+    ["What name is given to the one-electron wave function for an atom?",["orbital","Orbital","atomic orbital"],"An orbital represents an allowed quantum state and predicts the electron’s spatial distribution."],
+    ["Which gives the spatial probability density for a normalised wave function: ψ or |ψ|²?",["|ψ|²","|ψ|^2","psi squared"],"The squared magnitude |ψ|² gives probability density; the wave function itself can have a sign or phase."],
+    ["What is the total probability of finding an electron somewhere in a normalised orbital? Enter a number.",["1","one","100%"],"Integrating a normalised probability density over all space gives one."]
+  ],
+  "2.6.1": [
+    ["Which quantum number specifies the shell: n, l or mₗ?",["n"],"The principal quantum number n labels the shell."],
+    ["What is the angular momentum quantum number l for a d subshell?",["2","l=2","l = 2"],"The labels s, p, d and f correspond to l = 0, 1, 2 and 3."],
+    ["With l = 1, how many values can mₗ take?",["3","three"],"mₗ can be −1, 0 or +1."]
+  ],
+  "2.6.2": [
+    ["Which type of atomic orbital is spherical: s or p?",["s"],"Spherical symmetry is characteristic of an s orbital."],
+    ["How many nodal planes pass through the nucleus for a p orbital?",["1","one"],"A p orbital has two lobes separated by one angular nodal plane."],
+    ["Which has two angular nodes: a p orbital or a d orbital? Enter p or d.",["d"],"The angular node count is l. A d orbital has l = 2."]
+  ],
+  "2.6.3": [
+    ["What does the n + l rule predict for neutral multi-electron atoms: approximate filling order or nuclear charge? Answer filling or charge.",["filling","Filling","filling order"],"Smaller n + l generally corresponds to lower orbital energy in the filling guide."],
+    ["Using the n + l guide, which fills first: 4s or 3d?",["4s"],"For 4s, n + l = 4. For 3d, n + l = 5."],
+    ["Hydrogen 2s and 2p share n. In the elementary hydrogen model, are their energies equal or different?",["equal","Equal","same"],"In this treatment of hydrogen, energy depends on n alone."]
+  ],
+  "2.6.4": [
+    ["How many electrons at most can occupy one spatial orbital?",["2","two","Two"],"The Pauli principle allows two electrons with opposite spins in an orbital."],
+    ["Three electrons fill three degenerate p orbitals in the ground state. How many electrons remain unpaired?",["3","three"],"Hund’s rule places one electron in each orbital before pairing."],
+    ["Two electrons occupy the same orbital. Are their spin projections the same or opposite?",["opposite","Opposite"],"They must differ in the spin quantum number because the other three quantum numbers already match."]
+  ],
+  "2.6.5": [
+    ["What superscript applies to the filled 1s subshell in the electron configuration 1s²?",["2","two"],"The superscript gives the number of electrons in the subshell."],
+    ["Neutral oxygen has configuration 1s² 2s² 2pˣ. Enter x.",["4","four"],"Oxygen has 8 electrons, leaving 4 after filling the two s subshells."],
+    ["Give the full electron count in [Ne] 3s¹.",["11","eleven"],"The Ne core represents 10 electrons. One more is in 3s."]
+  ],
+  "2.6.6": [
+    ["How many electrons are in a half-filled d subshell?",["5","five"],"Five d orbitals each hold one electron in a half-filled d subshell."],
+    ["In neutral chromium’s ground-state configuration [Ar] 3d⁵ 4sˣ, enter x.",["1","one"],"Chromium has the observed [Ar] 3d⁵ 4s¹ configuration."],
+    ["In neutral copper’s ground-state configuration [Ar] 3dˣ 4s¹, enter x.",["10","ten"],"Copper’s ground state includes a completely filled 3d¹⁰ subshell."]
+  ],
+  "unit_ncert_class_11_chemistry_chapter_3_classification_of_elements_and_periodicity_in_properties_100b2ef3e7": [
+    ["What quantity orders the modern periodic table: atomic mass or atomic number?",["atomic number","Atomic number","Z"],"Modern periodicity follows atomic number and the resulting electron configurations."],
+    ["Lithium, sodium and potassium have approximate masses 7, 23 and 39. Give the mean of the first and third masses.",["23"],"(7 + 39) ÷ 2 = 23, matching sodium’s mass in this Döbereiner triad."],
+    ["A historical table leaves a gap and predicts the missing element’s properties. Which classification is associated with this: Mendeleev or Newlands?",["Mendeleev","mendeleev"],"Mendeleev’s gaps permitted testable predictions about undiscovered elements."]
+  ],
+  "unit_ncert_class_11_chemistry_chapter_3_classification_of_elements_and_periodicity_in_properties_4a269efe31": [
+    ["An element’s highest occupied principal shell number gives its period or group. Which one?",["period","Period"],"The outermost occupied principal shell identifies the period for main-group elements."],
+    ["An atom has configuration [Ne] 3s² 3p³. Enter its modern group number.",["15","group 15","Group 15"],"Five valence electrons in the p block correspond to group 15."],
+    ["In the textbook’s temporary systematic naming scheme for Z = 120, give the three-letter provisional symbol.",["Ubn"],"Digit roots un, bi and nil yield unbinilium and the symbol Ubn. This is a systematic provisional name."]
+  ],
+  "unit_ncert_class_11_chemistry_chapter_3_classification_of_elements_and_periodicity_in_properties_eb511aa13e": [
+    ["What determines an element’s block in the usual classification: the subshell being filled or the neutron count? Answer subshell or neutrons.",["subshell","Subshell"],"The differentiating electron enters the characteristic s, p, d or f subshell."],
+    ["An atom has the configuration [Ne] 3s² 3p⁴. Which block does it belong to? Enter s, p, d or f.",["p","p-block","p block"],"The differentiating electron occupies a p subshell."],
+    ["Which block contains the lanthanoid series associated with filling 4f orbitals? Enter the block letter.",["f","f-block","f block"],"Lanthanoids are associated with filling the 4f subshell."]
   ],
   "unit_ncert_class_11_chemistry_chapter_3_classification_of_elements_and_periodicity_in_properties_5cf5ab3a1e": [
-    ["How many covalent radii make up the internuclear distance of a homonuclear single bond? Enter a number.", ["2", "2.0"], "The covalent radius is half the internuclear distance of the identical, bonded atoms."],
-    ["A homonuclear single bond is 150 pm long. Give its covalent radius as a number in pm.", ["75", "75.0", "75 pm"], "The same radius is assigned to each atom. Half of 150 pm is 75 pm."],
-    ["An element’s covalent radius is 65 pm. What internuclear distance in pm corresponds to that radius in a homonuclear single bond?", ["130", "130.0", "130 pm"], "The internuclear distance is the sum of the two identical radii, 2 × 65 pm = 130 pm."]
+    ["How many covalent radii make up the internuclear distance of a homonuclear single bond? Enter a number.",["2","2.0"],"The covalent radius is half the internuclear distance of the identical, bonded atoms."],
+    ["A homonuclear single bond is 150 pm long. Give its covalent radius as a number in pm.",["75","75.0","75 pm"],"The same radius is assigned to each atom. Half of 150 pm is 75 pm."],
+    ["An element’s covalent radius is 65 pm. What internuclear distance in pm corresponds to that radius in a homonuclear single bond?",["130","130.0","130 pm"],"The internuclear distance is the sum of the two identical radii, 2 × 65 pm = 130 pm."]
+  ],
+  "unit_ncert_class_11_chemistry_chapter_3_classification_of_elements_and_periodicity_in_properties_0a885fe998": [
+    ["What must the state of an isolated atom be when defining its first ionisation enthalpy? Answer gaseous or solid.",["gaseous","Gaseous","gas"],"The reference is removal of one electron from an isolated gaseous atom."],
+    ["Which has higher first ionisation enthalpy, Be or B? Enter the element symbol.",["Be"],"B loses a higher-energy 2p electron. Be’s filled 2s subshell is harder to ionise."],
+    ["Which ionisation costs more for magnesium: removing an electron from Mg⁺ or from Mg²⁺? Enter the starting ion.",["Mg²⁺","Mg2+","Mg^2+"],"Removal from Mg²⁺ breaks into its noble-gas core and starts from a more positive ion."]
+  ],
+  "unit_ncert_class_11_chemistry_chapter_3_classification_of_elements_and_periodicity_in_properties_975425172f": [
+    ["What quantity describes an atom’s ability in a bond to attract the shared electron pair?",["electronegativity","Electronegativity"],"Electronegativity describes attraction for shared electrons in a bond."],
+    ["In H–Cl, which atom attracts the shared pair more strongly? Enter H or Cl.",["Cl","chlorine","Chlorine"],"Chlorine is more electronegative and bears the partial negative charge."],
+    ["Does Cl–Cl have a permanent bond dipole? Answer yes or no.",["no","No"],"Identical chlorine atoms attract the shared electrons equally."]
+  ],
+  "unit_ncert_class_11_chemistry_chapter_3_classification_of_elements_and_periodicity_in_properties_9fa373be9c": [
+    ["How many valence electrons does a typical main-group element in group 16 have?",["6","six"],"Group 16 main-group configurations have ns² np⁴, giving six valence electrons."],
+    ["What is the neutral formula formed by Mg²⁺ and Cl⁻?",["MgCl₂","MgCl2"],"Two chloride ions balance the +2 charge of one magnesium ion."],
+    ["Which oxide is more acidic in the standard period-3 trend, Na₂O or Cl₂O₇? Enter its formula.",["Cl₂O₇","Cl2O7"],"Cl₂O₇ is an acidic nonmetal oxide. Na₂O forms a base in water."]
+  ],
+  "unit_ncert_class_11_chemistry_chapter_3_classification_of_elements_and_periodicity_in_properties_0f7bfe2fbe": [
+    ["Within an isoelectronic series, does increasing nuclear charge usually make the ion larger or smaller?",["smaller","Smaller"],"At the same electron count, stronger nuclear attraction pulls the electron cloud inward."],
+    ["Which ion is smallest: Na⁺, Mg²⁺ or Al³⁺? Enter the ion.",["Al³⁺","Al3+","Al^3+"],"Each has 10 electrons. Al³⁺ has the most protons and the strongest attraction."],
+    ["The first large jump in successive ionisation enthalpies is between the second and third removals. How many electrons were in the valence shell?",["2","two"],"The first two removals use valence electrons. The third starts to remove a core electron."]
+  ],
+  "unit_ncert_class_11_chemistry_chapter_4_chemical_bonding_and_molecular_structure_12ba3b879a": [
+    ["What electrons are represented by the dots in a Lewis symbol?",["valence electrons","Valence electrons","valence"],"Lewis dots show the outer-shell electrons involved in chemical bonding."],
+    ["How many electron pairs are shared in N≡N?",["3","three"],"A triple bond consists of three shared electron pairs."],
+    ["In the standard Lewis structure of BF₃, how many electrons surround B in its three bonds?",["6","six"],"Each of three bonds contributes two electrons around B. BF₃ is an electron-deficient octet exception."]
+  ],
+  "unit_ncert_class_11_chemistry_chapter_4_chemical_bonding_and_molecular_structure_93c366cd39": [
+    ["Is separating an ionic lattice into gaseous ions endothermic or exothermic?",["endothermic","Endothermic"],"Energy is required to overcome attraction among the ions."],
+    ["For a homonuclear bond of length 160 pm, enter the covalent radius in pm.",["80","80 pm"],"The covalent radius is half the distance between the identical bonded nuclei."],
+    ["For NaCl(s), which has positive lattice enthalpy by the dissociation convention: making or separating the crystal? Answer making or separating.",["separating","Separating","dissociation"],"Lattice dissociation separates the solid into gaseous ions and requires energy."]
+  ],
+  "unit_ncert_class_11_chemistry_chapter_4_chemical_bonding_and_molecular_structure_d7fc888c32": [
+    ["In resonance, does the actual structure alternate between drawings or form one hybrid? Answer alternate or hybrid.",["hybrid","Hybrid","resonance hybrid"],"The drawings are contributors to a single actual electron distribution."],
+    ["Which has shorter bond length in standard comparisons, a C–C single or C≡C triple bond? Answer single or triple.",["triple","Triple","triple bond"],"For the same atoms, higher bond order generally shortens the bond."],
+    ["In H–Cl, which atom has the partial negative charge? Enter the symbol.",["Cl"],"The more electronegative chlorine pulls the shared electrons toward itself."]
+  ],
+  "unit_ncert_class_11_chemistry_chapter_4_chemical_bonding_and_molecular_structure_03f4c45196": [
+    ["Does the net molecular dipole combine bond dipoles as vectors or scalar magnitudes?",["vectors","Vectors","vector"],"Dipoles have directions, and geometrical cancellation matters."],
+    ["CO₂ contains polar C=O bonds. Is the linear molecule polar or nonpolar overall?",["nonpolar","non-polar","Nonpolar"],"The equal bond dipoles are opposite and cancel."],
+    ["By Fajans’ rules, would a smaller or larger cation of the same charge generally polarise a given anion more?",["smaller","Smaller"],"A smaller cation has greater charge density and polarising power."]
   ],
   "unit_ncert_class_11_chemistry_chapter_4_chemical_bonding_and_molecular_structure_bdbc324725": [
-    ["In VSEPR, how many electron domains does one double bond count as? Enter a number.", ["1", "1.0"], "A multiple bond is one region of electron density for determining the basic electron-domain geometry."],
-    ["How many electron domains surround the carbon atom in O=C=O? Enter a number.", ["2", "2.0"], "Each C=O double bond counts as one domain. There are two bonding domains and zero lone pairs on carbon."],
-    ["In H₂O the oxygen has two bonds and two lone pairs. What is its molecular shape? Use ‘bent’ or ‘linear’.", ["bent", "Bent"], "The lone pairs count for electron-domain geometry. Only the atoms define the molecular shape. The two O–H bonds form a bent shape."]
+    ["In VSEPR, how many electron domains does one double bond count as? Enter a number.",["1","1.0"],"A multiple bond is one region of electron density for determining the basic electron-domain geometry."],
+    ["How many electron domains surround the carbon atom in O=C=O? Enter a number.",["2","2.0"],"Each C=O double bond counts as one domain. There are two bonding domains and zero lone pairs on carbon."],
+    ["In H₂O the oxygen has two bonds and two lone pairs. What is its molecular shape? Use ‘bent’ or ‘linear’.",["bent","Bent"],"The lone pairs count for electron-domain geometry. Only the atoms define the molecular shape. The two O–H bonds form a bent shape."]
+  ],
+  "unit_ncert_class_11_chemistry_chapter_4_chemical_bonding_and_molecular_structure_6b828afade": [
+    ["What do atomic orbitals do in the valence-bond explanation of a covalent bond: overlap or separate?",["overlap","Overlap"],"Orbital overlap allows a shared pair to concentrate electron density between the nuclei."],
+    ["At very short H–H internuclear distance, does the energy curve rise or fall as the nuclei come still closer?",["rise","Rise","rises"],"At short distances, repulsions dominate and the energy rises sharply."],
+    ["What property is identified by the distance at minimum H–H energy: bond length or bond angle?",["bond length","Bond length"],"The energy minimum is the equilibrium internuclear distance."]
+  ],
+  "unit_ncert_class_11_chemistry_chapter_4_chemical_bonding_and_molecular_structure_52587b0f4f": [
+    ["How many hybrid orbitals are formed by mixing one s and two p orbitals?",["3","three"],"The three original orbitals form three sp² hybrids."],
+    ["What is the hybridisation of each carbon in ethene?",["sp²","sp2","sp^2"],"Each carbon has three σ-bond directions and uses one unhybridised p orbital for the π bond."],
+    ["What percentage s character does an sp hybrid have? Enter a number.",["50","50%","50 %"],"One s orbital contributes to two equivalent sp hybrids, giving 50% s character each."]
+  ],
+  "unit_ncert_class_11_chemistry_chapter_4_chemical_bonding_and_molecular_structure_ab83358e30": [
+    ["What shape does the textbook assign to six equivalent bonding directions around sulfur in SF₆?",["octahedral","Octahedral"],"Six directions about the central S atom give octahedral geometry."],
+    ["In trigonal-bipyramidal PCl₅, how many chlorine atoms occupy axial positions?",["2","two"],"Two positions lie along the axis. The other three are in the equatorial plane."],
+    ["When two 1s atomic orbitals combine with the same phase, do they form a bonding or antibonding molecular orbital?",["bonding","Bonding","bonding orbital"],"Constructive overlap increases electron density between nuclei and stabilises the bonding molecular orbital."]
+  ],
+  "unit_ncert_class_11_chemistry_chapter_4_chemical_bonding_and_molecular_structure_bd9a540096": [
+    ["What quantity is half the difference between bonding and antibonding electron counts?",["bond order","Bond order"],"Bond order = (bonding electrons − antibonding electrons)/2."],
+    ["What is the H₂ bond order from two bonding electrons and zero antibonding electrons?",["1","one"],"(2 − 0) ÷ 2 = 1."],
+    ["O₂ is paramagnetic. How many unpaired electrons does its ground-state molecular orbital diagram have?",["2","two"],"Each of the two degenerate π* orbitals holds one electron."]
+  ],
+  "unit_ncert_class_11_chemistry_chapter_4_chemical_bonding_and_molecular_structure_c4fb6dbc8c": [
+    ["Does a hydrogen-bond acceptor need an available lone pair or a filled proton shell? Answer lone pair or proton shell.",["lone pair","Lone pair","an available lone pair"],"An electronegative acceptor with a lone pair interacts with the donor H."],
+    ["What type of hydrogen bonding connects neighbouring water molecules: intermolecular or intramolecular?",["intermolecular","Intermolecular"],"The attraction connects distinct molecules."],
+    ["Which is less dense because hydrogen bonds create an open lattice: ice or liquid water?",["ice","Ice"],"The open arrangement in ice increases volume for the same mass."]
+  ],
+  "unit_ncert_class_11_chemistry_chapter_5_thermodynamics_aefe39ecbd": [
+    ["An adiabatic process has zero transfer of which quantity: heat or work?",["heat","Heat","q"],"Adiabatic means q = 0. Work can still cross the boundary."],
+    ["A sealed metal vessel exchanges energy but holds all its matter. Is it open, closed or isolated?",["closed","Closed","closed system"],"The seal prevents matter exchange, while the metal can transmit heat."],
+    ["A system exchanges neither matter nor energy with surroundings. What kind of system is it?",["isolated","Isolated","isolated system"],"An isolated system has neither matter nor energy exchange."]
   ],
   "unit_ncert_class_11_chemistry_chapter_5_thermodynamics_9cbe0ae807": [
-    ["Using the chemistry convention, is w positive or negative when work is done on the system?", ["positive", "Positive", "+"], "The system receives energy as work, so w is positive in ΔU = q + w."],
-    ["A gas releases 250 J as heat and receives 100 J of work. Give ΔU as a signed number in J.", ["-150", "-150.0", "-150 J"], "Heat leaves, q = −250 J. Work enters, w = +100 J. Their sum is −150 J."],
-    ["An adiabatic compression does 75 J of work on the gas. Give its ΔU as a signed number in J.", ["75", "+75", "75.0", "75 J", "+75 J"], "Adiabatic means q = 0. Compression does work on the gas, so ΔU = +75 J."]
+    ["Using the chemistry convention, is w positive or negative when work is done on the system?",["positive","Positive","+"],"The system receives energy as work, so w is positive in ΔU = q + w."],
+    ["A gas releases 250 J as heat and receives 100 J of work. Give ΔU as a signed number in J.",["-150","-150.0","-150 J"],"Heat leaves, q = −250 J. Work enters, w = +100 J. Their sum is −150 J."],
+    ["An adiabatic compression does 75 J of work on the gas. Give its ΔU as a signed number in J.",["75","+75","75.0","75 J","+75 J"],"Adiabatic means q = 0. Compression does work on the gas, so ΔU = +75 J."]
+  ],
+  "unit_ncert_class_11_chemistry_chapter_5_thermodynamics_f3a2e89b97": [
+    ["At constant pressure with only pressure–volume work, does the heat equal ΔH or ΔU?",["ΔH","delta H","delta h"],"Enthalpy includes the constant-pressure expansion contribution, so qₚ = ΔH."],
+    ["A gas expands into a vacuum. Enter its pressure–volume work in J.",["0","0 J","zero"],"External pressure is zero, so w = −pₑₓₜΔV = 0."],
+    ["For the same isothermal ideal-gas expansion between fixed endpoints, does the reversible path deliver more or less work than a free expansion?",["more","More"],"Free expansion delivers zero work. The reversible expansion exerts pressure against the surroundings throughout."]
+  ],
+  "unit_ncert_class_11_chemistry_chapter_5_thermodynamics_e0cda36361": [
+    ["Does an extensive property depend on the amount of matter? Answer yes or no.",["yes","Yes"],"Mass and volume are examples of extensive properties."],
+    ["A homogeneous sample is split in half. What happens to its temperature at unchanged conditions: stays the same or halves? Answer same or halves.",["same","Same","stays the same"],"Temperature is intensive, so it does not scale with sample size."],
+    ["For one mole of an ideal gas, what is Cₚ − Cᵥ? Give the constant symbol.",["R"],"At constant pressure, heating includes expansion work, giving Cₚ − Cᵥ = R for molar capacities."]
+  ],
+  "unit_ncert_class_11_chemistry_chapter_5_thermodynamics_82caa0a312": [
+    ["Standard formation enthalpy refers to forming how many moles of the compound from elements in their standard states?",["1","one","1 mol"],"Formation enthalpy is defined per mole of compound formed."],
+    ["A reaction has ΔH = −50 kJ as written. Give ΔH in kJ for the reversed equation.",["50","+50","50 kJ","+50 kJ"],"Reversing the reaction reverses the sign of its enthalpy change."],
+    ["What is the standard formation enthalpy of O₂(g) at its elemental reference state, in kJ mol⁻¹?",["0","zero","0 kJ/mol"],"Formation enthalpy of an element in its reference standard state is zero by convention."]
+  ],
+  "unit_ncert_class_11_chemistry_chapter_5_thermodynamics_9f002a08c1": [
+    ["Does breaking a stable chemical bond require or release energy?",["require","requires","Require"],"Bond breaking requires energy to separate the bonded atoms."],
+    ["Breaking the reactant bonds costs 500 kJ and forming the product bonds releases 650 kJ. Enter the estimated reaction enthalpy in kJ.",["-150","-150 kJ"],"Use bonds broken minus the energy released by bonds formed: 500 − 650 = −150 kJ."],
+    ["What cycle combines atomisation, ion formation and lattice terms for an ionic solid? Enter its name.",["Born-Haber","Born–Haber","Born-Haber cycle","Born–Haber cycle","born haber"],"The Born–Haber cycle uses Hess’s law to connect these enthalpy changes."]
+  ],
+  "unit_ncert_class_11_chemistry_chapter_5_thermodynamics_7225630c18": [
+    ["Is hydration of a separated gaseous ion in water exothermic or endothermic in the dissolution energy balance?",["exothermic","Exothermic"],"Interactions between ions and water release energy on hydration."],
+    ["Lattice dissociation requires 770 kJ mol⁻¹ and hydration releases 800 kJ mol⁻¹. Enter the enthalpy of solution in kJ mol⁻¹.",["-30","-30 kJ/mol","-30 kJ mol⁻¹"],"The sum is +770 − 800 = −30 kJ mol⁻¹."],
+    ["Can a salt dissolve spontaneously even when its enthalpy of solution is positive? Answer yes or no.",["yes","Yes"],"The entropy contribution can make the free-energy change favourable even with positive ΔH."]
+  ],
+  "unit_ncert_class_11_chemistry_chapter_5_thermodynamics_00760eae33": [
+    ["Which quantity is ΔH − TΔS at constant temperature: ΔG or ΔU?",["ΔG","delta G","delta g"],"The Gibbs energy change ΔG combines enthalpy and entropy contributions."],
+    ["At 300 K, ΔH = 20 kJ mol⁻¹ and ΔS = 100 J mol⁻¹ K⁻¹. Enter ΔG in kJ mol⁻¹.",["-10","-10 kJ/mol","-10 kJ mol⁻¹"],"Convert ΔS to 0.100 kJ mol⁻¹ K⁻¹. ΔG = 20 − 300(0.100) = −10 kJ mol⁻¹."],
+    ["At fixed temperature and pressure, what sign of ΔG favours spontaneous progress in the stated direction?",["negative","Negative","-"],"A negative ΔG indicates a favourable forward direction at constant T and p."]
+  ],
+  "unit_ncert_class_11_chemistry_chapter_5_thermodynamics_e4d5bb5346": [
+    ["According to the third law, what is the entropy of a perfect crystal at 0 K? Enter the number.",["0","zero","Zero"],"A perfect crystal has zero entropy at the absolute-zero reference."],
+    ["If ΔG° is negative, is K above or below 1?",["above","Above","greater than 1","K>1",">1"],"ΔG° = −RT ln K. A negative ΔG° makes ln K positive."],
+    ["For K = 1, enter the value of ΔG° in kJ mol⁻¹.",["0","zero","0 kJ/mol"],"ln(1) = 0, so ΔG° = 0."]
+  ],
+  "unit_ncert_class_11_chemistry_chapter_5_thermodynamics_5157e65ddf": [
+    ["Which convention gives the chemistry first law: ΔU = q + w or ΔU = q − w? Enter + or −.",["+","plus"],"In the chemistry convention, w is work done on the system. Adding q and w gives ΔU."],
+    ["A system absorbs 200 J and receives 50 J as work. Enter ΔU in J.",["250","250 J","+250"],"Both transfers increase the system’s internal energy: ΔU = 200 + 50 = 250 J."],
+    ["For K greater than 1, give the sign of standard Gibbs energy change ΔG°.",["negative","Negative","-"],"The positive ln K is multiplied by −RT to give negative ΔG°."]
+  ],
+  "unit_ncert_class_11_chemistry_chapter_6_equilibrium_065da76778": [
+    ["At dynamic equilibrium, are the forward and reverse rates equal or zero?",["equal","Equal"],"At dynamic equilibrium both processes continue at equal rates."],
+    ["In a sealed bottle at liquid–vapour equilibrium, which process matches evaporation in rate?",["condensation","Condensation"],"Liquid molecules escape and vapour molecules return at the same rate."],
+    ["Opening a soda bottle reduces the gas pressure above the liquid. Does dissolved CO₂ tend to enter or leave the liquid?",["leave","Leave","leaves"],"Lower CO₂ pressure favours less dissolved CO₂, so it escapes as bubbles."]
   ],
   "unit_ncert_class_11_chemistry_chapter_6_equilibrium_5be83987b9": [
-    ["In the concentration expression for a reaction, what exponent is used for a species with stoichiometric coefficient 2? Enter a number.", ["2", "2.0"], "The stoichiometric coefficient is the exponent in the equilibrium expression."],
-    ["A ⇌ B has K = 4. Give the equilibrium constant for B ⇌ A as a decimal or fraction.", ["0.25", ".25", "1/4", "1 / 4", "¼"], "Reversing the reaction exchanges the numerator and denominator, so the new constant is 1/4."],
-    ["A ⇌ B has K = 3. Give the equilibrium constant for 2A ⇌ 2B at the same temperature.", ["9", "9.0"], "Doubling all coefficients squares the equilibrium constant. The new value is 3² = 9."]
+    ["In the concentration expression for a reaction, what exponent is used for a species with stoichiometric coefficient 2? Enter a number.",["2","2.0"],"The stoichiometric coefficient is the exponent in the equilibrium expression."],
+    ["A ⇌ B has K = 4. Give the equilibrium constant for B ⇌ A as a decimal or fraction.",["0.25",".25","1/4","1 / 4","¼"],"Reversing the reaction exchanges the numerator and denominator, so the new constant is 1/4."],
+    ["A ⇌ B has K = 3. Give the equilibrium constant for 2A ⇌ 2B at the same temperature.",["9","9.0"],"Doubling all coefficients squares the equilibrium constant. The new value is 3² = 9."]
+  ],
+  "unit_ncert_class_11_chemistry_chapter_6_equilibrium_01e9504d65": [
+    ["In the usual equilibrium expression, is the activity of a pure solid treated as a variable or as 1?",["1","one"],"A pure solid has unit activity in the standard treatment."],
+    ["For PCl₅(g) ⇌ PCl₃(g) + Cl₂(g), enter Δn of gas.",["1","+1"],"Two gaseous product coefficients minus one reactant coefficient gives Δn = 1."],
+    ["If Q is less than K, does the mixture initially move forward or in reverse?",["forward","Forward"],"The forward reaction produces more product and increases Q toward K."]
+  ],
+  "unit_ncert_class_11_chemistry_chapter_6_equilibrium_bcb5423f24": [
+    ["Increasing pressure by compressing a gas mixture favours the side with fewer or more gaseous moles, when they differ?",["fewer","Fewer","less"],"The shift opposes compression by favouring the side with fewer independent gas molecules."],
+    ["For 2NO₂(g) ⇌ N₂O₄(g), which formula is favoured by compression at constant temperature?",["N₂O₄","N2O4"],"One gaseous product molecule replaces two gaseous reactant molecules."],
+    ["Adding a reactant changes Q at fixed temperature. Does the equilibrium constant K change? Answer yes or no.",["no","No"],"At fixed temperature, addition changes composition and therefore Q. K is unchanged."]
+  ],
+  "unit_ncert_class_11_chemistry_chapter_6_equilibrium_b41a0af67a": [
+    ["Does a catalyst change the equilibrium constant at fixed temperature? Answer yes or no.",["no","No"],"A catalyst changes rates and the time to reach equilibrium without changing K."],
+    ["In NH₃ + H₂O ⇌ NH₄⁺ + OH⁻, which reactant accepts a proton? Enter its formula.",["NH₃","NH3"],"NH₃ accepts a proton to become NH₄⁺, so it acts as the Brønsted–Lowry base."],
+    ["An acid transfers H⁺ to a base. The species left after the acid loses H⁺ is its conjugate acid or conjugate base?",["conjugate base","Conjugate base","base"],"A Brønsted–Lowry acid and its conjugate base differ by one proton."]
+  ],
+  "unit_ncert_class_11_chemistry_chapter_6_equilibrium_3ce2e05aac": [
+    ["Does a Lewis acid accept or donate an electron pair?",["accept","Accept","accepts"],"A Lewis acid accepts a pair of electrons to form a bond."],
+    ["In the BF₃–NH₃ adduct, which reagent supplies the lone pair? Enter the formula.",["NH₃","NH3"],"Nitrogen has a lone pair. Electron-deficient boron in BF₃ accepts it."],
+    ["At 25 °C, neutral water has [OH⁻] = 10⁻⁷ mol L⁻¹. Enter [H₃O⁺] in mol L⁻¹.",["1e-7","10^-7","10⁻⁷","0.0000001"],"In neutral water the two ion concentrations are equal."]
+  ],
+  "unit_ncert_class_11_chemistry_chapter_6_equilibrium_029c7f7606": [
+    ["At 25 °C, what does pH + pOH equal?",["14","14.0","fourteen"],"The total equals pK_w for water, conventionally written pK_w = 14.00 at 25 °C."],
+    ["Give the pH of a dilute aqueous solution whose hydronium concentration is 10⁻⁴ mol L⁻¹, treating activity as concentration.",["4","4.0","four"],"pH = −log₁₀(10⁻⁴) = 4."],
+    ["For a conjugate acid–base pair in water, what does Kₐ × Kᵦ equal? Enter the constant symbol.",["Kw","K_w","K_w (water)"],"The product of the acid and base ionisation constants equals the ion product of water, K_w."]
+  ],
+  "unit_ncert_class_11_chemistry_chapter_6_equilibrium_78a4940e9f": [
+    ["An acidic buffer commonly contains a weak acid and its conjugate acid or its conjugate base?",["conjugate base","Conjugate base","base"],"The weak acid and its conjugate base can consume added base and acid, respectively."],
+    ["In an ethanoic acid buffer, acetate concentration equals acid concentration. Given pKₐ = 4.76, what is the pH?",["4.76"],"The log of the concentration ratio is zero, so pH = pKₐ."],
+    ["Adding sodium acetate to ethanoic acid at fixed temperature tends to increase or decrease acid ionisation?",["decrease","Decrease","decreases"],"Acetate is a common ion and shifts the acid dissociation equilibrium toward undissociated acid."]
+  ],
+  "unit_ncert_class_11_chemistry_chapter_6_equilibrium_b5d42bc694": [
+    ["If ionic product Q exceeds Kₛₚ, is precipitation favoured? Answer yes or no.",["yes","Yes"],"The solution is supersaturated and precipitation lowers the ionic product."],
+    ["AgCl dissolves to give Ag⁺ and Cl⁻. If Kₛₚ = 10⁻¹⁰, give the pure-water molar solubility as a number in mol L⁻¹ under the dilute approximation.",["1e-5","10^-5","10⁻⁵","0.00001"],"For a 1:1 salt, Kₛₚ = s², so s = √(10⁻¹⁰) = 10⁻⁵ mol L⁻¹."],
+    ["At fixed temperature, does adding a soluble source of Cl⁻ generally increase or decrease AgCl solubility through the common-ion effect?",["decrease","Decrease","decreases"],"The added common ion shifts the dissolution equilibrium toward solid AgCl."]
+  ],
+  "unit_ncert_class_11_chemistry_chapter_6_equilibrium_43cf13c488": [
+    ["Which quantity should be compared with K to predict the direction from a particular mixture? Enter its symbol.",["Q","reaction quotient","Reaction quotient"],"Q uses the current composition. K describes the corresponding equilibrium."],
+    ["A ⇌ B has K = 3. Initially only A is present at 0.80 M in a constant-volume system. Give the equilibrium concentration of B in M.",["0.60","0.6",".6","0.60 M","0.6 M"],"If B = x then A = 0.80 − x. Solve x/(0.80 − x) = 3 to get x = 0.60 M."],
+    ["At 25 °C an ideal dilute strong acid is diluted tenfold from 0.010 M to 0.0010 M. By how many pH units does its pH increase?",["1","one"],"Tenfold lower hydronium concentration raises pH by one unit."]
+  ],
+  "unit_ncert_class_11_chemistry_chapter_7_redox_reactions_2f5781f864": [
+    ["In an electron-transfer reaction, does the oxidised species gain or lose electrons?",["lose","Lose","loses"],"Oxidation is loss of electrons. Reduction is gain of electrons."],
+    ["In Zn + Cu²⁺ → Zn²⁺ + Cu, which reactant is the reducing agent? Enter its formula.",["Zn","zinc","Zinc"],"Zn loses electrons, thereby reducing Cu²⁺ to Cu."],
+    ["For Cu²⁺ → Cu, how many electrons must one Cu²⁺ ion gain?",["2","two"],"Gaining two electrons takes the ion from charge +2 to neutral copper."]
+  ],
+  "unit_ncert_class_11_chemistry_chapter_7_redox_reactions_8676062806": [
+    ["What is the oxidation number of an atom in its elemental form?",["0","zero","Zero"],"Atoms in an elemental substance are assigned oxidation number zero."],
+    ["Give the oxidation number of sulfur in SO₄²⁻ if each oxygen is −2.",["6","+6"],"Solve x + 4(−2) = −2 to get x = +6."],
+    ["In H₂O₂, what is the oxidation number of each oxygen?",["-1"],"Each oxygen in a peroxide is assigned oxidation number −1."]
   ],
   "unit_ncert_class_11_chemistry_chapter_7_redox_reactions_96eba327ff": [
-    ["Does oxidation raise or lower the oxidation number of the species being oxidised? Answer ‘raise’ or ‘lower’.", ["raise", "Raise", "raises", "increase"], "Oxidation is an increase in the oxidation number."],
-    ["In CaCO₃ → CaO + CO₂, give the oxidation number of carbon in both carbon-containing compounds as a single number.", ["+4", "4", "+4.0"], "Carbon is +4 in carbonate and in CO₂, so it has not undergone oxidation or reduction."],
-    ["In water, H is +1. What is the oxidation number of oxygen in H₂O? Enter a signed number.", ["-2", "-2.0"], "The sum for a neutral molecule is zero. The two H atoms contribute +2, so O is −2."]
+    ["Does oxidation raise or lower the oxidation number of the species being oxidised? Answer ‘raise’ or ‘lower’.",["raise","Raise","raises","increase"],"Oxidation is an increase in the oxidation number."],
+    ["In CaCO₃ → CaO + CO₂, give the oxidation number of carbon in both carbon-containing compounds as a single number.",["+4","4","+4.0"],"Carbon is +4 in carbonate and in CO₂, so it has not undergone oxidation or reduction."],
+    ["In water, H is +1. What is the oxidation number of oxygen in H₂O? Enter a signed number.",["-2","-2.0"],"The sum for a neutral molecule is zero. The two H atoms contribute +2, so O is −2."]
+  ],
+  "unit_ncert_class_11_chemistry_chapter_7_redox_reactions_f6f12e63b0": [
+    ["In disproportionation, is the same initial oxidation state both oxidised and reduced? Answer yes or no.",["yes","Yes"],"This reaction gives one product at a higher oxidation state and another at a lower one."],
+    ["Cl₂ forms Cl⁻ and ClO⁻ in cold dilute alkali. Give the oxidation number of chlorine in ClO⁻.",["1","+1"],"Oxygen has oxidation number −2. The ion’s charge is −1, so chlorine is +1."],
+    ["In Zn + 2H⁺ → Zn²⁺ + H₂, which reactant is reduced? Enter its formula.",["H⁺","H+"],"Hydrogen gains electrons. Its oxidation number falls from +1 to 0."]
+  ],
+  "unit_ncert_class_11_chemistry_chapter_7_redox_reactions_7311025523": [
+    ["Besides balancing atoms, what must balance on both sides of an ionic redox equation?",["charge","Charge","electric charge","total charge"],"The total charge on both sides must agree."],
+    ["Cr₂O₇²⁻ becomes 2Cr³⁺ in acid. How many electrons does one dichromate ion gain?",["6","six"],"Each Cr changes from +6 to +3, so two Cr atoms gain six electrons in total."],
+    ["What must be added to both sides to neutralise H⁺ when converting an acidic half-equation to basic conditions? Enter the ion.",["OH⁻","OH-","hydroxide","Hydroxide"],"Add hydroxide ions to both sides to convert the protons to water, then cancel any common water."]
+  ],
+  "unit_ncert_class_11_chemistry_chapter_7_redox_reactions_412d2a7d8e": [
+    ["At which electrode does oxidation occur in an electrochemical cell: anode or cathode?",["anode","Anode"],"Oxidation is loss of electrons and occurs at the anode."],
+    ["In the Zn–Cu galvanic cell, which metal supplies electrons to the external circuit? Enter the element symbol.",["Zn","zinc","Zinc"],"Zinc is oxidised to Zn²⁺ at the anode and supplies electrons."],
+    ["In a standard acidic permanganate titration, which causes the first lasting pale-pink endpoint: excess permanganate or excess Fe²⁺? Answer permanganate or iron.",["permanganate","Permanganate","MnO₄⁻","MnO4-"],"After all Fe²⁺ reacts, a slight excess of coloured permanganate remains and acts as the indicator."]
+  ],
+  "unit_ncert_class_11_chemistry_chapter_7_redox_reactions_16a9ee8e98": [
+    ["In a balanced redox reaction, are the numbers of electrons lost and gained equal or unequal?",["equal","Equal"],"Oxidation supplies exactly the electrons consumed in reduction."],
+    ["For Zn + 2Ag⁺ → Zn²⁺ + 2Ag, how many mol Ag form for each mol Zn consumed?",["2","2 mol","two"],"One zinc atom loses two electrons. Two silver ions each gain one."],
+    ["Does the decomposition CaCO₃ → CaO + CO₂ involve an oxidation state change? Answer yes or no.",["no","No"],"Calcium stays +2, carbon stays +4 and oxygen stays −2. This is not a redox change."]
+  ],
+  "unit_ncert_class_11_chemistry_chapter_8_organic_chemistry_some_basic_principles_and_techniques_51580ba567": [
+    ["What is the normal valency of carbon in the organic bonding examples?",["4","four","Four"],"Carbon typically makes four covalent bonds when bond order is counted."],
+    ["How many π bonds are present in HC≡CH?",["2","two"],"A carbon–carbon triple bond contains two π bonds and one σ bond."],
+    ["Which kind of overlap makes rotation about a C=C bond difficult: sideways p overlap or head-on σ overlap? Answer sideways or head-on.",["sideways","Sideways","sideways p overlap"],"Rotating would disrupt the sideways p overlap that forms the π bond."]
+  ],
+  "unit_ncert_class_11_chemistry_chapter_8_organic_chemistry_some_basic_principles_and_techniques_4edb490c10": [
+    ["Which functional group is indicated by the suffix -ol?",["hydroxyl","Hydroxyl","OH","–OH","-OH"],"The suffix -ol identifies the alcohol hydroxyl group."],
+    ["In CH₃CH₂CH(CH₃)CH₃, enter the methyl group locant under lowest-number numbering.",["2"],"Choose the four-carbon parent and number from the end closer to the substituent."],
+    ["What suffix (without any locant) indicates two alcohol groups as in HOCH₂CH₂OH?",["diol","-diol"],"Diol indicates two hydroxyl groups. The full name is ethane-1,2-diol."]
+  ],
+  "unit_ncert_class_11_chemistry_chapter_8_organic_chemistry_some_basic_principles_and_techniques_f5450796d4": [
+    ["Isomers have the same molecular formula. Are their structures identical or different?",["different","Different"],"Isomers differ in their arrangement of atoms while retaining the molecular formula."],
+    ["Which type of structural isomerism relates propan-1-ol and propan-2-ol? Enter chain, position or functional.",["position","Position","position isomerism"],"The alcohol group is on a different carbon of the same parent chain."],
+    ["When one electron in a shared pair goes to each fragment, is the bond cleavage homolytic or heterolytic?",["homolytic","Homolytic","homolysis"],"Homolytic fission shares the bonded electrons equally and forms radicals."]
+  ],
+  "unit_ncert_class_11_chemistry_chapter_8_organic_chemistry_some_basic_principles_and_techniques_42ad8d2759": [
+    ["Does a nucleophile donate or accept an electron pair?",["donate","Donate","donates"],"A nucleophile supplies a pair of electrons to an electrophile."],
+    ["A neutral water molecule attacks an electron-poor centre. Which atom in water supplies the lone pair? Enter its symbol.",["O","oxygen","Oxygen"],"Oxygen has lone pairs available for bonding even though H₂O is neutral."],
+    ["The inductive effect is transmitted primarily through which bonds, σ or π?",["σ","sigma","Sigma","sigma bonds"],"An inductive effect polarises the σ bond framework and diminishes with distance."]
+  ],
+  "unit_ncert_class_11_chemistry_chapter_8_organic_chemistry_some_basic_principles_and_techniques_235995632e": [
+    ["Is the electromeric effect during reagent attack temporary or permanent?",["temporary","Temporary"],"The electron-pair shift is associated with attack on a multiple bond and is temporary."],
+    ["In (CH₃)₂CH⁺, how many adjacent methyl C–H bonds can contribute to hyperconjugation?",["6","six"],"There are two adjacent methyl groups, each with three C–H bonds."],
+    ["Two miscible liquids have close boiling points. Which separation is commonly preferred: simple or fractional distillation?",["fractional","Fractional","fractional distillation"],"Repeated vaporisation and condensation in the fractionating column improve separation."]
   ],
   "unit_ncert_class_11_chemistry_chapter_8_organic_chemistry_some_basic_principles_and_techniques_1e06fb051d": [
-    ["For a TLC spot, which travelled distance is the denominator of R_f: the spot distance or the solvent-front distance? Answer ‘spot’ or ‘solvent front’.", ["solvent front", "Solvent front", "solvent-front"], "R_f is the spot distance divided by the solvent-front distance, both measured from the same starting line."],
-    ["On a TLC plate, the solvent front moves 8 cm and a spot moves 2 cm. Give the spot’s R_f as a decimal or fraction.", ["0.25", ".25", "1/4", "1 / 4", "¼"], "R_f = 2 cm / 8 cm = 0.25. The length units cancel."],
-    ["On a TLC plate, a spot has R_f = 0.60 and the solvent front travels 10 cm. Give the spot’s distance as a number in cm.", ["6", "6.0", "6 cm", "6.0 cm"], "Multiply R_f by the solvent-front distance. The spot travels 0.60 × 10 cm = 6 cm."]
+    ["For a TLC spot, which travelled distance is the denominator of R_f: the spot distance or the solvent-front distance? Answer ‘spot’ or ‘solvent front’.",["solvent front","Solvent front","solvent-front"],"R_f is the spot distance divided by the solvent-front distance, both measured from the same starting line."],
+    ["On a TLC plate, the solvent front moves 8 cm and a spot moves 2 cm. Give the spot’s R_f as a decimal or fraction.",["0.25",".25","1/4","1 / 4","¼"],"R_f = 2 cm / 8 cm = 0.25. The length units cancel."],
+    ["On a TLC plate, a spot has R_f = 0.60 and the solvent front travels 10 cm. Give the spot’s distance as a number in cm.",["6","6.0","6 cm","6.0 cm"],"Multiply R_f by the solvent-front distance. The spot travels 0.60 × 10 cm = 6 cm."]
+  ],
+  "unit_ncert_class_11_chemistry_chapter_8_organic_chemistry_some_basic_principles_and_techniques_e1d56abbfe": [
+    ["In complete combustion analysis, organic carbon is measured in which gas? Enter the formula.",["CO₂","CO2","carbon dioxide"],"Carbon is converted to CO₂, which is collected and weighed."],
+    ["A sample produces 0.44 g CO₂. Using C = 12 and O = 16, give the carbon mass in g.",["0.12",".12","0.12 g"],"CO₂ has molar mass 44 g mol⁻¹, of which 12 is carbon. 0.44 × 12/44 = 0.12 g."],
+    ["In the Dumas method, what is the collected nitrogen gas formula?",["N₂","N2"],"The method converts nitrogen in the compound into molecular nitrogen, N₂."]
+  ],
+  "unit_ncert_class_11_chemistry_chapter_8_organic_chemistry_some_basic_principles_and_techniques_f65169a9cd": [
+    ["To estimate oxygen by difference, subtract the percentages of all other elements from what total percentage?",["100","100%","100 %"],"Under the stated assumption that all other elements have been measured, mass percentages total 100%."],
+    ["A compound has 40% C and 6.7% H, and oxygen makes up everything else. Give the oxygen percentage.",["53.3","53.3%","53.3 %"],"100 − 40 − 6.7 = 53.3% by mass."],
+    ["In the weighed compound Mg₂P₂O₇, how many phosphorus atoms are in one formula unit?",["2","two"],"The subscript 2 multiplies the phosphorus contribution when converting the precipitate mass."]
+  ],
+  "unit_ncert_class_11_chemistry_chapter_8_organic_chemistry_some_basic_principles_and_techniques_4c54425608": [
+    ["Can recrystallisation purify a suitable solid through different solubilities in hot and cold solvent? Answer yes or no.",["yes","Yes"],"A suitable solvent dissolves the solid on heating and lets crystals form on cooling."],
+    ["A high-boiling organic liquid decomposes near its normal boiling point. Should the external pressure be reduced or increased for distillation?",["reduced","Reduced","reduce"],"Reducing the pressure lowers the boiling temperature and helps avoid thermal decomposition."],
+    ["Resonance contributors change the placement of electrons. Do they move the atomic nuclei to different structural positions? Answer yes or no.",["no","No"],"Resonance contributors describe different electron arrangements for the same nuclear skeleton."]
+  ],
+  "unit_ncert_class_11_chemistry_chapter_8_organic_chemistry_some_basic_principles_and_techniques_6e37b8a0f0": [
+    ["In the sodium-fusion halogen test, the halogen becomes a soluble halide ion or remains covalently bound? Answer halide or covalent.",["halide","Halide","halide ion"],"Sodium fusion converts covalently bound halogens into inorganic halide ions for detection."],
+    ["A 0.100 g sample yields 0.1435 g AgCl. Using AgCl = 143.5 and Cl = 35.5 g mol⁻¹, give the chlorine mass percentage.",["35.5","35.5%","35.5 %"],"The sample gives 0.001 mol AgCl, corresponding to 0.0355 g Cl. Divide by 0.100 g and multiply by 100."],
+    ["In CH₂=CH–C≡CH, what is the hybridisation of the final carbon bearing H?",["sp"],"The terminal triple-bond carbon has two σ-bond directions and two unhybridised p orbitals."]
+  ],
+  "unit_ncert_class_11_chemistry_chapter_9_hydrocarbons_269ed2ce74": [
+    ["Hydrocarbons contain carbon and which other element?",["hydrogen","Hydrogen","H"],"A hydrocarbon contains only carbon and hydrogen."],
+    ["Enter the molecular formula of the open-chain saturated alkane with five carbon atoms.",["C₅H₁₂","C5H12"],"An acyclic alkane follows CₙH₂ₙ₊₂, so n = 5 gives C₅H₁₂."],
+    ["Butane and 2-methylpropane have the same molecular formula. Do they differ in chain structure or in elemental composition?",["chain structure","chain","Chain","structure"],"Both are C₄H₁₀, with straight and branched carbon skeletons."]
+  ],
+  "unit_ncert_class_11_chemistry_chapter_9_hydrocarbons_78624c8196": [
+    ["Does complete hydrogenation of a carbon–carbon double bond consume or release H₂?",["consume","Consume","consumes"],"H₂ adds across the double bond, producing a saturated C–C bond."],
+    ["In Wurtz coupling of bromoethane alone, how many carbons are in the coupled alkane?",["4","four"],"The coupling joins two ethyl groups and produces butane."],
+    ["An alkanoate loses one carbon by soda-lime decarboxylation. How many carbons are in the alkane obtained from sodium propanoate?",["2","two"],"The carboxyl carbon is removed, leaving a two-carbon alkane, ethane."]
+  ],
+  "unit_ncert_class_11_chemistry_chapter_9_hydrocarbons_5d388f4543": [
+    ["Under ample oxygen, complete combustion of a hydrocarbon gives CO₂ and what other product? Enter its formula.",["H₂O","H2O","water","Water"],"Hydrogen in the hydrocarbon is oxidised to water."],
+    ["Balance CH₄ + ? O₂ → CO₂ + 2H₂O. Enter the coefficient of O₂.",["2","two"],"Products contain four oxygen atoms, supplied by two O₂."],
+    ["In radical chlorination, does a propagation step regenerate a radical or end both radicals? Answer regenerate or end.",["regenerate","Regenerate","regenerates"],"Propagation makes products or intermediates while producing another radical to continue the chain."]
+  ],
+  "unit_ncert_class_11_chemistry_chapter_9_hydrocarbons_7a6bc9b36c": [
+    ["Do different ethane conformations arise from rotation about the C–C σ bond or from breaking the C–C bond? Answer rotation or breaking.",["rotation","Rotation"],"Rotation changes spatial orientation while atom connectivity remains the same."],
+    ["Which ethane conformation has lower energy: staggered or eclipsed?",["staggered","Staggered"],"The staggered arrangement reduces torsional strain relative to eclipsed ethane."],
+    ["Does cracking generally produce smaller or larger hydrocarbons than the starting material?",["smaller","Smaller"],"Cracking splits larger hydrocarbons into smaller molecules."]
+  ],
+  "unit_ncert_class_11_chemistry_chapter_9_hydrocarbons_89ff9c631c": [
+    ["What bond must an alkene parent chain contain? Answer C=C or C≡C.",["C=C","C = C","double bond","Double bond"],"The parent chain must include the carbon–carbon double bond."],
+    ["Name the alkene CH₂=CH–CH₂–CH₃ using its double-bond locant.",["but-1-ene","But-1-ene","1-butene"],"The four-carbon chain is numbered from the end closer to the double bond."],
+    ["Can CH₂=CH–CH₃ show cis/trans isomerism at its double bond? Answer yes or no.",["no","No"],"The terminal double-bond carbon has two identical H substituents, so cis/trans isomerism is impossible."]
+  ],
+  "unit_ncert_class_11_chemistry_chapter_9_hydrocarbons_70303b4a86": [
+    ["Which hydrogen halide shows the standard peroxide effect in the textbook: HCl, HBr or HI?",["HBr"],"The energetics of the radical chain favour HBr in the standard peroxide-effect example."],
+    ["Propene reacts with HBr under suitable peroxide conditions. Enter the bromine locant of the main product.",["1","1-bromopropane"],"Under these conditions the radical pathway gives terminal bromination and 1-bromopropane."],
+    ["Ozonolysis used for structure identification breaks a carbon–carbon double bond or a C–H bond? Answer C=C or C–H.",["C=C","C = C","double bond"],"Cleaving the alkene double bond yields fragments that reveal where it was located."]
   ],
   "unit_ncert_class_11_chemistry_chapter_9_hydrocarbons_d69d90b2ac": [
-    ["How many π bonds make up part of one carbon–carbon triple bond? Enter a number.", ["2", "2.0"], "One carbon–carbon triple bond consists of one σ bond and two π bonds."],
-    ["How many σ bonds in total are in ethyne, H–C≡C–H? Enter a number.", ["3", "3.0"], "The carbon–carbon triple bond contributes one σ bond. The two C–H bonds add two more."],
-    ["How many π bonds in total are in propyne, CH₃–C≡CH? Enter a number.", ["2", "2.0"], "The triple bond contributes two π bonds. The single bonds contribute no π bonds."]
+    ["How many π bonds make up part of one carbon–carbon triple bond? Enter a number.",["2","2.0"],"One carbon–carbon triple bond consists of one σ bond and two π bonds."],
+    ["How many σ bonds in total are in ethyne, H–C≡C–H? Enter a number.",["3","3.0"],"The carbon–carbon triple bond contributes one σ bond. The two C–H bonds add two more."],
+    ["How many π bonds in total are in propyne, CH₃–C≡CH? Enter a number.",["2","2.0"],"The triple bond contributes two π bonds. The single bonds contribute no π bonds."]
+  ],
+  "unit_ncert_class_11_chemistry_chapter_9_hydrocarbons_01a8f9ca57": [
+    ["Complete hydrogenation of an alkyne requires how many mol H₂ per mol of one triple bond?",["2","2 mol","two"],"One mol H₂ reduces the triple bond to a double bond and another reduces it to a single bond."],
+    ["How many mol H₂ completely hydrogenate 0.25 mol ethyne?",["0.50","0.5",".5","0.50 mol","0.5 mol"],"Multiply 0.25 mol ethyne by two to obtain 0.50 mol H₂."],
+    ["Cyclic trimerisation of ethyne produces what six-carbon aromatic compound?",["benzene","Benzene","C₆H₆","C6H6"],"Three C₂H₂ molecules supply the six carbons and six hydrogens of benzene."]
+  ],
+  "unit_ncert_class_11_chemistry_chapter_9_hydrocarbons_ece0f0ec2f": [
+    ["How many π electrons are delocalised over the benzene ring?",["6","six"],"Each sp² ring carbon contributes one p electron to the delocalised π system."],
+    ["Are the six C–C bond lengths in benzene equal or alternating?",["equal","Equal"],"Delocalisation gives equivalent C–C bonds rather than fixed alternating bond lengths."],
+    ["Which typical reaction class restores the benzene π system after the intermediate forms: electrophilic substitution or simple addition? Answer substitution or addition.",["substitution","Substitution","electrophilic substitution"],"Loss of a proton after the electrophile attaches restores aromaticity."]
+  ],
+  "unit_ncert_class_11_chemistry_chapter_9_hydrocarbons_92903dca06": [
+    ["In electrophilic substitution on toluene, is the methyl group generally ortho/para-directing or meta-directing? Answer ortho/para or meta.",["ortho/para","ortho para","ortho and para","Ortho/para"],"The methyl group favours ortho and para substitution relative to its position."],
+    ["In an NCERT alkene-structure problem, reductive ozonolysis produces two ethanal molecules. Enter the four-carbon alkene with its double-bond locant.",["but-2-ene","But-2-ene","2-butene"],"Join the two carbonyl carbons with a double bond. Each had a methyl and H, giving but-2-ene without identifying its stereoisomer."],
+    ["Is the nitro group on nitrobenzene generally ortho/para-directing or meta-directing? Answer ortho/para or meta.",["meta","Meta","meta-directing"],"The electron-withdrawing nitro group makes the meta product relatively favoured in electrophilic aromatic substitution."]
   ]
 }

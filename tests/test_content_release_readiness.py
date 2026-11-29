@@ -129,8 +129,9 @@ class ContentReleaseReadinessTests(unittest.TestCase):
         self.assertEqual(result["published"]["chapters"], 0)
         self.assertEqual(
             set(result),
-            {"status", "scope", "expected", "published", "release"},
+            {"status", "scope", "expected", "published", "release", "graded_notes"},
         )
+        self.assertEqual(result["graded_notes"], {"ready": False, "covered_subtopics": 0, "expected_subtopics": 129})
 
 
 class PublicHealthReleaseSignalTests(unittest.TestCase):

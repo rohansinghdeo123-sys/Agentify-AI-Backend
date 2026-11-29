@@ -28,10 +28,13 @@ from Logic.content_pipeline import (
     _prefer_formula_fallback,
     build_coverage_report,
     chunk_pages,
+    consolidate_concept_payloads,
     embed_missing_chunks,
     generate_concepts_for_chapter,
     infer_metadata_from_pdf_path,
     ingest_pdf_file,
+    import_concepts_for_chapter,
+    publish_chapter,
     search_approved_content,
     validate_concept_payloads,
     approve_chapter,
@@ -40,6 +43,48 @@ from models import ContentChapter, ContentChunk, ContentConcept, ContentPage
 
 
 class ContentPipelineTests(unittest.TestCase):
+    def test_adaptive_publication_requires_a_complete_scoped_bank(self):
+        factory = self._session_factory()
+        with factory() as db:
+            chapter = ContentChapter(slug="motion_checks", chapter_name="Motion", chapter_number=2,
+                                     class_level="Class 11", subject="Physics", board="NCERT", source_hash="reviewed-source")
+            db.add(chapter)
+            db.flush()
+            db.add(ContentPage(chapter_id=chapter.id, page_number=1, char_count=150, extraction_quality=1,
+                               text="Average velocity uses displacement. Average speed uses distance travelled."))
+            velocity = {"concept_id":"average_velocity", "title":"Average velocity", "source_pages":[1],
+                        "definition":"Displacement divided by elapsed time.", "note_checks":[
+                {"evidence_kind":"core", "question":"Which quantity is divided by time?", "accepted_answers":["displacement"], "answer":"Use displacement."},
+                {"evidence_kind":"application", "question":"What is the average velocity for 8 m east in 2 s?", "accepted_answers":["4 m/s east"], "answer":"8 m / 2 s = 4 m/s east."},
+                {"evidence_kind":"recall", "question":"What is the average velocity for a trip that returns to its start?", "accepted_answers":["0"], "answer":"The displacement is zero."},
+            ]}
+            speed = {"concept_id":"average_speed", "title":"Average speed", "source_pages":[1],
+                     "definition":"Distance travelled divided by elapsed time."}
+            imported = import_concepts_for_chapter(db, chapter.id, [velocity, speed])
+            self.assertFalse(imported.validation_report["notes_modes_ready"])
+            self.assertEqual(imported.validation_report["missing_note_check_concept_ids"], ["average_speed"])
+            with self.assertRaisesRegex(ValueError, "not ready"):
+                publish_chapter(db, chapter.id)
+
+            speed["note_checks"] = [
+                {"evidence_kind":"core", "question":"What path quantity is divided by time?", "accepted_answers":["distance"], "answer":"Use the total distance travelled."},
+                {"evidence_kind":"application", "question":"What is the average speed for travelling 9 m in 3 s?", "accepted_answers":["3 m/s"], "answer":"9 m / 3 s = 3 m/s."},
+                {"evidence_kind":"recall", "question":"Can a round trip have a nonzero average speed?", "accepted_answers":["yes"], "answer":"The travelled distance can be positive."},
+            ]
+            payload = consolidate_concept_payloads([velocity, speed], chapter_key=chapter.slug)
+            import_concepts_for_chapter(db, chapter.id, payload)
+            published = publish_chapter(db, chapter.id)
+            self.assertTrue(published.validation_report["notes_modes_ready"])
+            self.assertEqual(published.status, "published")
+            saved = {row.concept_id: row.raw_json["note_checks"] for row in db.query(ContentConcept).all()}
+            self.assertEqual(saved, {item["concept_id"]:item["note_checks"] for item in (velocity,speed)})
+
+            invalid = {**velocity, "note_checks": [*velocity["note_checks"][:2],
+                {**velocity["note_checks"][2], "question":"  WHICH quantity is divided by time!  "}]}
+            validated, issues = validate_concept_payloads([invalid], available_pages=[1])
+            self.assertFalse(validated)
+            self.assertEqual(issues[0]["severity"], "error")
+
     def test_generation_pacing_defaults_to_safe_groq_window(self):
         self.assertEqual(
             _default_generation_batch_delay(

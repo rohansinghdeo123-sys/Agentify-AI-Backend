@@ -5,6 +5,7 @@ not a claim that those future textbooks have already been uploaded/published.
 No model, embedding provider, Chemistry assets or live student data is used.
 """
 from copy import deepcopy
+from datetime import date
 
 import pytest
 from fastapi import FastAPI
@@ -14,7 +15,7 @@ from sqlalchemy.orm import Session
 from sqlalchemy.pool import StaticPool
 
 from app.security import verify_firebase_user
-from Logic.content_pipeline import NoteCheckPayload
+from Logic.content_pipeline import validate_note_check_bank
 from database import Base, get_db
 from models import AdaptiveNoteLesson, AICoachProfile, ContentChapter, ContentConcept, TestHistory as History
 from routers.study import router as study_router
@@ -130,29 +131,39 @@ def _get(client,chapter,unit,**params):
     return response.json()
 
 
-def test_daily_notes_use_approved_exact_skill_checks_for_future_subjects(future):
+def test_daily_notes_use_approved_exact_skill_checks_for_future_subjects(future, monkeypatch):
     db, client, chapter, curriculum, concepts = future
     unit = curriculum['units'][0]
     skill = unit['ncert_subtopics'][0]['id']
     source = concepts[skill]
-    question, answer = (
-        ('Enter the degree of a quadratic equation.', '2') if chapter.subject == 'Mathematics'
-        else ('Enter the quantity per unit time that defines velocity.', 'displacement')
-    )
-    check = NoteCheckPayload(evidence_kind='core', question=question, answer=source.definition, accepted_answers=[answer])
-    source.raw_json = {'note_checks': [check.model_dump()]}
+    items = [
+        ("What is the degree of a quadratic equation?", "2", "A quadratic equation has degree two."),
+        ("What is the coefficient of x² in x² − 5x + 6 = 0?", "1", "The coefficient of x² is implicitly 1."),
+        ("Is 4x − 1 = 0 quadratic? Answer yes or no.", "no", "The highest nonzero power is 1, so the equation is linear."),
+    ] if chapter.subject == 'Mathematics' else [
+        ("What quantity divided by elapsed time gives average velocity?", "displacement", "Average velocity is displacement per elapsed time."),
+        ("A displacement of 12 m east takes 3 s. Enter the average velocity magnitude in m/s.", "4", "12 m ÷ 3 s = 4 m/s east."),
+        ("A student returns to their starting point after 10 s. Enter the average velocity in m/s.", "0", "The net displacement is zero."),
+    ]
+    bank = validate_note_check_bank([
+        {'evidence_kind': kind, 'question': question, 'answer': explanation, 'accepted_answers': [answer]}
+        for kind, (question, answer, explanation) in zip(('core', 'application', 'recall'), items)
+    ])
+    source.raw_json = {'note_checks': [item.model_dump() for item in bank]}
     db.commit()
-    data = _get(client, chapter, {**unit, 'id': skill}, study_timezone='Asia/Kolkata')
-    task = data['daily']['tasks'][0]
-    assert task['skill_id'] == skill
-    assert task['mode'] == 'new_to_it'
-    assert task['check']['kind'] == 'core'
-    receipt = client.post(f"/notes/daily/{data['daily']['id']}/events", json={
-        'kind': 'check', 'skill_id': skill, 'item_id': task['check']['id'],
-        'answer': source.raw_json['note_checks'][0]['accepted_answers'][0],
-    })
-    assert receipt.status_code == 200, receipt.text
-    assert receipt.json()['feedback']['correct'] is True
+    for index, mode in enumerate(('new_to_it', 'know_the_basics', 'know_the_basics', 'mostly_confident')):
+        monkeypatch.setattr('services.daily_notes_service.study_date', lambda zone: date(2026, 11, index + 1))
+        data = _get(client, chapter, {**unit, 'id': skill}, study_timezone='Asia/Kolkata')
+        task = data['daily']['tasks'][0]
+        assert task['skill_id'] == skill and task['mode'] == mode
+        if index < len(bank):
+            assert task['check']['kind'] == bank[index].evidence_kind
+            receipt = client.post(f"/notes/daily/{data['daily']['id']}/events", json={
+                'kind': 'check', 'skill_id': skill, 'item_id': task['check']['id'],
+                'answer': bank[index].accepted_answers[0],
+            })
+            assert receipt.status_code == 200, receipt.text
+            assert receipt.json()['feedback']['correct'] is True
 
 
 def test_future_subject_every_topic_subtopic_and_all_nine_views_are_scoped(future):

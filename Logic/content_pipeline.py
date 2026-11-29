@@ -150,6 +150,18 @@ class NoteCheckPayload(BaseModel):
         return list(dict.fromkeys(value.strip() for value in values))
 
 
+def validate_note_check_bank(checks: List[Any]) -> List[NoteCheckPayload]:
+    if not isinstance(checks, list) or not 3 <= len(checks) <= 30:
+        raise ValueError("Supply core, application and recall checks for the same source concept.")
+    items = [NoteCheckPayload.model_validate(check) for check in checks]
+    if {check.evidence_kind for check in items} != {"core", "application", "recall"}:
+        raise ValueError("Every reviewed bank needs a core, an application and a recall check.")
+    prompts = {" ".join(check.question.casefold().split()).rstrip(" .!?") for check in items}
+    if len(prompts) != len(items):
+        raise ValueError("Each check must ask a distinct question.")
+    return items
+
+
 class ContentConceptPayload(BaseModel):
     concept_id: str = Field(min_length=2, max_length=140)
     title: str = Field(min_length=2, max_length=220)
@@ -175,6 +187,11 @@ class ContentConceptPayload(BaseModel):
     source_concept_ids: List[str] = Field(default_factory=list)
     # Optional, editor-reviewed checks scoped to this exact concept.
     note_checks: Optional[List[NoteCheckPayload]] = Field(default=None, max_length=30, exclude_if=lambda value: value is None)
+
+    @field_validator("note_checks")
+    @classmethod
+    def validate_reviewed_checks(cls, value: Optional[List[NoteCheckPayload]]) -> Optional[List[NoteCheckPayload]]:
+        return validate_note_check_bank(value) if value is not None else None
 
     @field_validator("concept_id")
     @classmethod
@@ -896,7 +913,8 @@ def validate_concept_payloads(
         try:
             concept = ContentConceptPayload.model_validate(item)
         except ValidationError as exc:
-            issues.append({"severity": "error", "index": index, "message": "Concept schema validation failed.", "details": exc.errors()})
+            issues.append({"severity": "error", "index": index, "message": "Concept schema validation failed.",
+                           "details": exc.errors(include_context=False)})
             continue
         if concept.concept_id in seen_ids:
             # Overlapping batches re-emit the same concept; keep the first
@@ -950,9 +968,13 @@ def build_coverage_report(
     # only a title. Check the actual fields the notes reader can teach from on
     # every approval, including edits made after the original ingestion report.
     from services.notes_formula_values import formula_blocks
-    current_issues = [issue for issue in issues if issue.get("check") not in {"notes_teaching_coverage","notes_topic_identity","notes_formula_structure"}]
+    current_issues = [issue for issue in issues if issue.get("check") not in {
+        "notes_teaching_coverage", "notes_topic_identity", "notes_formula_structure", "notes_mode_coverage",
+    }]
     missing_teaching = []
     seen_topic_ids, invalid_topic_ids, invalid_formula_ids = set(), [], []
+    missing_note_checks, invalid_note_checks = [], []
+    has_note_checks = False
     for index, concept in enumerate(concepts):
         def value(field):
             return concept.get(field) if isinstance(concept, dict) else getattr(concept, field, None)
@@ -962,6 +984,18 @@ def build_coverage_report(
             current_issues.append({"severity":"error", "check":"notes_topic_identity",
                 "concept_id":value("concept_id"), "message":"Notes topics require distinct nonempty source IDs."})
         seen_topic_ids.add(topic_id)
+        checks = value("note_checks")
+        raw = value("raw_json")
+        if checks is None and isinstance(raw, dict):
+            checks = raw.get("note_checks")
+        if checks is None:
+            missing_note_checks.append(topic_id)
+        else:
+            has_note_checks = True
+            try:
+                validate_note_check_bank(checks)
+            except ValueError:
+                invalid_note_checks.append(topic_id)
         texts = [value("definition"), value("core_explanation")]
         for field in ["key_points", "examples", "properties", "applications"]:
             supplied = value(field)
@@ -983,8 +1017,15 @@ def build_coverage_report(
             current_issues.append({"severity":"error", "check":"notes_teaching_coverage",
                 "concept_id":concept_id, "issues":["missing_teaching_content"],
                 "message":"This topic has no readable teaching content for Study Lab Notes."})
+    if has_note_checks and (missing_note_checks or invalid_note_checks):
+        current_issues.append({
+            "severity": "error", "check": "notes_mode_coverage",
+            "message": "Complete the reviewed core, application and recall checks on every concept before publishing this adaptive chapter.",
+            "missing_concept_ids": missing_note_checks, "invalid_concept_ids": invalid_note_checks,
+        })
     blocking_issues = [issue for issue in current_issues if issue.get("severity") == "error"]
     missing_pages = sorted(extracted_pages - concept_pages) if concepts else sorted(extracted_pages)
+    notes_ready = bool(concepts and not missing_teaching and not invalid_topic_ids and not invalid_formula_ids)
 
     return {
         "page_count": len(page_numbers),
@@ -996,7 +1037,10 @@ def build_coverage_report(
         "coverage_score": round(coverage_score, 3),
         "extraction_quality": round(extraction_quality, 3),
         "issues": current_issues,
-        "notes_ready": bool(concepts and not missing_teaching and not invalid_topic_ids and not invalid_formula_ids),
+        "notes_ready": notes_ready,
+        "notes_modes_ready": notes_ready and not missing_note_checks and not invalid_note_checks,
+        "missing_note_check_concept_ids": missing_note_checks,
+        "invalid_note_check_concept_ids": invalid_note_checks,
         "missing_teaching_concept_ids": missing_teaching,
         "invalid_notes_topic_ids": invalid_topic_ids,
         "invalid_notes_formula_ids": sorted(set(invalid_formula_ids)),
@@ -1841,6 +1885,11 @@ def consolidate_concept_payloads(
 
     for unit in units:
         members: List[ContentConceptPayload] = list(unit["concepts"])
+        if any(member.note_checks for member in members):
+            # Keep reviewed questions attached to the exact NCERT concept.
+            # The catalog can still group the concepts in one learning unit.
+            merged.extend(member.model_dump() for member in members)
+            continue
         if len(members) == 1:
             raw = members[0].model_dump()
             raw["source_concept_ids"] = _unique_values(

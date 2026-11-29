@@ -33,10 +33,13 @@ def _insert_once(db, record):
 
 def progress(events):
     """Reconstruct scaffolding and spacing from ordered, attributable evidence."""
-    core = application = recall = latest = None
+    core = application = recall = latest = latest_self_check = None
     reviews = misses = 0
     for event in events:
         if event.assisted or event.kind in {"time", "read"}:
+            continue
+        if event.kind == "self_check":
+            latest_self_check = event
             continue
         latest = event
         if event.correct is False:
@@ -58,8 +61,10 @@ def progress(events):
                 reviews += 1
     mode = "mostly_confident" if recall else "know_the_basics" if core else "new_to_it"
     due = None
-    if latest and (core or latest.kind == "self_check"):
+    if latest and core:
         due = latest.study_date + timedelta(days=(1, 3, 7, 14, 30)[min(reviews, 4)])
+    elif latest_self_check and not misses:
+        due = latest_self_check.study_date + timedelta(days=3)
     return mode, due, misses, bool(application)
 
 
@@ -78,9 +83,11 @@ def _checks(sections, skill, pages=()):
             graded = (kind in {"core", "application", "recall"} and isinstance(accepted, list)
                       and bool(accepted) and all(isinstance(v, str) and v.strip() for v in accepted))
             item_id = digest([skill, " ".join(question.casefold().split())])
+            if not graded and item_id in checks:
+                continue
             checks[item_id] = {"id": item_id, "kind": kind if graded else "self_check",
                                "question": question, "answer": answer, "accepted": accepted if graded else [],
-                               "source_pages": section.get("source_pages", [])}
+                               "source_pages": item.get("source_pages", section.get("source_pages", []))}
     if not checks:
         for page in pages:
             for item in page.get("interrupts", []):
@@ -94,14 +101,19 @@ def _checks(sections, skill, pages=()):
 def _choose_check(bank, events, mode, due, today, applied, *, recall_only=False):
     tried = {e.item_id for e in events if e.study_date == today}
     lately = {e.item_id: e.study_date for e in events}
+    recall_due = applied and due and due <= today
     if recall_only:
-        kinds = ("recall", "self_check")
+        kinds = ("recall", "self_check") if recall_due else ("self_check",)
     elif mode == "new_to_it":
         kinds = ("core", "self_check")
-    elif not applied or not due or due > today:
+    elif recall_due:
+        kinds = ("recall", "application", "self_check")
+    elif not applied:
         kinds = ("application", "self_check")
     else:
-        kinds = ("recall", "application", "self_check")
+        # Preserve the recall date once application has been demonstrated.
+        # A recap while waiting must not reset the spacing interval.
+        kinds = ("self_check",)
     for kind in kinds:
         available = [item for item in bank if item["kind"] == kind and item["id"] not in tried]
         if available:
@@ -209,10 +221,15 @@ def daily_notes(db, user_id, material, pages, topic_id, allocated_minutes, zone)
         recall_only = bool(tasks)
         if recall_only and (compact or not due or due > today):
             continue
-        approach = ("retrieve" if recall_only else "repair" if misses else {
-            "new_to_it": "foundation", "know_the_basics": "apply", "mostly_confident": "retrieve",
-        }[mode])
         chosen = _choose_check(bank[sid], history[sid], mode, due, today, applied, recall_only=recall_only)
+        if recall_only and not chosen:
+            continue
+        if misses and not recall_only:
+            approach = "repair"
+        elif recall_only or mode == "mostly_confident" or (chosen and chosen["kind"] == "recall"):
+            approach = "retrieve"
+        else:
+            approach = "foundation" if mode == "new_to_it" else "apply"
         blocks = _steps(pages, sid, approach, 2 if compact or recall_only else 4)
         page = next((p for p in pages if sid in p.get("source_section_ids", [])), None)
         tasks.append({"skill_id": sid, "title": skill["title"], "mode": mode, "approach": approach,
