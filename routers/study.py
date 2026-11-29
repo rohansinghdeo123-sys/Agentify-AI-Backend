@@ -412,6 +412,8 @@ def save_daily_notes_event(
     db: Session = Depends(get_db),
     current_user: Dict[str, Any] = Depends(verify_firebase_user),
 ):
+    """Save a notes event. Graded checks accept equivalent wording under the approved rubric."""
+    from services.notes_answer_grading import NotesGradingUnavailable
     from services.daily_notes_service import record_daily_event
 
     try:
@@ -419,6 +421,8 @@ def save_daily_notes_event(
         db.commit()
     except LookupError as exc:
         raise HTTPException(404, str(exc)) from exc
+    except NotesGradingUnavailable as exc:
+        raise HTTPException(503, str(exc)) from exc
     except ValueError as exc:
         raise HTTPException(422, str(exc)) from exc
     return result

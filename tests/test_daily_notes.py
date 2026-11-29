@@ -12,6 +12,7 @@ from database import Base, get_db
 from models import NotesStudyEvent, TestHistory as AssessmentHistory
 from routers.study import router
 from services import daily_notes_service as daily
+from services import notes_answer_grading as grading
 from services.content_release_readiness import content_release_readiness
 from services.notes_material_service import _chemistry_checks, retrieve_material
 from services.teacher_notes_service import teacher_curricula
@@ -97,6 +98,55 @@ def test_chemistry_daily_modes_follow_scored_evidence_through_day_30(workspace):
     assert open_notes()["daily"]["tasks"][0]["mode"] == "new_to_it"
     assert client.post(f'/notes/daily/{confident["daily"]["id"]}/events',
                        json={"kind": "time", "seconds": 20}).status_code == 404
+
+
+def _measurement_check(client):
+    response = client.get("/notes/some_basic_concepts_of_chemistry", params={
+        "topic_id": "1.3", "subject": "Chemistry", "class_level": "Class 11", "study_timezone": "Asia/Kolkata",
+    })
+    assert response.status_code == 200, response.text
+    return response.json()["daily"]
+
+
+def test_student_measurement_answer_earns_credit_and_unlocks_application(workspace, monkeypatch):
+    db, client, clock = workspace
+    def unexpected_review(*args, **kwargs):
+        pytest.fail("The common paraphrase should be graded without a model.")
+    monkeypatch.setattr(grading.model_gateway, "complete", unexpected_review)
+
+    plan = _measurement_check(client)
+    task = plan["tasks"][0]
+    assert task["check"]["question"] == "A physical measurement states a number and what else?"
+    response = client.post(f'/notes/daily/{plan["id"]}/events', json={
+        "kind": "check", "skill_id": "1.3", "item_id": task["check"]["id"], "answer": "Unit of Measurement",
+    })
+    assert response.status_code == 200
+    assert response.json()["feedback"]["correct"] is True
+    assert db.query(NotesStudyEvent).one().correct is True
+    clock["day"] += timedelta(days=1)
+    assert _measurement_check(client)["tasks"][0]["mode"] == "know_the_basics"
+
+
+def test_model_failure_keeps_answer_retryable_and_wrong_answer_remains_wrong(workspace, monkeypatch):
+    db, client, clock = workspace
+    plan = _measurement_check(client)
+    url = f'/notes/daily/{plan["id"]}/events'
+    payload = {"kind": "check", "skill_id": "1.3", "item_id": plan["tasks"][0]["check"]["id"],
+               "answer": "It should also state a second number, rather than a unit."}
+    monkeypatch.setattr(grading, "enforce_user_quota", lambda uid, quota: None)
+    monkeypatch.setattr(grading.model_gateway, "complete", lambda *args, **kwargs: "provider error content")
+    failed = client.post(url, json=payload)
+    assert failed.status_code == 503
+    assert db.query(NotesStudyEvent).count() == 0
+    assert _measurement_check(client)["tasks"][0]["feedback"] is None
+
+    monkeypatch.setattr(grading.model_gateway, "complete", lambda *args, **kwargs: '{"verdict":"incorrect"}')
+    marked = client.post(url, json=payload)
+    assert marked.status_code == 200
+    assert marked.json()["feedback"]["correct"] is False
+    assert db.query(NotesStudyEvent).one().correct is False
+    clock["day"] += timedelta(days=1)
+    assert _measurement_check(client)["tasks"][0]["mode"] == "new_to_it"
 
 
 def test_every_released_chemistry_subtopic_reaches_all_three_modes(workspace):

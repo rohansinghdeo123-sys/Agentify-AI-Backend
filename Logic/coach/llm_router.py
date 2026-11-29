@@ -220,6 +220,7 @@ class LLMRouter:
         model: str,
         messages: List[Dict[str, Any]],
         stream: bool,
+        request_timeout_seconds: float | None = None,
         **kwargs: Any,
     ) -> Any:
         base_url = self._provider_base_url(provider)
@@ -235,7 +236,7 @@ class LLMRouter:
             f"{base_url}/chat/completions",
             headers=self._headers_for(provider),
             json=payload,
-            timeout=coach_settings.llm_timeout_seconds,
+            timeout=request_timeout_seconds or coach_settings.llm_timeout_seconds,
             stream=stream,
         )
         response.raise_for_status()
@@ -291,16 +292,25 @@ class LLMRouter:
         stream: bool,
         **kwargs: Any,
     ) -> Any:
+        return self._send_completion(route=route, messages=messages, stream=stream, **kwargs)
+
+    def _send_completion(
+        self,
+        *,
+        route: ModelRoute,
+        messages: List[Dict[str, Any]],
+        stream: bool,
+        request_timeout_seconds: float | None = None,
+        **kwargs: Any,
+    ) -> Any:
         provider = route.provider
-        if provider in self._provider_clients:
-            return self._provider_clients[provider].chat.completions.create(
-                model=route.model,
-                messages=messages,
-                stream=stream,
-                **kwargs,
-            )
-        if provider == "groq":
-            return self._groq_client().chat.completions.create(
+        client = self._provider_clients.get(provider)
+        if client is None and provider == "groq":
+            client = self._groq_client()
+        if client is not None:
+            if request_timeout_seconds is not None:
+                client = client.with_options(timeout=request_timeout_seconds, max_retries=0)
+            return client.chat.completions.create(
                 model=route.model,
                 messages=messages,
                 stream=stream,
@@ -311,6 +321,7 @@ class LLMRouter:
             model=route.model,
             messages=messages,
             stream=stream,
+            request_timeout_seconds=request_timeout_seconds,
             **kwargs,
         )
 
@@ -504,6 +515,8 @@ class LLMRouter:
         role: str,
         messages: Iterable[Dict[str, Any]],
         complexity: str = "balanced",
+        *,
+        request_timeout_seconds: float | None = None,
         **kwargs: Any,
     ) -> str:
         last_error: Exception | None = None
@@ -519,6 +532,7 @@ class LLMRouter:
         if not candidates:
             raise RuntimeError("No configured LLM provider route is available.")
 
+        deadline = time.monotonic() + request_timeout_seconds if request_timeout_seconds is not None else None
         skipped_for_budget = 0
         for attempt, route in enumerate(candidates, start=1):
             if not self._budget_allows(route):
@@ -538,11 +552,17 @@ class LLMRouter:
                 continue
 
             started_at = time.perf_counter()
+            remaining = deadline - time.monotonic() if deadline is not None else None
+            if remaining is not None and remaining <= 0:
+                raise TimeoutError("Model response deadline exceeded.")
             try:
-                response = self._create_completion(
+                send = self._create_completion if remaining is None else self._send_completion
+                request_options = {} if remaining is None else {"request_timeout_seconds": remaining}
+                response = send(
                     route=route,
                     messages=message_rows,
                     stream=False,
+                    **request_options,
                     **kwargs,
                 )
                 content = (response.choices[0].message.content or "").strip()

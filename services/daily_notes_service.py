@@ -1,14 +1,13 @@
 """Private, evidence-led daily notes over the existing source-bound reader."""
 
 from datetime import date, datetime, timedelta, timezone
-import re
-import unicodedata
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from sqlalchemy import func
 from sqlalchemy.exc import IntegrityError
 
 from models import NotesStudyDay, NotesStudyEvent
+from services.notes_answer_grading import deterministic_grade, review_answer
 from services.notes_material_service import digest
 from services.notes_scope_service import identity
 
@@ -242,13 +241,6 @@ def daily_notes(db, user_id, material, pages, topic_id, allocated_minutes, zone)
     return _public(db, row)
 
 
-def _normalized_answer(value):
-    # Preserve chemical case and placement of subscripts. Normalize only
-    # typography and whitespace. Numeric and unit variants are explicitly vetted.
-    value = unicodedata.normalize("NFC", value).translate(str.maketrans("−–", "--"))
-    return re.sub(r"\s+", " ", value.strip())
-
-
 def _check_key(row, task):
     return digest([row.user_id, row.curriculum_key, row.unit_id, task["skill_id"], row.study_date, task["check"]["id"]])
 
@@ -287,13 +279,22 @@ def record_daily_event(db, user_id, day_id, *, kind, skill_id=None, item_id=None
     if not task:
         raise ValueError("This check is outside the daily lesson")
     item = task["check"]
+    event_id = _check_key(row, task)
+    prior = db.get(NotesStudyEvent, event_id)
+    if prior:
+        return {"saved": True, "feedback": _feedback(prior, item)}
     if item["kind"] == "self_check":
         correct = None
     else:
         if not answer or not answer.strip():
             raise ValueError("Enter an answer before checking")
-        correct = _normalized_answer(answer) in {_normalized_answer(v) for v in item["accepted"]}
-    event = _insert_once(db, NotesStudyEvent(id=_check_key(row, task), **scope, skill_id=skill_id, kind=item["kind"],
+        correct = deterministic_grade(answer, item)
+        if correct is None:
+            # Only reads have occurred on this request. Release the database
+            # connection while the reviewer works on the snapshot.
+            db.rollback()
+            correct = review_answer(answer, item, user_id)
+    event = _insert_once(db, NotesStudyEvent(id=event_id, **scope, skill_id=skill_id, kind=item["kind"],
                                             item_id=item_id, correct=correct, assisted=assisted))
     return {"saved": True, "feedback": _feedback(event, item)}
 
