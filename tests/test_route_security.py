@@ -1,16 +1,35 @@
 import os
 import unittest
+from unittest.mock import patch
 
 os.environ.setdefault("ALLOW_SQLITE_FALLBACK", "true")
 os.environ["DATABASE_URL"] = ""
 
+from fastapi import HTTPException
 from fastapi.testclient import TestClient
 
 import main
-from app import config
+from app import config, security
 from app.security import is_backend_admin, is_founder_admin, verify_firebase_user
 
 STUDENT = {"uid": "student-1", "email": "student@example.com"}
+
+
+class PasswordVerificationTests(unittest.TestCase):
+    def test_only_unverified_password_tokens_are_blocked(self):
+        for provider, verified in (("password", False), ("password", True), ("google.com", True), ("phone", False)):
+            with self.subTest(provider=provider, verified=verified):
+                claims = {**STUDENT, "firebase": {"sign_in_provider": provider}, "email_verified": verified}
+                with patch.object(security, "FIREBASE_ADMIN_READY", True), patch.object(
+                    security.firebase_auth, "verify_id_token", return_value=claims
+                ) as verify:
+                    if provider == "password" and not verified:
+                        with self.assertRaises(HTTPException) as blocked:
+                            verify_firebase_user("Bearer test-token")
+                        self.assertEqual(blocked.exception.status_code, 403)
+                    else:
+                        self.assertEqual(verify_firebase_user("Bearer test-token"), claims)
+                verify.assert_called_once_with("test-token", check_revoked=True)
 
 
 class RouteSecurityTests(unittest.TestCase):

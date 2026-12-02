@@ -121,12 +121,21 @@ def verify_firebase_user(
     token = get_bearer_token(authorization)
 
     try:
-        return firebase_auth.verify_id_token(token, check_revoked=True)
+        decoded_token = firebase_auth.verify_id_token(token, check_revoked=True)
     except Exception:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Invalid or expired Firebase token",
         )
+    if (
+        decoded_token.get("firebase", {}).get("sign_in_provider") == "password"
+        and decoded_token.get("email_verified") is not True
+    ):
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Verify your email before opening your study account",
+        )
+    return decoded_token
 
 
 # ================= ROLE / OWNERSHIP =================
