@@ -3,6 +3,7 @@ import os
 import tempfile
 from importlib import import_module
 from pathlib import Path
+from types import SimpleNamespace
 from unittest.mock import patch
 
 os.environ.setdefault("CONTENT_GENERATION_BATCH_DELAY_SECONDS", "0")
@@ -361,7 +362,9 @@ class ContentPipelineTests(unittest.TestCase):
         finally:
             db.close()
 
-    def test_generation_retry_reuses_only_exact_successful_batch_checkpoints(self):
+    @patch.object(model_gateway.router, "_candidate_routes",
+                  return_value=[SimpleNamespace(provider="groq", model="openai/gpt-oss-120b")])
+    def test_generation_retry_reuses_only_exact_successful_batch_checkpoints(self, _routes):
         SessionTesting = self._session_factory()
         db = SessionTesting()
         try:
@@ -430,7 +433,9 @@ class ContentPipelineTests(unittest.TestCase):
         finally:
             db.close()
 
-    def test_dense_generation_requests_stay_below_budget_and_resume_by_part(self):
+    @patch.object(model_gateway.router, "_candidate_routes",
+                  return_value=[SimpleNamespace(provider="groq", model="openai/gpt-oss-120b")])
+    def test_dense_generation_requests_stay_below_budget_and_resume_by_part(self, _routes):
         SessionTesting = self._session_factory()
         db = SessionTesting()
         try:
