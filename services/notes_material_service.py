@@ -31,6 +31,29 @@ def _reviewed_checks(skill, source_pages):
     ]
 
 
+def _page_practice(page, blocks):
+    """A reviewed question uses complete answer lines already taught on this page."""
+    practice = page.get("practice")
+    if not isinstance(practice, list):
+        return []
+    questions = []
+    for item in practice:
+        question = item.get("question") if isinstance(item, dict) else None
+        evidence = item.get("evidence") if isinstance(item, dict) else None
+        if not isinstance(question, str) or not question.strip() or "\ufffd" in question:
+            continue
+        if item.get("difficulty") not in ("foundation", "application", "challenge") or not isinstance(evidence, list) or not evidence:
+            continue
+        if any(not isinstance(index, int) or isinstance(index, bool) or not 0 <= index < len(blocks) for index in evidence):
+            continue
+        if any(blocks[index]["kind"] in {"misconception", "practice"} for index in evidence):
+            continue
+        questions.append({"question": question, "answer": "\n\n".join(blocks[index]["text"] for index in dict.fromkeys(evidence)),
+                          "difficulty": item["difficulty"], "derivation": "reviewed_practice",
+                          "source_section_ids": page["source_section_ids"]})
+    return questions
+
+
 def _sentences(text):
     return [p.strip() for p in re.split(r'(?<=[.!?])\s+(?=[A-Z0-9])|\n\s*\n',text) if p.strip()]
 
@@ -79,12 +102,16 @@ def _reviewed_sections(db, curriculum, unit, missing):
     sections = []
     for page in pages:
         ids = page['source_section_ids']
+        blocks = page['blocks']
+        format_hint = page.get('teaching_format', 'guided_lesson')
         sections.append({'id':'reviewed-ncert:'+page['id'],'title':page['title'],
-            'text':'\n\n'.join(b['text'] for b in page['blocks']), 'blocks':page['blocks'],
-            'questions':lesson['questions'] if page['page_number'] == len(lesson['pages']) else [],
+            'text':'\n\n'.join(b['text'] for b in blocks), 'blocks':blocks,
+            'questions':_page_practice(page, blocks) + ([q for q in lesson.get('questions', [])
+                if set(q['source_section_ids']) <= set(ids)] if page['page_number'] == len(lesson['pages']) else []),
+            'transition':page.get('transition'),
             'daily_checks':checks_by_page.get(page['id'], []),
             'subtopic_ids':ids,'source_pages':_source_pages(old_unit,ids),'source_type':'NCERT',
-            'teaching_format':'guided_lesson','source_document':{'title':curriculum['chapter_title'],'sha256':expected,'role':'NCERT'},
+            'teaching_format':format_hint,'source_document':{'title':curriculum['chapter_title'],'sha256':expected,'role':'NCERT'},
             'derivation':'reviewed_teacher_explanation'})
     return sections
 

@@ -67,7 +67,17 @@
       ],
       "transition": "Halogen displacement follows competition for electrons rather than hydrogen release.",
       "id": "chem11-ch07-u03-p03",
-      "page_number": 3
+      "page_number": 3,
+      "practice": [
+        {
+          "question": "Why is 'metal plus acid always gives hydrogen' unreliable? Compare what happens with zinc and copper in dilute non-oxidising HCl.",
+          "difficulty": "challenge",
+          "evidence": [
+            0,
+            1
+          ]
+        }
+      ]
     },
     {
       "title": "Halogens differ in oxidising power",
@@ -88,7 +98,17 @@
       ],
       "transition": "A second example confirms the agent roles.",
       "id": "chem11-ch07-u03-p04",
-      "page_number": 4
+      "page_number": 4,
+      "practice": [
+        {
+          "question": "Use the halogen order to predict which direction is favoured for chlorine and bromide. Identify the species losing electrons.",
+          "difficulty": "application",
+          "evidence": [
+            0,
+            1
+          ]
+        }
+      ]
     },
     {
       "title": "Use half-reactions for a displacement",

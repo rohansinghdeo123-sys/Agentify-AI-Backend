@@ -46,7 +46,17 @@
       ],
       "transition": "Balancing uses the total electron changes rather than assuming every average is an individual charge.",
       "id": "chem11-ch07-u04-p02",
-      "page_number": 2
+      "page_number": 2,
+      "practice": [
+        {
+          "question": "Why can the formula S₄O₆²⁻ give an average without identifying the state of each sulfur atom? Contrast that average with the structural assignment.",
+          "difficulty": "challenge",
+          "evidence": [
+            1,
+            2
+          ]
+        }
+      ]
     },
     {
       "title": "Balance changes before water and charge",
@@ -88,7 +98,17 @@
       ],
       "transition": "The half-reaction method separates the same electron accounting explicitly.",
       "id": "chem11-ch07-u04-p04",
-      "page_number": 4
+      "page_number": 4,
+      "practice": [
+        {
+          "question": "After matching chromium and sulfur in the acidic reaction, explain where water and H⁺ go. Check the final charge on both sides.",
+          "difficulty": "application",
+          "evidence": [
+            0,
+            1
+          ]
+        }
+      ]
     },
     {
       "title": "Balance each half-reaction systematically",

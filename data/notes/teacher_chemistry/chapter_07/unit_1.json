@@ -20,7 +20,17 @@
       ],
       "transition": "Use the oxidation-state change to identify a redox reaction.",
       "id": "chem11-ch07-u02-p01",
-      "page_number": 1
+      "page_number": 1,
+      "practice": [
+        {
+          "question": "What does the Roman numeral in iron(III) chloride tell you?",
+          "difficulty": "foundation",
+          "evidence": [
+            0,
+            1
+          ]
+        }
+      ]
     },
     {
       "title": "Increasing oxidation number means oxidation",
@@ -41,7 +51,17 @@
       ],
       "transition": "The reaction’s pattern gives a second useful classification.",
       "id": "chem11-ch07-u02-p02",
-      "page_number": 2
+      "page_number": 2,
+      "practice": [
+        {
+          "question": "In 2Cu₂O + Cu₂S → 6Cu + SO₂, identify the species undergoing oxidation and verify that the oxidation-number changes balance.",
+          "difficulty": "application",
+          "evidence": [
+            0,
+            1
+          ]
+        }
+      ]
     },
     {
       "title": "Combination reactions can be redox",

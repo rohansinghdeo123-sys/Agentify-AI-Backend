@@ -67,7 +67,17 @@
       ],
       "transition": "For a different redox pair, split the process into explicit halves.",
       "id": "chem11-ch07-u06-p03",
-      "page_number": 3
+      "page_number": 3,
+      "practice": [
+        {
+          "question": "A student writes only one Mn³⁺ on the left of the disproportionation. Correct the equation and explain how manganese can act in both roles.",
+          "difficulty": "challenge",
+          "evidence": [
+            0,
+            1
+          ]
+        }
+      ]
     },
     {
       "title": "Case three: balance an acidic ionic reaction",
@@ -130,7 +140,16 @@
       ],
       "transition": "Separate the half-reactions to describe a galvanic cell.",
       "id": "chem11-ch07-u06-p06",
-      "page_number": 6
+      "page_number": 6,
+      "practice": [
+        {
+          "question": "Use the 1:6 mole ratio to find the moles of Fe²⁺ in the stated dichromate titration. How do you use the sample volume?",
+          "difficulty": "application",
+          "evidence": [
+            0
+          ]
+        }
+      ]
     },
     {
       "title": "Case six: a zinc–silver cell",

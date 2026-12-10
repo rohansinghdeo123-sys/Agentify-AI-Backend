@@ -13,6 +13,11 @@
           "kind": "explanation",
           "level": "essential",
           "text": " Redox reactions couple oxidation with reduction. One species supplies electrons while another accepts them, so the changes must occur together."
+        },
+        {
+          "kind": "prerequisite",
+          "level": "foundation",
+          "text": "An ion is an atom or group of atoms with a net charge. The superscript 2+ in Cu²⁺ means the copper ion has two units of positive charge. The symbol e⁻ means one electron, with one unit of negative charge."
         }
       ],
       "source_section_ids": [
@@ -67,7 +72,17 @@
       ],
       "transition": "Add half-reactions only after matching their electron numbers.",
       "id": "chem11-ch07-u01-p03",
-      "page_number": 3
+      "page_number": 3,
+      "practice": [
+        {
+          "question": "Which half-reaction loses electrons, and which one gains them?",
+          "difficulty": "foundation",
+          "evidence": [
+            0
+          ]
+        }
+      ],
+      "teaching_format": "concept"
     },
     {
       "title": "Combine electron-balanced halves",
@@ -75,7 +90,8 @@
         {
           "kind": "worked_example",
           "level": "essential",
-          "text": " For zinc and copper ions, add Zn → Zn²⁺ + 2e⁻ and Cu²⁺ + 2e⁻ → Cu. The two electrons cancel, giving Zn(s) + Cu²⁺(aq) → Zn²⁺(aq) + Cu(s). Atoms and total charge, +2 on each side, are conserved."
+          "text": "Find the overall ionic equation for zinc metal reacting with copper(II) ions.\nWrite Zn(s) → Zn²⁺(aq) + 2e⁻. Zinc loses two electrons, so this is the oxidation half-reaction.\nWrite Cu²⁺(aq) + 2e⁻ → Cu(s). The copper ion gains two electrons, so this is the reduction half-reaction.\nAdd the two halves. The electrons released by zinc are exactly the electrons accepted by copper, so the 2e⁻ terms cancel.\nThe result is Zn(s) + Cu²⁺(aq) → Zn²⁺(aq) + Cu(s). Both sides have one Zn atom, one Cu atom and total charge +2. Here (s) means solid and (aq) means dissolved in water.",
+          "prompt": "Combine the zinc and copper(II) half-reactions. Check the atoms and total charge."
         },
         {
           "kind": "misconception",
@@ -88,7 +104,16 @@
       ],
       "transition": "The names oxidising agent and reducing agent refer to what each species causes.",
       "id": "chem11-ch07-u01-p04",
-      "page_number": 4
+      "page_number": 4,
+      "practice": [
+        {
+          "question": "Add the zinc and copper half-reactions. What cancels, and how can you check the final charge?",
+          "difficulty": "application",
+          "evidence": [
+            0
+          ]
+        }
+      ]
     },
     {
       "title": "Agents do the opposite to their own change",
@@ -96,7 +121,26 @@
         {
           "kind": "definition",
           "level": "essential",
-          "text": " An oxidising agent accepts electrons and is itself reduced. A reducing agent donates electrons and is itself oxidised. In the zinc–copper reaction, Cu²⁺ is the oxidising agent and Zn is the reducing agent."
+          "text": " An oxidising agent accepts electrons and is itself reduced. A reducing agent donates electrons and is itself oxidised. In the zinc–copper reaction, Cu²⁺ is the oxidising agent and Zn is the reducing agent.",
+          "table": {
+            "headers": [
+              "Role",
+              "Electron transfer",
+              "Change in the zinc–copper reaction"
+            ],
+            "rows": [
+              [
+                "Oxidising agent",
+                "Accepts electrons",
+                "Cu²⁺ is reduced to Cu"
+              ],
+              [
+                "Reducing agent",
+                "Donates electrons",
+                "Zn is oxidised to Zn²⁺"
+              ]
+            ]
+          }
         },
         {
           "kind": "example",
@@ -130,7 +174,17 @@
       ],
       "transition": "Covalent molecules require a bookkeeping extension because shared electrons are not fully transferred.",
       "id": "chem11-ch07-u01-p06",
-      "page_number": 6
+      "page_number": 6,
+      "practice": [
+        {
+          "question": "Copper supplies two electrons in this displacement. Explain why a single Ag⁺ is insufficient and why reversing the equation needs chemical evidence.",
+          "difficulty": "challenge",
+          "evidence": [
+            0,
+            1
+          ]
+        }
+      ]
     },
     {
       "title": "Shared electrons can be assigned for bookkeeping",
@@ -144,6 +198,11 @@
           "kind": "definition",
           "level": "essential",
           "text": " Oxidation number is the resulting formal oxidation-state assignment. It helps recognise electron redistribution in covalent compounds, but it is not automatically the real charge on an atom."
+        },
+        {
+          "kind": "prerequisite",
+          "level": "foundation",
+          "text": "A covalent bond involves shared electrons. Electronegativity describes how strongly an atom attracts those shared electrons. Assigning them for oxidation-number bookkeeping does not change how the bond actually behaves."
         }
       ],
       "source_section_ids": [
@@ -172,7 +231,17 @@
       ],
       "transition": "The algebraic sum must reproduce the total species charge.",
       "id": "chem11-ch07-u01-p08",
-      "page_number": 8
+      "page_number": 8,
+      "practice": [
+        {
+          "question": "Use charge balance to find oxygen's oxidation number in H₂O₂ and hydrogen's in NaH.",
+          "difficulty": "application",
+          "evidence": [
+            0,
+            1
+          ]
+        }
+      ]
     },
     {
       "title": "Worked oxidation-number assignment",
@@ -180,7 +249,8 @@
         {
           "kind": "worked_example",
           "level": "essential",
-          "text": " Find Cr in Cr₂O₇²⁻. Let each Cr have oxidation number x and each O be −2. Charge balance gives 2x + 7(−2) = −2. Thus 2x − 14 = −2; 2x = 12; x = +6. For a neutral compound the corresponding sum would be zero."
+          "text": "Find the oxidation number of chromium in Cr₂O₇²⁻.\nLet x be the oxidation number assigned to each Cr. Each O is −2 here, and the subscript 7 means there are seven oxygen atoms.\nUse 2x + 7(−2) = −2. The subscript 2 counts two chromium atoms, and the −2 on the right is the charge of the whole ion.\nSolve 2x − 14 = −2, so 2x = 12 and x = +6.\nCheck: 2(+6) + 7(−2) = −2. The sum would instead be zero for a neutral compound. Oxidation number has no unit.",
+          "prompt": "Find and verify chromium's oxidation number in Cr₂O₇²⁻."
         },
         {
           "kind": "misconception",
@@ -193,7 +263,16 @@
       ],
       "transition": "Revise electron transfer, agent names and oxidation-number rules together.",
       "id": "chem11-ch07-u01-p09",
-      "page_number": 9
+      "page_number": 9,
+      "practice": [
+        {
+          "question": "A student sets x + 7(−2) = −2 for Cr₂O₇²⁻. Identify the missing factor and check the corrected oxidation number.",
+          "difficulty": "challenge",
+          "evidence": [
+            0
+          ]
+        }
+      ]
     },
     {
       "title": "Revision: redox is coupled electron bookkeeping",

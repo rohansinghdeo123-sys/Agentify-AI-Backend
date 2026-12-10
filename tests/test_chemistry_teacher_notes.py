@@ -21,7 +21,9 @@ from services.teacher_notes_service import (
     _load_lesson, compile_lesson, retrieve_teacher_context, session_portion,
 )
 from services.topic_notes_service import mapped_notes
-from services.adaptive_notes_service import retrieve_context
+from services.adaptive_content_compiler import PROFICIENCIES
+from services.adaptive_notes_service import compiled_lesson, notes_response, retrieve_context
+from services.notes_material_service import _page_practice
 
 
 @lru_cache(maxsize=1)
@@ -61,6 +63,71 @@ def test_deployment_includes_every_required_verified_source():
     docker_rules = (ROOT / ".dockerignore").read_text().splitlines()
     for c in teacher_curricula():
         assert "!" + c["source"]["path"] in docker_rules
+
+
+def test_redox_views_teach_intuition_application_and_precise_recall(db):
+    source = teacher_curricula()[6]
+    chapter = resolve_published_planning_curriculum(db, chapter_ref=source["chapter_slug"],
+                                                   subject="Chemistry", class_level="Class 11")
+    unit = chapter["units"][0]
+    views = {mode: compiled_lesson(db, chapter, unit, proficiency=mode)[0] for mode in PROFICIENCIES}
+    base, apply, recall = (views[mode]["pages"] for mode in PROFICIENCIES)
+
+    def blocks(pages):
+        return [block for page in pages for block in page["blocks"]]
+
+    def activities(pages):
+        return [item["question"] for page in pages for item in [*page["interrupts"], *page.get("questions", [])]]
+
+    assert any(b["kind"] == "prerequisite" and "net charge" in b["text"] for b in blocks(base))
+    assert not any(b["kind"] == "prerequisite" for b in blocks(apply) + blocks(recall))
+    assert any("What cancels" in question for question in activities(apply))
+    assert any("reversing the equation" in question or "missing factor" in question for question in activities(recall))
+    assert any(b["table"]["rows"][0][0] == "Oxidising agent" for b in blocks(base) if "table" in b)
+    for payload in views.values():
+        formulas = [b.get("expanded_text", b["text"]) for b in blocks(payload["pages"])]
+        assert any("Zn(s) + Cu²⁺(aq) → Zn²⁺(aq) + Cu(s)" in text for text in formulas)
+        assert any("2(+6) + 7(−2) = −2" in text for text in formulas)
+        assert payload["estimated_minutes"] == unit["estimated_minutes"]
+        assert payload["source_types"] == ["NCERT"]
+    page = next(page for page in base if any(b.get("worked_steps") for b in page["blocks"]))
+    block = next(b for b in page["blocks"] if b.get("worked_steps"))
+    scope = dict(page_id=page["id"], page_number=page["page_number"],
+                 content_version=views["new_to_it"]["content_version"])
+    tutoring = retrieve_context(db, chapter["chapter_slug"], unit["id"], block_id=block["id"], **scope)
+    assert tutoring["matched_sections"] == [page["id"]]
+    assert "Selected teaching passage" in tutoring["context"] and "Learning for the First Time" in tutoring["context"]
+    assert retrieve_context(db, chapter["chapter_slug"], unit["id"], block_id="outside-page", **scope)["context"] == ""
+
+
+def test_bad_optional_practice_does_not_replace_the_verified_lesson():
+    page = {"source_section_ids": ["scope"], "practice": [
+        {"question": "Incomplete reference", "difficulty": "application", "evidence": [20]},
+        {"question": "Claims the mistake is the answer", "difficulty": "challenge", "evidence": [1]},
+        {"question": "Which side gains electrons?", "difficulty": "foundation", "evidence": [0]},
+    ]}
+    source = [{"kind": "definition", "text": "Reduction gains electrons."},
+              {"kind": "misconception", "text": "Oxidation gains electrons."}]
+    assert _page_practice(page, source) == [{
+        "question": "Which side gains electrons?", "difficulty": "foundation", "answer": "Reduction gains electrons.",
+        "source_section_ids": ["scope"], "derivation": "reviewed_practice",
+    }]
+
+
+def test_daily_redox_uses_evidence_level_without_overwriting_the_planning_choice(db):
+    chapter = teacher_curricula()[6]
+    unit = chapter["units"][0]
+    sid = unit["ncert_subtopics"][0]["id"]
+    start_route(db, user_id="redox-learner", class_level="Class 11", subject="Chemistry",
+                selections=[{"chapter_ref": chapter["chapter_slug"], "chapter_proficiency": "mostly_confident"}],
+                study_time_today="30")
+    lesson = notes_response(db, chapter["chapter_slug"], sid, "redox-learner", subject="Chemistry",
+                            class_level="Class 11", study_timezone="Asia/Kolkata")
+    assert lesson["proficiency"] == "mostly_confident"
+    task = lesson["daily"]["tasks"][0]
+    assert task["mode"] == "new_to_it"
+    assert any(block["kind"] == "prerequisite" for block in task["blocks"])
+    assert task["page_id"] in {page["id"] for page in lesson["pages"]}
 
 
 @pytest.mark.parametrize("chapter", range(1,10))

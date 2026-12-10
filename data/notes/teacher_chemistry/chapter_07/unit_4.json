@@ -46,7 +46,16 @@
       ],
       "transition": "Balance the reaction before using the delivered titrant volume.",
       "id": "chem11-ch07-u05-p02",
-      "page_number": 2
+      "page_number": 2,
+      "practice": [
+        {
+          "question": "What causes the first lasting faint pink colour in the acidic Fe²⁺ titration?",
+          "difficulty": "foundation",
+          "evidence": [
+            0
+          ]
+        }
+      ]
     },
     {
       "title": "Worked permanganate titration",
@@ -54,7 +63,8 @@
         {
           "kind": "worked_example",
           "level": "essential",
-          "text": " Teacher-created data: 20.0 mL of 0.0200 M MnO₄⁻ reacts with Fe²⁺ in acid. Equation: MnO₄⁻ + 8H⁺ + 5Fe²⁺ → Mn²⁺ + 4H₂O + 5Fe³⁺. n(MnO₄⁻) = 0.0200 mol L⁻¹ × 0.0200 L = 4.00 × 10⁻⁴ mol. Thus n(Fe²⁺) = 5 × 4.00 × 10⁻⁴ = 2.00 × 10⁻³ mol. If the sample volume was 25.0 mL, its concentration was 0.00200/0.0250 = 0.0800 M."
+          "text": " Teacher-created data: 20.0 mL of 0.0200 M MnO₄⁻ reacts with Fe²⁺ in acid. Equation: MnO₄⁻ + 8H⁺ + 5Fe²⁺ → Mn²⁺ + 4H₂O + 5Fe³⁺. n(MnO₄⁻) = 0.0200 mol L⁻¹ × 0.0200 L = 4.00 × 10⁻⁴ mol. Thus n(Fe²⁺) = 5 × 4.00 × 10⁻⁴ = 2.00 × 10⁻³ mol. If the sample volume was 25.0 mL, its concentration was 0.00200/0.0250 = 0.0800 M.",
+          "prompt": "A 25.0 mL Fe²⁺ sample consumes 20.0 mL of 0.0200 M MnO₄⁻ in acid. Find the Fe²⁺ concentration using the balanced equation."
         },
         {
           "kind": "explanation",
@@ -67,7 +77,17 @@
       ],
       "transition": "Other oxidants require a separate indicator or a secondary iodine reaction.",
       "id": "chem11-ch07-u05-p03",
-      "page_number": 3
+      "page_number": 3,
+      "practice": [
+        {
+          "question": "Calculate the Fe²⁺ concentration from the stated measurements. Which step would fail if you used M₁V₁ = M₂V₂ directly?",
+          "difficulty": "challenge",
+          "evidence": [
+            0,
+            1
+          ]
+        }
+      ]
     },
     {
       "title": "Dichromate and iodine endpoint signals",

@@ -106,9 +106,20 @@ def test_saved_preference_and_proficiency_are_consumed(db,curriculum):
 
 def test_validation_rejects_empty_filler_pages_and_scope_leaks(curriculum):
     unit = curriculum["units"][0]
-    for mutate in [lambda d:d["pages"].pop(), lambda d:d["pages"][0].update(blocks=[]), lambda d:d["pages"][0].update(source_section_ids=["1.10"]), lambda d:d.update(questions=[])]:
+    for mutate in [lambda d:d["pages"].pop(1), lambda d:d["pages"][0].update(blocks=[]), lambda d:d["pages"][0].update(source_section_ids=["1.10"]), lambda d:d.update(questions=[])]:
         data = deepcopy(_load_lesson(unit["id"]));mutate(data)
         with pytest.raises(ValueError):validate_lesson(data,unit)
+
+
+def test_reviewed_source_lesson_can_publish_a_meaningful_shorter_sequence(curriculum):
+    unit = curriculum["units"][0]
+    lesson = deepcopy(_load_lesson(unit["id"]))
+    combined, following = lesson["pages"][0], lesson["pages"].pop(1)
+    combined["blocks"].extend(following["blocks"])
+    combined["source_section_ids"] = list(dict.fromkeys(combined["source_section_ids"] + following["source_section_ids"]))
+    for index, page in enumerate(lesson["pages"], 1):
+        page["page_number"] = index
+    validate_lesson(lesson, unit)
 
 
 def test_notes_and_tutor_do_not_fall_back_to_older_paragraph_generation(db,curriculum):

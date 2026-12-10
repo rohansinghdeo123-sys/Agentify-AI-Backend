@@ -148,10 +148,14 @@ def session_portion(pages, unit, *, start_page=0, session_minutes=None):
     if not pages or session_minutes is None or session_minutes <= 0:
         return None
     start_page = max(0,min(len(pages)-1,int(start_page)))
-    weights = [1+sum(b['kind'] in {'worked_example','derivation'} for b in p['blocks'])+len(p.get('interrupts',[]))/2+len(p.get('questions',[]))/3 for p in pages]
+    weights = [1 + sum(len(b["text"].split()) / 90 + (len(b.get("worked_steps", [])) + 2) / 5
+                       if b["kind"] in {"worked_example", "derivation"} else len(b["text"].split()) / 130
+                       for b in p["blocks"])
+               + len(p.get("interrupts", [])) / 2 + len(p.get("questions", [])) / 3 for p in pages]
+    total_weight = sum(weights)
     remaining, end = session_minutes,start_page
     for i in range(start_page,len(pages)):
-        share = unit['estimated_minutes']['min']*weights[i]/sum(weights)
+        share = unit['estimated_minutes']['min'] * weights[i] / total_weight
         if i>start_page and share>remaining+1e-9: break
         end = i; remaining -= share
         if remaining <= 0: break
@@ -213,7 +217,16 @@ def notes_response(db, chapter_ref, topic_id, user_id, *, subject=None,class_lev
     daily = None
     if study_timezone and payload['pages']:
         from services.daily_notes_service import daily_notes
-        daily = daily_notes(db, user_id, material, payload['pages'], topic_id, allocation, study_timezone)
+        variants = {proficiency: payload["pages"]}
+
+        def pages_for_mode(mode):
+            if mode not in variants:
+                lesson, _ = compiled_lesson(db, curriculum, unit, proficiency=mode, style=style, material=material)
+                variants[mode] = lesson["pages"]
+            return variants[mode]
+
+        daily = daily_notes(db, user_id, material, payload['pages'], topic_id, allocation, study_timezone,
+                            pages_for_mode=pages_for_mode)
     return {**payload,**progress,'chapter':chapter,'topic_id':unit['id'],'topic_title':unit['title'],'requested_topic_id':topic_id,
         'daily':daily,
         'study_session':session,'topic_read':bool(state and unit['id'] in (state.runtime_json or {}).get('read_unit_ids',[])),
@@ -224,7 +237,7 @@ def notes_response(db, chapter_ref, topic_id, user_id, *, subject=None,class_lev
         'source_types':list(dict.fromkeys(s['source_type'] for s in material['sections'])),'concepts':[]}
 
 
-def retrieve_context(db, chapter_ref, topic_id, *, subject=None,class_level=None,question='',subtopic_ids=None,page_number=None,page_id=None,content_version=None,proficiency='new_to_it',style='balanced'):
+def retrieve_context(db, chapter_ref, topic_id, *, subject=None,class_level=None,question='',subtopic_ids=None,page_number=None,page_id=None,block_id=None,content_version=None,proficiency='new_to_it',style='balanced'):
     curriculum = resolve_notes_curriculum(db,chapter_ref,subject=subject,class_level=class_level)
     if not curriculum: return None
     units = resolve_notes_topics(db,curriculum,topic_id)
@@ -237,6 +250,8 @@ def retrieve_context(db, chapter_ref, topic_id, *, subject=None,class_level=None
     requested = set(subtopic_ids or allowed)
     if not requested <= allowed: raise ValueError('Subtopics outside selected Planning topic')
     page_bound = bool(page_id) or page_number is not None
+    if block_id is not None and (not page_bound or not isinstance(block_id, str) or not block_id):
+        raise ValueError('A selected teaching block requires its verified page')
     if page_number is not None and (type(page_number) is not int or page_number < 1):
         raise ValueError('Invalid notes page')
     material = retrieve_material(db,curriculum,unit,None if page_bound else requested)
@@ -253,8 +268,23 @@ def retrieve_context(db, chapter_ref, topic_id, *, subject=None,class_level=None
         terms = set(re.findall(r'[a-z]{3,}',question.lower()))
         pages = sorted(pages,key=lambda p:-len(terms.intersection(re.findall(r'[a-z]{3,}',p['text'].lower()))))[:4]
         pages.sort(key=lambda p:p['page_number'])
-    context = '\n\n'.join('['+p['source']+'; '+p['title']+']\n'+'\n\n'.join(
-        '['+b['source_type']+'] '+(b.get('expanded_text') or b['text']) for b in p['blocks']) for p in pages)
+    focus = None
+    if block_id:
+        focus = next((b for p in pages for b in p["blocks"] if b["id"] == block_id), None)
+        if focus is None:
+            pages = []
+    attribution = {"reviewed_teacher_explanation": "Reviewed teaching explanation based on NCERT",
+                   "ai_explanation": "AI explanation based on NCERT"}
+    def passage(block):
+        label = attribution.get(block.get("derivation"), block["source_type"])
+        return f"[{label}] " + (block.get("expanded_text") or block["text"])
+    context = '\n\n'.join(f'[{p["source"]}; {p["title"]}]\n' +
+        '\n\n'.join(passage(b) for b in p['blocks'] if b is not focus) for p in pages)
+    if focus:
+        context = f"Selected teaching passage ({focus['kind']}):\n{passage(focus)}\n\nRelated material from this page:\n{context}"
+    if pages and page_bound:
+        context = (f"{curriculum['class_level']} {curriculum['subject']} | {curriculum['chapter_title']} | "
+                   f"{unit['title']} | {payload['proficiency_label']}\n\n{context}")
     source_types = list(dict.fromkeys(ref['source_type'] for page in pages for ref in page['source_refs']))
     return {'context':context,'source':'adaptive_source_notes','retrieval_mode':'ncert_scoped_notes',
         'unit_id':unit['id'],'section_id':unit['primary_topic_id'],'paragraphs_found':len(pages),
@@ -294,6 +324,7 @@ def context_for_scope(scope, topic_id, question):
             question=question,subtopic_ids=scope.get('subtopic_ids'),
             page_number=scope.get('notes_page_number') if page_bound else None,
             page_id=scope.get('notes_page_id') if page_bound else None,
+            block_id=scope.get('notes_block_id') if page_bound else None,
             content_version=version if page_bound else None,
             proficiency=scope.get('notes_proficiency') or 'new_to_it',style=scope.get('notes_explanation_style') or 'balanced')
         db.commit()

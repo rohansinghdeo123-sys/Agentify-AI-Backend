@@ -16,6 +16,10 @@ The reader uses the verified NCERT lesson assets and the approved NCERT catalog.
 
 Pages follow meaningful concept/application/solution boundaries. They may be fewer or more than ten. Pattern interrupts are separate typed cards with source-scoped questions, optional hints and revealed explanations. Revision questions use existing source outcomes and proficiency, attached to a meaningful final page.
 
+Reviewed lessons can attach practice directly to a teaching page. A practice entry declares a question, a difficulty (foundation, application or challenge), and zero-based evidence references to blocks on that page. The response builds the answer from those verified blocks. Invalid entries are omitted and existing practice remains available. This practice bank is separate from scored daily assessments.
+
+Daily tasks render the shared teaching view for the learner's demonstrated skill level. Their source links still open the corresponding page in the Planning proficiency view. A reader can also ask the tutor about a verified block by ID within its exact page and content edition.
+
 Topic min/max ranges determine workload; current session time selects a weighted portion without removing learning outcomes. Chapter 1 remains exactly 30–35, 45–50, 45–50, 40–45, 60–75 and 75–90 minutes. Overrides affect only their exact configured curriculum/unit. Future topics can be configured through the protected API below.
 
 ## Cache and progress

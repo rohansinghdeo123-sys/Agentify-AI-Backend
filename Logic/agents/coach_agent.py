@@ -280,6 +280,7 @@ def _selected_material_scope(request, adaptive_context: Optional[Dict[str, Any]]
         "subtopic_ids": learning_context.get("notes_subtopic_ids") if notes_bound else None,
         "notes_page_number": learning_context.get("notes_page_number") if notes_bound else None,
         "notes_page_id": learning_context.get("notes_page_id"),
+        "notes_block_id": learning_context.get("notes_block_id") if notes_bound else None,
     }
 
 

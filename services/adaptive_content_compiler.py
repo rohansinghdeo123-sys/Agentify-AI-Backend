@@ -13,7 +13,7 @@ import re
 from copy import deepcopy
 from typing import Any
 
-COMPILER_VERSION = "adaptive_content_v5"
+COMPILER_VERSION = "adaptive_content_v6"
 PROFICIENCIES = ("new_to_it", "know_the_basics", "mostly_confident")
 SOURCE_LABELS = {"NCERT": "NCERT"}
 PROFICIENCY_LABELS = {
@@ -28,7 +28,7 @@ PROTECTED_KINDS = {
 }
 STRICT_CORE_KINDS = PROTECTED_KINDS - {"worked_example"}
 KNOWN_KINDS = PROTECTED_KINDS | {
-    "explanation", "example", "connection", "takeaway", "practice", "clarification",
+    "explanation", "example", "connection", "takeaway", "practice", "clarification", "prerequisite",
 }
 TYPE_ALIASES = {
     "conceptual": "concept", "explanatory": "concept", "principle": "law",
@@ -266,6 +266,15 @@ def _present_block(block, section, ordinal, proficiency, style):
         "source_document": deepcopy(section.get("source_document") or {}),
         "source_pages": list(section["source_pages"]), "subtopic_ids": list(section["subtopic_ids"]),
     }
+    derivation = "ai_explanation" if block.get("teacher_explanation") else section.get("derivation")
+    if derivation:
+        result["derivation"] = derivation
+    if block["kind"] == "worked_example":
+        # Display the actual source steps. The canonical solution stays intact
+        # for citations, time allocation, Ask AI and progress anchoring.
+        steps = [sentence for line in text.splitlines() if line.strip() for sentence in _sentences(line)]
+        if len(steps) > 1 and (proficiency == "new_to_it" or len(steps) >= 3):
+            result["worked_steps"] = steps
     result.update(id="block_" + _digest([section["id"], ordinal, block["text"]]),
                   source_type=section["source_type"], source_section_ids=[section["id"]],
                   source_pages=list(section["source_pages"]), subtopic_ids=list(section["subtopic_ids"]),
@@ -359,7 +368,7 @@ def _section_steps(section, blocks, proficiency):
     if proficiency == "new_to_it" and section.get("teaching_format", "concept") == "concept":
         # Source-backed intuition precedes the formal definition for a first
         # reading; source order remains unchanged inside each teaching role.
-        simple = [b for b in blocks if b["kind"] in {"explanation", "connection"}]
+        simple = [b for b in blocks if b["kind"] in {"prerequisite", "explanation", "connection"}]
         if simple and blocks and blocks[0]["kind"] == "definition":
             blocks = simple + [b for b in blocks if b not in simple]
     runs, has_core = [], False
@@ -385,6 +394,8 @@ def _section_steps(section, blocks, proficiency):
                 runs.pop(index)
                 continue
         index += 1
+    if runs and section.get("transition"):
+        runs[-1]["transition"] = section["transition"]
     if proficiency == "new_to_it":
         return runs
     # A concise conceptual recap can connect its examples/conditions on the
@@ -393,6 +404,8 @@ def _section_steps(section, blocks, proficiency):
     for run in runs:
         if result and run["phase"] != "worked" and result[-1]["phase"] != "worked":
             result[-1]["blocks"].extend(run["blocks"])
+            if run.get("transition"):
+                result[-1]["transition"] = run["transition"]
         else:
             result.append(run)
     return result
@@ -415,11 +428,13 @@ def _paginate_steps(steps, proficiency):
                 # second worked solution is a genuine new learning step.
                 worked_before = any(b["kind"] in {"worked_example", "derivation"} for b in previous["blocks"])
                 worked_next = any(b["kind"] in {"worked_example", "derivation"} for b in step["blocks"])
-                merge = not (worked_before and worked_next)
+                combined = [*previous["blocks"], *step["blocks"]]
+                merge = not (worked_before and worked_next) and sum(len(b["text"].split()) for b in combined) <= 300
             elif len(previous["blocks"]) == 1 and previous["phase"] != "worked" and step["phase"] != "worked":
                 merge = True
         if merge:
             pages[-1]["blocks"].extend(step["blocks"])
+            pages[-1]["transition"] = step.get("transition")
         else:
             pages.append(deepcopy(step))
     return pages
@@ -463,6 +478,7 @@ def _questions(sections, allowed):
             question.update(question=question["question"].strip(), answer=question["answer"].strip(),
                             source_section_ids=ids, subtopic_ids=ids, source_refs=[section["id"]],
                             source_type=section["source_type"])
+            question.setdefault("derivation", "reviewed_practice")
             question["difficulty"] = _question_difficulty(question)
             result.append(question)
     return result
@@ -528,22 +544,25 @@ def _derived_activity(page, proficiency):
 
 def _attach_practice(pages, questions, proficiency):
     target = {"new_to_it": 1, "know_the_basics": 3, "mostly_confident": 4}[proficiency]
-    used = set()
+    used, taught = set(), set()
     last_interrupt = -2
     for index, page in enumerate(pages):
+        taught.update(ref["id"] for ref in page["source_refs"])
         boundary = index == len(pages)-1 or set(page["source_section_ids"]) != set(pages[index+1]["source_section_ids"])
         meaningful_break = boundary or any(b["kind"] in {"worked_example", "misconception", "comparison", "takeaway"} for b in page["blocks"])
         if not meaningful_break or index-last_interrupt < 2:
             continue
-        candidates = [(i,q) for i,q in enumerate(questions) if i not in used and q['difficulty'] == target and set(q["subtopic_ids"]) <= set(page["source_section_ids"])]
+        candidates = [(i, q) for i, q in enumerate(questions) if i not in used and q["difficulty"] == target
+                      and set(q["subtopic_ids"]) <= set(page["source_section_ids"]) and set(q["source_refs"]) <= taught]
         if candidates:
-            chosen_index, chosen = min(candidates, key=lambda item:(abs(item[1]["difficulty"]-target), item[0]))
+            chosen_index, chosen = candidates[0]
             used.add(chosen_index)
             kinds = {1:("quick_knowledge_check","Pause and recall"),2:("think_about_it","Check your understanding"),
                      3:("apply_your_knowledge","Apply the idea"),4:("numerical_challenge" if any(b['kind']=='worked_example' for b in page['blocks']) else "apply_your_knowledge","Test the precise reasoning")}
             kind, heading = kinds[target]
             page["interrupts"] = [{"type":kind,"heading":heading,"question":chosen["question"],"answer":chosen["answer"],
-                                   "hint":chosen.get("hint"),"source_section_ids":chosen["subtopic_ids"],"source_refs":chosen["source_refs"]}]
+                                   "hint":chosen.get("hint"),"derivation":chosen["derivation"],
+                                   "source_section_ids":chosen["subtopic_ids"],"source_refs":chosen["source_refs"]}]
         else:
             page["interrupts"] = [_derived_activity(page,proficiency)]
         last_interrupt = index
@@ -566,6 +585,27 @@ def _attach_practice(pages, questions, proficiency):
         revision.append(deepcopy(question))
     if revision:
         pages[-1]["questions"] = revision
+
+
+def _lesson_recap(pages, proficiency):
+    """End with already-taught material when the source has no recap."""
+    last = pages[-1]
+    if any(block["kind"] == "takeaway" for block in last["blocks"]):
+        return
+    labels = {
+        "new_to_it": ("What to remember", ("definition", "law", "formula")),
+        "know_the_basics": ("Apply these ideas", ("conditions", "formula", "definition")),
+        "mostly_confident": ("Before the exam", ("misconception", "conditions", "formula")),
+    }
+    heading, kinds = labels[proficiency]
+    blocks = []
+    for kind in kinds:
+        block = next((b for p in reversed(pages) for b in p["blocks"] if b["kind"] == kind
+                      and len(b["text"].split()) <= 55), None)
+        if block:
+            blocks.append(block)
+    if blocks:
+        last["recap"] = {"heading": heading, "points": [block["text"] for block in blocks]}
 
 
 def compile_adaptive_lesson(material, *, proficiency="new_to_it", style="balanced", duration=None, generator=None):
@@ -599,7 +639,7 @@ def compile_adaptive_lesson(material, *, proficiency="new_to_it", style="balance
                 hidden.append(candidate)
                 continue
             if key in previews:
-                preview=_worked_preview(block["text"],proficiency)
+                preview=block.get("prompt") or _worked_preview(block["text"],proficiency)
                 if preview != block["text"]:
                     candidate.update(text=preview,expanded_text=block["text"],presentation="source_preview",
                         expansion_label="Reveal the full worked solution",label="Try the source example")
@@ -634,6 +674,8 @@ def compile_adaptive_lesson(material, *, proficiency="new_to_it", style="balance
                 "source_types":source_types,"source":" + ".join(SOURCE_LABELS[s] for s in source_types),
                 "teaching_format":group["teaching_format"],"content_anchor":"anchor_"+_digest(anchor),
                 "text":"\n\n".join(block["text"] for block in blocks)}
+        if index + 1 < len(grouped) and group.get("transition"):
+            page["transition"] = group["transition"]
         # Hash the actual taught content and immutable source evidence, not an
         # array index: regeneration/proficiency changes cannot fake completion.
         page["id"] = "adaptive_" + _digest([COMPILER_VERSION,unit["id"],proficiency,style,material.get("source_fingerprint"),anchor,blocks])
@@ -642,13 +684,14 @@ def compile_adaptive_lesson(material, *, proficiency="new_to_it", style="balance
         raise ValueError("The selected teaching view has no meaningful source content")
     questions = _questions(sections,allowed)
     _attach_practice(pages,questions,proficiency)
+    _lesson_recap(pages, proficiency)
     for page in pages:
         if page.get("questions"):
             page["text"] += "\n\nCheck your understanding\n"+"\n".join(q["question"] for q in page["questions"])
         if page.get("interrupts"):
             page["text"] += "\n\n"+"\n".join(i["question"] for i in page["interrupts"])
         page["id"] = "adaptive_" + _digest([COMPILER_VERSION,unit["id"],proficiency,style,
-            material.get("source_fingerprint"),page["content_anchor"],page["blocks"],page.get("questions",[]),page["interrupts"]])
+            material.get("source_fingerprint"),page["content_anchor"],page["blocks"],page.get("questions",[]),page["interrupts"],page.get("recap")])
     return {
         "pages":pages,"compiler_version":COMPILER_VERSION,"proficiency":proficiency,
         "proficiency_label":PROFICIENCY_LABELS[proficiency],"explanation_style":style,

@@ -16,7 +16,8 @@ ROOT = Path(__file__).resolve().parents[1]
 VERSION = "ncert_teacher_v1"
 SOURCE = "NCERT · teacher explanation"
 LEVELS = {"essential", "foundation", "extension"}
-KINDS = {"explanation", "definition", "example", "formula", "worked_example", "misconception", "connection", "practice", "takeaway", "clarification"}
+KINDS = {"explanation", "definition", "example", "formula", "worked_example", "misconception",
+         "connection", "practice", "takeaway", "clarification", "prerequisite", "comparison"}
 
 
 @lru_cache(maxsize=1)
@@ -124,8 +125,8 @@ def validate_lesson(lesson, unit):
     if "\ufffd" in lesson.get("title", ""):
         raise ValueError("Teaching topic title has damaged source encoding")
     pages = lesson.get("pages", [])
-    if [p.get("page_number") for p in pages] != list(range(1, 11)):
-        raise ValueError("Teaching lessons must contain exactly ten ordered pages")
+    if not pages or [p.get("page_number") for p in pages] != list(range(1, len(pages) + 1)):
+        raise ValueError("Teaching lessons need consecutively numbered pages")
     allowed = {s["id"] for s in unit["ncert_subtopics"]}
     covered, identities = set(), set()
     for page in pages:
@@ -137,18 +138,18 @@ def validate_lesson(lesson, unit):
             raise ValueError("Teaching pages need unique identities and meaningful headings")
         identities.add(page["id"])
         blocks = page.get("blocks", [])
-        if sum(b.get("level") == "essential" for b in blocks) < 2:
+        if not any(b.get("level") == "essential" for b in blocks):
             raise ValueError("Each page must remain meaningful for all proficiency levels")
         for block in blocks:
             if block.get("kind") not in KINDS or block.get("level") not in LEVELS or len(block.get("text", "").strip()) < 15 or "\ufffd" in block["text"]:
                 raise ValueError("Invalid teaching block")
-        if page["page_number"] < 10 and not page.get("transition", "").strip():
+        if page["page_number"] < len(pages) and not page.get("transition", "").strip():
             raise ValueError("Teaching pages need a connected next step")
     if covered != allowed:
         raise ValueError("An essential mapped NCERT subtopic is missing")
     questions = lesson.get("questions", [])
-    if not 5 <= len(questions) <= 10:
-        raise ValueError("Final revision needs five to ten understanding questions")
+    if not questions:
+        raise ValueError("A teaching lesson needs an understanding check")
     if any(not q.get("question") or not q.get("answer") or not q.get("source_section_ids") or not set(q.get("source_section_ids", [])) <= allowed for q in questions):
         raise ValueError("Practice questions need scoped answer explanations")
     if any("\ufffd" in q["question"] + q["answer"] for q in questions):

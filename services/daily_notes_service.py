@@ -138,12 +138,16 @@ def _steps(pages, skill, approach, limit):
     candidates = [block for page in pages for block in page.get("blocks", [])
                   if block.get("text") and (block.get("subtopic_ids") or page.get("source_section_ids")) == [skill]]
     selected = {}
+    if approach == "foundation" and limit:
+        prerequisite = next((b for b in candidates if b["kind"] == "prerequisite"), None)
+        if prerequisite:
+            selected[prerequisite["text"]] = prerequisite
     for kinds in _GROUPS[approach]:
+        if len(selected) >= limit:
+            break
         block = next((b for kind in kinds for b in candidates if b["kind"] == kind and b["text"] not in selected), None)
         if block:
             selected[block["text"]] = block
-        if len(selected) == limit:
-            break
     for block in candidates:
         if len(selected) >= limit:
             break
@@ -170,7 +174,7 @@ def _public(db, row):
             "budget_minutes": lesson["budget_minutes"]}
 
 
-def daily_notes(db, user_id, material, pages, topic_id, allocated_minutes, zone):
+def daily_notes(db, user_id, material, pages, topic_id, allocated_minutes, zone, *, pages_for_mode):
     if not user_id or not pages:
         return None
     today = study_date(zone)
@@ -229,7 +233,8 @@ def daily_notes(db, user_id, material, pages, topic_id, allocated_minutes, zone)
             approach = "retrieve"
         else:
             approach = "foundation" if mode == "new_to_it" else "apply"
-        blocks = _steps(pages, sid, approach, 2 if compact or recall_only else 4)
+        teaching_mode = "new_to_it" if approach == "repair" else mode
+        blocks = _steps(pages_for_mode(teaching_mode), sid, approach, 2 if compact or recall_only else 4)
         page = next((p for p in pages if sid in p.get("source_section_ids", [])), None)
         tasks.append({"skill_id": sid, "title": skill["title"], "mode": mode, "approach": approach,
                       "due": due.isoformat() if due else None, "recall_only": recall_only,
