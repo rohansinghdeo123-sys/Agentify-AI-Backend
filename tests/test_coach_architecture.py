@@ -1,5 +1,6 @@
 import unittest
 from datetime import date, datetime, timedelta
+from importlib import import_module
 from types import SimpleNamespace
 from unittest.mock import patch
 
@@ -1161,7 +1162,7 @@ class CoachArchitectureTests(unittest.TestCase):
         router = LLMRouter()
         retired = "meta-llama/llama-4-scout-17b-16e-instruct"
         deployed_settings = SimpleNamespace(fast_model=retired, vision_model=retired)
-        with patch("Logic.coach.llm_router.coach_settings", deployed_settings):
+        with patch.object(import_module("Logic.coach.llm_router"), "coach_settings", deployed_settings):
             self.assertEqual(router.model_for("profiler", "fast"), "openai/gpt-oss-120b")
             self.assertEqual(router.model_for("vision", "fast"), "")
 

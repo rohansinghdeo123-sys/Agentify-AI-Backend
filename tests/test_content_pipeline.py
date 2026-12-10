@@ -1,6 +1,7 @@
 import unittest
 import os
 import tempfile
+from importlib import import_module
 from pathlib import Path
 from unittest.mock import patch
 
@@ -12,6 +13,7 @@ from sqlalchemy.pool import StaticPool
 from pypdf.generic import DecodedStreamObject
 
 from database import Base
+from Logic.coach.model_gateway import model_gateway
 from Logic.content_pipeline import (
     CONTENT_GENERATION_MIN_OUTPUT_TOKENS,
     CONTENT_GENERATION_REQUEST_TOKEN_BUDGET,
@@ -216,6 +218,12 @@ class ContentPipelineTests(unittest.TestCase):
 
         self.assertEqual(normalized, "ΔH = q + w; 5×T; α and σ; [x]")
         self.assertEqual(changed, 8)
+        pipeline = import_module("Logic.content_pipeline")
+        legacy_symbols = list(pipeline._PYPDF_SYMBOL_ENCODING)
+        legacy_symbols[0x44] = "∆"
+        with patch.object(pipeline, "_PYPDF_SYMBOL_ENCODING", legacy_symbols):
+            self.assertEqual(_normalize_pdf_formula_glyphs(raw), (normalized, changed))
+            self.assertEqual(_normalize_pdf_formula_glyphs("∆H"), ("∆H", 0))
         self.assertFalse(
             _extracted_text_sanity(normalized)["suspected_formula_glyph_corruption"]
         )
@@ -339,8 +347,8 @@ class ContentPipelineTests(unittest.TestCase):
             with tempfile.TemporaryDirectory() as cache_dir, patch.dict(
                 os.environ,
                 {"CONTENT_GENERATION_CACHE_DIR": cache_dir},
-            ), patch(
-                "Logic.coach.model_gateway.model_gateway.complete",
+            ), patch.object(
+                model_gateway, "complete",
                 side_effect=responses,
             ):
                 with self.assertRaisesRegex(ValueError, "incomplete"):
@@ -382,11 +390,11 @@ class ContentPipelineTests(unittest.TestCase):
                 os.environ,
                 {"CONTENT_GENERATION_CACHE_DIR": cache_dir},
             ):
-                with patch(
-                    "Logic.coach.model_gateway.model_gateway.complete",
+                with patch.object(
+                    model_gateway, "complete",
                     side_effect=[first_batch, RuntimeError("provider quota")],
-                ) as interrupted, patch(
-                    "Logic.coach.model_gateway.model_gateway.records",
+                ) as interrupted, patch.object(
+                    model_gateway, "records",
                     return_value=[{
                         "status": "success",
                         "provider": "groq",
@@ -399,11 +407,11 @@ class ContentPipelineTests(unittest.TestCase):
                 self.assertEqual(db.query(ContentConcept).filter_by(chapter_id=chapter.id).count(), 0)
                 self.assertEqual(len(list(Path(cache_dir).rglob("*.json"))), 1)
 
-                with patch(
-                    "Logic.coach.model_gateway.model_gateway.complete",
+                with patch.object(
+                    model_gateway, "complete",
                     return_value=second_batch,
-                ) as resumed, patch(
-                    "Logic.coach.model_gateway.model_gateway.records",
+                ) as resumed, patch.object(
+                    model_gateway, "records",
                     return_value=[{
                         "status": "success",
                         "provider": "groq",
@@ -470,11 +478,11 @@ class ContentPipelineTests(unittest.TestCase):
                 os.environ,
                 {"CONTENT_GENERATION_CACHE_DIR": cache_dir},
             ):
-                with patch(
-                    "Logic.coach.model_gateway.model_gateway.complete",
+                with patch.object(
+                    model_gateway, "complete",
                     side_effect=[first_response, RuntimeError("provider interrupted")],
-                ) as interrupted, patch(
-                    "Logic.coach.model_gateway.model_gateway.records",
+                ) as interrupted, patch.object(
+                    model_gateway, "records",
                     return_value=model_record,
                 ):
                     with self.assertRaisesRegex(RuntimeError, "provider interrupted"):
@@ -502,11 +510,11 @@ class ContentPipelineTests(unittest.TestCase):
                         CONTENT_GENERATION_REQUEST_TOKEN_BUDGET,
                     )
 
-                with patch(
-                    "Logic.coach.model_gateway.model_gateway.complete",
+                with patch.object(
+                    model_gateway, "complete",
                     return_value=second_response,
-                ) as resumed, patch(
-                    "Logic.coach.model_gateway.model_gateway.records",
+                ) as resumed, patch.object(
+                    model_gateway, "records",
                     return_value=model_record,
                 ):
                     generated = generate_concepts_for_chapter(
@@ -555,11 +563,11 @@ class ContentPipelineTests(unittest.TestCase):
             with tempfile.TemporaryDirectory() as cache_dir, patch.dict(
                 os.environ,
                 {"CONTENT_GENERATION_CACHE_DIR": cache_dir},
-            ), patch(
-                "Logic.coach.model_gateway.model_gateway.complete",
+            ), patch.object(
+                model_gateway, "complete",
                 return_value=response,
-            ), patch(
-                "Logic.coach.model_gateway.model_gateway.records",
+            ), patch.object(
+                model_gateway, "records",
                 return_value=[{"truncated": True, "provider": "test", "model": "test"}],
             ):
                 with self.assertRaisesRegex(ValueError, "incomplete"):
@@ -597,11 +605,11 @@ class ContentPipelineTests(unittest.TestCase):
                 with tempfile.TemporaryDirectory() as cache_dir, patch.dict(
                     os.environ,
                     {"CONTENT_GENERATION_CACHE_DIR": cache_dir},
-                ), patch(
-                    "Logic.coach.model_gateway.model_gateway.complete",
+                ), patch.object(
+                    model_gateway, "complete",
                     return_value=response,
-                ), patch(
-                    "Logic.coach.model_gateway.model_gateway.records",
+                ), patch.object(
+                    model_gateway, "records",
                     return_value=[{
                         "status": "success",
                         "provider": "groq",

@@ -638,6 +638,14 @@ def _normalize_pdf_formula_glyphs(value: str) -> Tuple[str, int]:
     source = str(value or "")
     changed = 0
 
+    def decode_symbol(index: int) -> str:
+        replacement = _PYPDF_SYMBOL_ENCODING[index]
+        # Adobe Symbol's uppercase Delta can be returned as the visually
+        # identical increment sign by some pypdf versions.
+        if index == 0x44 and replacement == "∆":
+            return "Δ"
+        return _PDF_PRIVATE_GLYPH_MAP.get(ord(replacement), replacement)
+
     def replace_alias(match: re.Match[str]) -> str:
         nonlocal changed
         raw_code = int(match.group(1), 16)
@@ -648,8 +656,7 @@ def _normalize_pdf_formula_glyphs(value: str) -> Tuple[str, int]:
             symbol_index = raw_code - 0xF000
         if symbol_index is None or not _PYPDF_SYMBOL_ENCODING:
             return match.group(0)
-        replacement = _PYPDF_SYMBOL_ENCODING[symbol_index]
-        replacement = _PDF_PRIVATE_GLYPH_MAP.get(ord(replacement), replacement)
+        replacement = decode_symbol(symbol_index)
         if replacement and 0xE000 <= ord(replacement[0]) <= 0xF8FF:
             return match.group(0)
         changed += 1
@@ -666,8 +673,7 @@ def _normalize_pdf_formula_glyphs(value: str) -> Tuple[str, int]:
         codepoint = ord(character)
         replacement: Optional[str] = None
         if 0xF000 <= codepoint <= 0xF0FF and _PYPDF_SYMBOL_ENCODING:
-            replacement = _PYPDF_SYMBOL_ENCODING[codepoint - 0xF000]
-            replacement = _PDF_PRIVATE_GLYPH_MAP.get(ord(replacement), replacement)
+            replacement = decode_symbol(codepoint - 0xF000)
         elif codepoint in _PDF_PRIVATE_GLYPH_MAP:
             replacement = _PDF_PRIVATE_GLYPH_MAP[codepoint]
         if replacement is None:
