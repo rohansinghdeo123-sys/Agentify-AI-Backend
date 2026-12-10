@@ -16,6 +16,8 @@ from services import notes_answer_grading as grading
 from services.content_release_readiness import content_release_readiness
 from services.notes_material_service import _chemistry_checks, retrieve_material
 from services.teacher_notes_service import teacher_curricula
+from services.adaptive_notes_service import retrieve_context
+from services.study_route_service import start_route
 from scripts.audit_notes_endpoints import _restore_sources
 
 
@@ -170,6 +172,7 @@ def test_every_released_chemistry_subtopic_reaches_all_three_modes(workspace):
                 assert len({item["id"] for item in bank.values()}) == 3, sid
                 assert all(item["source_pages"] and item["answer"].strip() for item in bank.values()), sid
                 previous_version = None
+                teaching_versions = {}
                 for day, (mode, kind) in enumerate(stages, 1):
                     clock["day"] = date(2026, 11, day)
                     response = client.get(f'/notes/{chapter["chapter_slug"]}', params={
@@ -184,7 +187,12 @@ def test_every_released_chemistry_subtopic_reaches_all_three_modes(workspace):
                     assert [task["skill_id"] for task in plan["tasks"]] == [sid]
                     task = plan["tasks"][0]
                     assert task["mode"] == mode, (sid, day, task["mode"])
-                    assert task["blocks"] or task["page_id"], sid
+                    assert task["pages"] and task["blocks"], sid
+                    assert all(sid in page["source_section_ids"] and page["source_types"] == ["NCERT"]
+                               for page in task["pages"]), sid
+                    teaching_versions.setdefault(task["teaching_mode"], task["content_version"])
+                    if day == 4:
+                        assert len(set(teaching_versions.values())) == 3, sid
                     if not kind:
                         continue
                     item = task["check"]
@@ -233,3 +241,73 @@ def test_self_checks_cannot_shift_the_due_date_of_an_earned_recall():
         NotesStudyEvent(kind="self_check", item_id="four", study_date=day + timedelta(days=3)),
     ]
     assert daily.progress(events)[:2] == ("mostly_confident", day + timedelta(days=4))
+
+
+def test_planning_default_redox_pages_replan_resume_and_open_exact_passage(workspace):
+    db, client, clock = workspace
+    _restore_sources(db)
+    chapter = teacher_curricula()[6]
+    unit = chapter["units"][0]
+    url = f'/notes/{chapter["chapter_slug"]}'
+    params = {"topic_id": unit["id"], "class_level": "Class 11", "subject": "Chemistry",
+              "study_timezone": "Asia/Kolkata", "planned": True}
+
+    def open_lesson(minutes=None):
+        if minutes:
+            start_route(db, user_id=clock["user"], class_level="Class 11", subject="Chemistry",
+                        selections=[{"chapter_ref": chapter["chapter_slug"], "chapter_proficiency": "mostly_confident"}],
+                        study_time_today=minutes)
+            db.commit()
+        response = client.get(url, params=params)
+        assert response.status_code == 200, response.text
+        return response.json()
+
+    short = open_lesson("15")
+    long = open_lesson("60")
+    assert long["estimated_minutes"] == short["estimated_minutes"] == unit["estimated_minutes"]
+    assert long["daily"]["budget_minutes"] > short["daily"]["budget_minutes"]
+    assert long["daily"]["id"] != short["daily"]["id"]
+    assert long["study_session"]["remaining_seconds"] > short["study_session"]["remaining_seconds"]
+    task = long["daily"]["tasks"][0]
+    taught = task["pages"]
+    assert len(taught) > len(short["daily"]["tasks"][0]["pages"]) > 0
+    assert task["teaching_mode"] == "new_to_it" and long["proficiency"] == "mostly_confident"
+    assert task["content_version"] != long["content_version"]
+    assert taught[0]["objective"] and taught[0]["blocks"][0]["kind"] == "prerequisite"
+    assert any(page.get("flow") for page in taught)
+    assert any(len(block.get("worked_steps", [])) >= 4 for page in taught for block in page["blocks"])
+
+    page_one, page_two = taught[:2]
+    event_url = f'/notes/daily/{long["daily"]["id"]}/events'
+    position = {"kind": "position", "skill_id": task["skill_id"], "navigation_id": "student-tab",
+                "page_id": page_two["id"], "sequence": 2, "completed_page_ids": [page_one["id"]]}
+    assert client.post(event_url, json=position).status_code == 200
+    assert client.post(event_url, json={**position, "page_id": "other-topic"}).status_code == 422
+    assert client.post(event_url, json={**position, "page_id": page_one["id"], "sequence": 1}).status_code == 200
+    opened = open_lesson()
+    current = opened["daily"]["tasks"][0]
+    assert current["saved_page_id"] == page_two["id"]
+    assert current["completed_page_ids"] == [page_one["id"]]
+    assert opened["completed_page_ids"] == []
+    assert db.query(NotesStudyEvent).filter(NotesStudyEvent.kind == "page_read").count() == 1
+    assert db.query(AssessmentHistory).count() == 0
+
+    reference = client.get(url, params={**params, "reference_only": True,
+                                       "content_version": task["content_version"]})
+    assert reference.status_code == 200
+    assert reference.json()["pages"][page_two["page_number"] - 1] == page_two
+    context = retrieve_context(db, chapter["chapter_slug"], unit["id"], subject="Chemistry", class_level="Class 11",
+                               content_version=task["content_version"], page_id=page_two["id"],
+                               page_number=page_two["page_number"], block_id=page_two["blocks"][0]["id"],
+                               subtopic_ids=page_two["source_section_ids"])
+    assert context["matched_sections"] == [page_two["id"]]
+    assert "Selected teaching passage" in context["context"]
+    assert "Learning for the First Time" in context["context"]
+    assert "Earlier concept from the same subtopic" in context["context"]
+    clock["day"] += timedelta(days=1)
+    tomorrow_task = open_lesson()["daily"]["tasks"][0]
+    assert page_one["id"] not in {page["id"] for page in tomorrow_task["pages"]}
+    assert tomorrow_task["mode"] == "new_to_it"
+
+    clock["user"] = "another-student"
+    assert client.post(event_url, json=position).status_code == 404

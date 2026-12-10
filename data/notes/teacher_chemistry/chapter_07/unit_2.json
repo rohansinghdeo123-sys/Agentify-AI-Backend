@@ -20,7 +20,21 @@
       ],
       "transition": "Write a water reaction with the correct electron and atom account.",
       "id": "chem11-ch07-u03-p01",
-      "page_number": 1
+      "page_number": 1,
+      "objectives": {
+        "new_to_it": "Identify where the electrons go when a metal displaces hydrogen or a halogen displaces a halide.",
+        "know_the_basics": "Use relative electron-transfer tendencies and the stated conditions to predict displacement.",
+        "mostly_confident": "Use the reaction conditions and accessible oxidation states to test exceptions."
+      },
+      "practice": [
+        {
+          "question": "Which species supplies electrons in a metal reaction that releases hydrogen?",
+          "difficulty": "foundation",
+          "evidence": [
+            1
+          ]
+        }
+      ]
     },
     {
       "title": "Active metals displace hydrogen from water",

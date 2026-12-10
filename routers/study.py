@@ -373,6 +373,7 @@ def get_chapter_notes(
     planned: bool = Query(False),
     start_session: bool = Query(False),
     study_timezone: Optional[str] = Query(None, max_length=64),
+    reference_only: bool = Query(False),
     db: Session = Depends(get_db),
     current_user: Dict[str, Any] = Depends(verify_firebase_user),
 ):
@@ -384,7 +385,8 @@ def get_chapter_notes(
                          class_level=class_level if isinstance(class_level,str) else None,
                          content_version=content_version if isinstance(content_version,str) else None,
                          planned=planned is True, start_session=start_session is True,
-                         study_timezone=study_timezone if isinstance(study_timezone,str) else None)
+                         study_timezone=study_timezone if isinstance(study_timezone,str) else None,
+                         reference_only=reference_only is True)
     if mapped is not None:
         db.commit()
         return mapped
@@ -397,12 +399,16 @@ def get_chapter_notes(
 
 
 class DailyNotesEventRequest(BaseModel):
-    kind: Literal["time", "check", "read"]
+    kind: Literal["time", "check", "read", "position"]
     skill_id: Optional[str] = Field(default=None, max_length=250)
     item_id: Optional[str] = Field(default=None, pattern=r"^[0-9a-f]{64}$")
     answer: Optional[str] = Field(default=None, max_length=250)
     assisted: bool = False
     seconds: int = Field(default=0, ge=0, le=20)
+    page_id: Optional[str] = Field(default=None, max_length=100)
+    completed_page_ids: list[str] = Field(default_factory=list, max_length=200)
+    navigation_id: Optional[str] = Field(default=None, max_length=64)
+    sequence: Optional[int] = Field(default=None, ge=0)
 
 
 @router.post("/notes/daily/{day_id}/events")

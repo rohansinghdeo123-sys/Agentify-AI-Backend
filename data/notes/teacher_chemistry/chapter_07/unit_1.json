@@ -30,7 +30,12 @@
             1
           ]
         }
-      ]
+      ],
+      "objectives": {
+        "new_to_it": "Read a Stock numeral, then follow how oxidation states change during a reaction.",
+        "know_the_basics": "Compare reaction patterns using oxidation states before and after the reaction.",
+        "mostly_confident": "Identify when an apparent reaction pattern is misleading and verify electron balance."
+      }
     },
     {
       "title": "Increasing oxidation number means oxidation",
@@ -87,7 +92,17 @@
       ],
       "transition": "The reverse structural pattern is decomposition.",
       "id": "chem11-ch07-u02-p03",
-      "page_number": 3
+      "page_number": 3,
+      "practice": [
+        {
+          "question": "Why is the formation of MgO a redox reaction while the formation of CaCO₃ from CaO and CO₂ is not?",
+          "difficulty": "application",
+          "evidence": [
+            0,
+            1
+          ]
+        }
+      ]
     },
     {
       "title": "Decomposition is not automatically redox",
@@ -218,7 +233,16 @@
       ],
       "transition": "Revise classification using state changes rather than equation shape alone.",
       "id": "chem11-ch07-u02-p09",
-      "page_number": 9
+      "page_number": 9,
+      "practice": [
+        {
+          "question": "If only one Fe(II) supplied an electron in the example, could Cl₂ become two chloride ions? Check both sides of the electron count.",
+          "difficulty": "challenge",
+          "evidence": [
+            0
+          ]
+        }
+      ]
     },
     {
       "title": "Revision: patterns help, oxidation states decide",

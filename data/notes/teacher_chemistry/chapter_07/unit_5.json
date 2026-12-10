@@ -20,7 +20,12 @@
       ],
       "transition": "Begin by using charge balance to find an unknown state.",
       "id": "chem11-ch07-u06-p01",
-      "page_number": 1
+      "page_number": 1,
+      "objectives": {
+        "new_to_it": "Decide what a redox question asks for before choosing a method.",
+        "know_the_basics": "Use oxidation states and conservation to work through the practice cases.",
+        "mostly_confident": "Solve mixed redox cases and check that each result respects the reaction conditions."
+      }
     },
     {
       "title": "Case one: oxidation numbers with an exception",
@@ -46,7 +51,16 @@
       ],
       "transition": "Now use the assignments to identify disproportionation.",
       "id": "chem11-ch07-u06-p02",
-      "page_number": 2
+      "page_number": 2,
+      "practice": [
+        {
+          "question": "In the worked example, which oxidation state is the exception and what clue tells you to use it?",
+          "difficulty": "foundation",
+          "evidence": [
+            0
+          ]
+        }
+      ]
     },
     {
       "title": "Case two: one state splits into two",
@@ -98,7 +112,17 @@
       ],
       "transition": "The basic-medium form must remove introduced protons.",
       "id": "chem11-ch07-u06-p04",
-      "page_number": 4
+      "page_number": 4,
+      "practice": [
+        {
+          "question": "How many Fe²⁺ ions react per MnO₄⁻ in acid, and which half-reaction fixes that number?",
+          "difficulty": "application",
+          "evidence": [
+            0,
+            1
+          ]
+        }
+      ]
     },
     {
       "title": "Case four: balance a basic disproportionation",

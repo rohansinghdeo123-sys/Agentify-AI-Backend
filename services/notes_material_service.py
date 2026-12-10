@@ -109,6 +109,7 @@ def _reviewed_sections(db, curriculum, unit, missing):
             'questions':_page_practice(page, blocks) + ([q for q in lesson.get('questions', [])
                 if set(q['source_section_ids']) <= set(ids)] if page['page_number'] == len(lesson['pages']) else []),
             'transition':page.get('transition'),
+            **{k: page[k] for k in ('objectives', 'flow') if k in page},
             'daily_checks':checks_by_page.get(page['id'], []),
             'subtopic_ids':ids,'source_pages':_source_pages(old_unit,ids),'source_type':'NCERT',
             'teaching_format':format_hint,'source_document':{'title':curriculum['chapter_title'],'sha256':expected,'role':'NCERT'},

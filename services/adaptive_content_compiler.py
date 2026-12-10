@@ -13,7 +13,7 @@ import re
 from copy import deepcopy
 from typing import Any
 
-COMPILER_VERSION = "adaptive_content_v6"
+COMPILER_VERSION = "adaptive_content_v7"
 PROFICIENCIES = ("new_to_it", "know_the_basics", "mostly_confident")
 SOURCE_LABELS = {"NCERT": "NCERT"}
 PROFICIENCY_LABELS = {
@@ -170,6 +170,20 @@ def _normalise_material(material):
                 raise ValueError("A teaching block crosses its retrieved section")
             if "\ufffd" in block["text"]:
                 raise ValueError("Source text has damaged scientific encoding")
+        objectives = section.get("objectives")
+        section["objectives"] = {
+            mode: text.strip() for mode, text in (objectives.items() if isinstance(objectives, dict) else ())
+            if mode in PROFICIENCIES and isinstance(text, str) and 0 < len(text.strip()) <= 220 and "\ufffd" not in text
+        }
+        flow = section.get("flow")
+        source_text = " ".join(block["text"] for block in section["blocks"])
+        if (isinstance(flow, dict) and isinstance(flow.get("label"), str)
+                and 0 < len(flow["label"]) <= 90 and "\ufffd" not in flow["label"]
+                and isinstance(flow.get("steps"), list) and 2 <= len(flow["steps"]) <= 5
+                and all(isinstance(step, str) and 0 < len(step) <= 140 and step in source_text for step in flow["steps"])):
+            section["flow"] = {"label": flow["label"], "steps": flow["steps"]}
+        else:
+            section.pop("flow", None)
         section["title"] = str(section.get("title") or unit.get("title") or "Learning topic").strip()
         section["source_pages"] = sorted({int(p) for p in section.get("source_pages") or [] if isinstance(p, int) and not isinstance(p, bool) and p > 0})
         seen.add(identity)
@@ -365,12 +379,14 @@ def _phase(block, has_core):
 
 
 def _section_steps(section, blocks, proficiency):
-    if proficiency == "new_to_it" and section.get("teaching_format", "concept") == "concept":
-        # Source-backed intuition precedes the formal definition for a first
-        # reading; source order remains unchanged inside each teaching role.
-        simple = [b for b in blocks if b["kind"] in {"prerequisite", "explanation", "connection"}]
-        if simple and blocks and blocks[0]["kind"] == "definition":
-            blocks = simple + [b for b in blocks if b not in simple]
+    if proficiency == "new_to_it":
+        prerequisites = [block for block in blocks if block["kind"] == "prerequisite"]
+        body = [block for block in blocks if block["kind"] != "prerequisite"]
+        if section.get("teaching_format") == "concept" and body and body[0]["kind"] == "definition":
+            intuition = next((block for block in body[1:] if block["kind"] in {"explanation", "connection"}), None)
+            if intuition:
+                body = [intuition, *(block for block in body if block is not intuition)]
+        blocks = [*prerequisites, *body]
     runs, has_core = [], False
     for block in blocks:
         phase = _phase(block, has_core)
@@ -394,15 +410,26 @@ def _section_steps(section, blocks, proficiency):
                 runs.pop(index)
                 continue
         index += 1
-    if runs and section.get("transition"):
-        runs[-1]["transition"] = section["transition"]
+    if runs:
+        if section.get("transition"):
+            runs[-1]["transition"] = section["transition"]
+        objective = section["objectives"].get(proficiency)
+        if objective:
+            runs[0]["objective"] = objective
+        flow = section.get("flow")
+        if flow:
+            source_run = next((run for run in runs if all(
+                any(step in (b.get("expanded_text") or b["text"]) for b in run["blocks"]) for step in flow["steps"]
+            )), None)
+            if source_run:
+                source_run["flow"] = flow
     if proficiency == "new_to_it":
         return runs
     # A concise conceptual recap can connect its examples/conditions on the
     # same page. Keep each worked solution/derivation intact as its own step.
     result = []
     for run in runs:
-        if result and run["phase"] != "worked" and result[-1]["phase"] != "worked":
+        if result and not run.get("objective") and not run.get("flow") and run["phase"] != "worked" and result[-1]["phase"] != "worked":
             result[-1]["blocks"].extend(run["blocks"])
             if run.get("transition"):
                 result[-1]["transition"] = run["transition"]
@@ -421,7 +448,7 @@ def _paginate_steps(steps, proficiency):
         if not step["blocks"]:
             continue
         merge = False
-        if pages and _subtopics(pages[-1]) == _subtopics(step):
+        if pages and not step.get("objective") and not step.get("flow") and _subtopics(pages[-1]) == _subtopics(step):
             previous = pages[-1]
             if proficiency == "mostly_confident":
                 # A revision page follows one connected subtopic. Starting a
@@ -587,25 +614,35 @@ def _attach_practice(pages, questions, proficiency):
         pages[-1]["questions"] = revision
 
 
-def _lesson_recap(pages, proficiency):
-    """End with already-taught material when the source has no recap."""
-    last = pages[-1]
-    if any(block["kind"] == "takeaway" for block in last["blocks"]):
-        return
+def teaching_recap(pages, proficiency):
+    """Summarise only concepts taught in this portion, using their original claims."""
     labels = {
-        "new_to_it": ("What to remember", ("definition", "law", "formula")),
-        "know_the_basics": ("Apply these ideas", ("conditions", "formula", "definition")),
-        "mostly_confident": ("Before the exam", ("misconception", "conditions", "formula")),
+        "new_to_it": ("What to remember", ("definition", "law", "formula", "takeaway", "explanation")),
+        "know_the_basics": ("Apply these ideas", ("conditions", "formula", "comparison", "takeaway", "definition")),
+        "mostly_confident": ("Before the exam", ("misconception", "conditions", "limitation", "formula", "takeaway", "definition")),
     }
     heading, kinds = labels[proficiency]
-    blocks = []
+    points = []
     for kind in kinds:
         block = next((b for p in reversed(pages) for b in p["blocks"] if b["kind"] == kind
-                      and len(b["text"].split()) <= 55), None)
+                      and not b.get("table") and len(b["text"].split()) <= 65 and b["text"] not in points), None)
         if block:
-            blocks.append(block)
-    if blocks:
-        last["recap"] = {"heading": heading, "points": [block["text"] for block in blocks]}
+            points.append(block["text"])
+        if len(points) == 3:
+            break
+    return {"heading": heading, "points": points} if points else None
+
+
+def _attach_recaps(pages, proficiency):
+    start = 0
+    for index, page in enumerate(pages):
+        next_scope = pages[index + 1]["source_section_ids"] if index + 1 < len(pages) else None
+        if page["source_section_ids"] != next_scope:
+            recap = teaching_recap(pages[start:index + 1], proficiency)
+            inline = {b["text"] for b in page["blocks"] if b["kind"] == "takeaway"}
+            if recap and set(recap["points"]) - inline:
+                page["recap"] = recap
+            start = index + 1
 
 
 def compile_adaptive_lesson(material, *, proficiency="new_to_it", style="balanced", duration=None, generator=None):
@@ -673,7 +710,8 @@ def compile_adaptive_lesson(material, *, proficiency="new_to_it", style="balance
                 "source_pages":sorted({p for ref in refs for p in ref["source_pages"]}),
                 "source_types":source_types,"source":" + ".join(SOURCE_LABELS[s] for s in source_types),
                 "teaching_format":group["teaching_format"],"content_anchor":"anchor_"+_digest(anchor),
-                "text":"\n\n".join(block["text"] for block in blocks)}
+                "text":"\n\n".join(block["text"] for block in blocks),
+                **{key: group[key] for key in ("objective", "flow") if key in group}}
         if index + 1 < len(grouped) and group.get("transition"):
             page["transition"] = group["transition"]
         # Hash the actual taught content and immutable source evidence, not an
@@ -684,7 +722,7 @@ def compile_adaptive_lesson(material, *, proficiency="new_to_it", style="balance
         raise ValueError("The selected teaching view has no meaningful source content")
     questions = _questions(sections,allowed)
     _attach_practice(pages,questions,proficiency)
-    _lesson_recap(pages, proficiency)
+    _attach_recaps(pages, proficiency)
     for page in pages:
         if page.get("questions"):
             page["text"] += "\n\nCheck your understanding\n"+"\n".join(q["question"] for q in page["questions"])

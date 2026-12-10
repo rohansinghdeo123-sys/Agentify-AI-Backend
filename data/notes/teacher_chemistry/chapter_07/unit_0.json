@@ -25,7 +25,21 @@
       ],
       "transition": "Start with the older oxygen and hydrogen descriptions before broadening them.",
       "id": "chem11-ch07-u01-p01",
-      "page_number": 1
+      "page_number": 1,
+      "objectives": {
+        "new_to_it": "Follow an electron from zinc to a copper ion and connect the transfer to the copper coating.",
+        "know_the_basics": "Use the zinc–copper reaction to relate the two half-reactions to each substance’s role.",
+        "mostly_confident": "Predict the favourable transfer direction and justify the agents using the half-reactions."
+      },
+      "practice": [
+        {
+          "question": "Zinc enters solution and copper deposits. What does that observation show about the need for oxygen gas?",
+          "difficulty": "foundation",
+          "evidence": [
+            0
+          ]
+        }
+      ]
     },
     {
       "title": "The classical definitions describe familiar reactions",
@@ -82,7 +96,14 @@
           ]
         }
       ],
-      "teaching_format": "concept"
+      "teaching_format": "concept",
+      "flow": {
+        "label": "Electron transfer from zinc to copper(II)",
+        "steps": [
+          "Zn(s) → Zn²⁺(aq) + 2e⁻",
+          "Cu²⁺(aq) + 2e⁻ → Cu(s)"
+        ]
+      }
     },
     {
       "title": "Combine electron-balanced halves",
@@ -178,6 +199,14 @@
       "practice": [
         {
           "question": "Copper supplies two electrons in this displacement. Explain why a single Ag⁺ is insufficient and why reversing the equation needs chemical evidence.",
+          "difficulty": "challenge",
+          "evidence": [
+            0,
+            1
+          ]
+        },
+        {
+          "question": "If the silver and copper species in the stated displacement are exchanged, what would have to change about their electron-transfer roles?",
           "difficulty": "challenge",
           "evidence": [
             0,

@@ -20,7 +20,21 @@
       ],
       "transition": "Some coloured reagents can provide their own endpoint signal.",
       "id": "chem11-ch07-u05-p01",
-      "page_number": 1
+      "page_number": 1,
+      "objectives": {
+        "new_to_it": "Connect a colour change to a known amount of electron transfer in a redox titration.",
+        "know_the_basics": "Use a balanced mole ratio in a titration and connect the two half-reactions in a cell.",
+        "mostly_confident": "Find hidden assumptions in a titration calculation or a comparison of electrode potentials."
+      },
+      "practice": [
+        {
+          "question": "What is the difference between the equivalence point and the observed endpoint in a redox titration?",
+          "difficulty": "foundation",
+          "evidence": [
+            1
+          ]
+        }
+      ]
     },
     {
       "title": "Permanganate is a self-indicator",
@@ -218,7 +232,17 @@
       ],
       "transition": "Revise titration ratios and cell current carriers together.",
       "id": "chem11-ch07-u05-p09",
-      "page_number": 9
+      "page_number": 9,
+      "practice": [
+        {
+          "question": "Use the two reduction potentials to identify the stronger reducing agent among zinc and copper metal. Explain which direction electrons tend to move.",
+          "difficulty": "application",
+          "evidence": [
+            0,
+            1
+          ]
+        }
+      ]
     },
     {
       "title": "Revision: balance the redox transfer before interpreting data",

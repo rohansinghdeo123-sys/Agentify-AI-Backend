@@ -144,18 +144,23 @@ def reading_progress(state, unit, payload):
     return {'saved_page':page_ids.index(current),'saved_page_id':current,'completed_page_ids':completed,'progress_rebased':rebased}
 
 
-def session_portion(pages, unit, *, start_page=0, session_minutes=None):
-    if not pages or session_minutes is None or session_minutes <= 0:
-        return None
-    start_page = max(0,min(len(pages)-1,int(start_page)))
+def page_minutes(pages, unit):
     weights = [1 + sum(len(b["text"].split()) / 90 + (len(b.get("worked_steps", [])) + 2) / 5
                        if b["kind"] in {"worked_example", "derivation"} else len(b["text"].split()) / 130
                        for b in p["blocks"])
                + len(p.get("interrupts", [])) / 2 + len(p.get("questions", [])) / 3 for p in pages]
-    total_weight = sum(weights)
+    total = sum(weights)
+    return {page["id"]: unit["estimated_minutes"]["min"] * weight / total for page, weight in zip(pages, weights)}
+
+
+def session_portion(pages, unit, *, start_page=0, session_minutes=None):
+    if not pages or session_minutes is None or session_minutes <= 0:
+        return None
+    start_page = max(0,min(len(pages)-1,int(start_page)))
+    costs = page_minutes(pages, unit)
     remaining, end = session_minutes,start_page
     for i in range(start_page,len(pages)):
-        share = unit['estimated_minutes']['min'] * weights[i] / total_weight
+        share = costs[pages[i]['id']]
         if i>start_page and share>remaining+1e-9: break
         end = i; remaining -= share
         if remaining <= 0: break
@@ -163,13 +168,13 @@ def session_portion(pages, unit, *, start_page=0, session_minutes=None):
             'additional_practice_needed':end<len(pages)-1 or remaining < -1e-9}
 
 
-def notes_response(db, chapter_ref, topic_id, user_id, *, subject=None,class_level=None,content_version=None,planned=False,start_session=False,study_timezone=None):
+def notes_response(db, chapter_ref, topic_id, user_id, *, subject=None,class_level=None,content_version=None,planned=False,start_session=False,study_timezone=None,reference_only=False):
     curriculum = resolve_notes_curriculum(db,chapter_ref,subject=subject,class_level=class_level)
     if not curriculum:
         return None
     from services.study_route_service import _get_state, _today, refresh_notes_session_anchor, timed_session
     state = _get_state(db,user_id)
-    if state and (state.runtime_json or {}).get('notes_session_date') != _today().isoformat():
+    if not reference_only and state and (state.runtime_json or {}).get('notes_session_date') != _today().isoformat():
         state = _get_state(db,user_id,lock=True); refresh_notes_session_anchor(db,state)
     units = resolve_notes_topics(db,curriculum,topic_id,state.current_unit_id if state else None)
     if not units:
@@ -182,8 +187,22 @@ def notes_response(db, chapter_ref, topic_id, user_id, *, subject=None,class_lev
                 'pages':[],'concepts':[],'can_save_position':False,'topic_options':[{'id':u['id'],'title':u['title'],
                 'estimated_minutes':dict(u['estimated_minutes'])} for u in units]}
     unit = units[0]
+    if reference_only:
+        # Ask AI can reopen the exact shared edition shown in Today's Notes,
+        # even when the learner's manual Full Notes mode is different.
+        reference = db.query(AdaptiveNoteLesson).filter_by(
+            content_version=content_version, curriculum_key=curriculum["curriculum_key"], unit_id=unit["id"],
+        ).first() if content_version else None
+        if not reference:
+            return None
+        lesson, _ = compiled_lesson(db, curriculum, unit, proficiency=reference.proficiency,
+                                    style=reference.explanation_style, requested_version=content_version)
+        if lesson["content_version"] != content_version:
+            return None
+        return {**lesson, "chapter": chapter, "topic_id": unit["id"], "topic_title": unit["title"], "concepts": []}
     selection = _selected_chapter(db,state,curriculum)
     proficiency,style,allocation = learner_settings(db,user_id,state,selection,unit)
+    planned_allocation = allocation
     payload, material = compiled_lesson(db,curriculum,unit,proficiency=proficiency,style=style,requested_version=content_version)
     progress = reading_progress(state,unit,payload)
     if topic_id and identity(topic_id) != identity(unit['id']) and payload['pages']:
@@ -217,16 +236,16 @@ def notes_response(db, chapter_ref, topic_id, user_id, *, subject=None,class_lev
     daily = None
     if study_timezone and payload['pages']:
         from services.daily_notes_service import daily_notes
-        variants = {proficiency: payload["pages"]}
+        variants = {proficiency: payload}
 
-        def pages_for_mode(mode):
+        def lesson_for_mode(mode):
             if mode not in variants:
-                lesson, _ = compiled_lesson(db, curriculum, unit, proficiency=mode, style=style, material=material)
-                variants[mode] = lesson["pages"]
+                variants[mode], _ = compiled_lesson(db, curriculum, unit, proficiency=mode, style=style, material=material)
             return variants[mode]
 
-        daily = daily_notes(db, user_id, material, payload['pages'], topic_id, allocation, study_timezone,
-                            pages_for_mode=pages_for_mode)
+        daily = daily_notes(db, user_id, material, payload, topic_id, allocation, study_timezone,
+                            lesson_for_mode=lesson_for_mode, requested_minutes=planned_allocation,
+                            session_key=session["ends_at"] if session else None)
     return {**payload,**progress,'chapter':chapter,'topic_id':unit['id'],'topic_title':unit['title'],'requested_topic_id':topic_id,
         'daily':daily,
         'study_session':session,'topic_read':bool(state and unit['id'] in (state.runtime_json or {}).get('read_unit_ids',[])),
@@ -283,6 +302,16 @@ def retrieve_context(db, chapter_ref, topic_id, *, subject=None,class_level=None
     if focus:
         context = f"Selected teaching passage ({focus['kind']}):\n{passage(focus)}\n\nRelated material from this page:\n{context}"
     if pages and page_bound:
+        selected_page = pages[0]
+        preceding = payload["pages"][:selected_page["page_number"] - 1]
+        selected_scope = set(selected_page["source_section_ids"])
+        prerequisite = next((b for p in reversed(preceding) if set(p["source_section_ids"]) <= selected_scope
+                             for b in p["blocks"] if b["kind"] in {"prerequisite", "definition", "law"}
+                             and len(b["text"]) <= 550), None)
+        if prerequisite:
+            pdf_pages = prerequisite.get("source_pages", [])
+            citation = f" (NCERT PDF pp. {', '.join(map(str, pdf_pages))})" if pdf_pages else ""
+            context += "\n\nEarlier concept from the same subtopic" + citation + " (use if needed):\n" + passage(prerequisite)
         context = (f"{curriculum['class_level']} {curriculum['subject']} | {curriculum['chapter_title']} | "
                    f"{unit['title']} | {payload['proficiency_label']}\n\n{context}")
     source_types = list(dict.fromkeys(ref['source_type'] for page in pages for ref in page['source_refs']))

@@ -20,7 +20,22 @@
       ],
       "transition": "A structural example makes the average clearer.",
       "id": "chem11-ch07-u04-p01",
-      "page_number": 1
+      "page_number": 1,
+      "objectives": {
+        "new_to_it": "Explain why an oxidation number can be an average, then balance atoms and charge.",
+        "know_the_basics": "Choose a balancing method and justify how the reaction medium changes the steps.",
+        "mostly_confident": "Check an ionic equation for charge, matter and electron conservation in the stated medium."
+      },
+      "practice": [
+        {
+          "question": "In Fe₃O₄, how does the total charge assigned to oxygen give an average Fe oxidation number of +8/3?",
+          "difficulty": "foundation",
+          "evidence": [
+            0,
+            1
+          ]
+        }
+      ]
     },
     {
       "title": "Use structure to interpret formal averages",
@@ -213,7 +228,17 @@
       ],
       "transition": "Revise the structural-average and balancing checks before attempting new equations.",
       "id": "chem11-ch07-u04-p09",
-      "page_number": 9
+      "page_number": 9,
+      "practice": [
+        {
+          "question": "How would replacing MnO₂ with Mn²⁺ in the basic reaction change the assumed conditions and the charge check?",
+          "difficulty": "challenge",
+          "evidence": [
+            0,
+            1
+          ]
+        }
+      ]
     },
     {
       "title": "Revision: conserve atoms and charge together",
