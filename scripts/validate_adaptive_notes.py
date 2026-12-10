@@ -31,7 +31,7 @@ from services.adaptive_content_compiler import PROFICIENCIES,PROTECTED_KINDS,_so
 from services.adaptive_notes_service import compiled_lesson,reading_progress,record_reading_position
 from services.notes_material_service import ncert_sections,retrieve_material
 from services.notes_scope_service import resolve_notes_curriculum,resolve_notes_topics
-from services.teacher_notes_service import teacher_curricula
+from services.teacher_notes_service import teacher_curricula, worked_practice
 
 
 def _normal(text):
@@ -40,7 +40,7 @@ def _normal(text):
 
 def _science_body(payload):
     """Count actual teaching only; UI labels/interrupts cannot fake adaptation."""
-    return _normal(' '.join(block['text'] for page in payload['pages'] for block in page['blocks']))
+    return _normal(' '.join(block['text'] for page in payload['pages'] for block in page['blocks'] if not block.get('practice_mode')))
 
 
 def _words(text):
@@ -163,6 +163,22 @@ def validate():
                             payload,_=compiled_lesson(db,curriculum,unit,proficiency=proficiency,material=material)
                             _assert_view(curriculum,unit,material,payload)
                             payloads.append(payload)
+                        authored = worked_practice(unit["id"])
+                        cases = []
+                        for mode, payload in zip(PROFICIENCIES, payloads):
+                            practice = [b for page in payload["pages"] for b in page["blocks"] if b.get("practice_mode")]
+                            assert len(practice) == 1, "Each mode needs its own worked problem"
+                            block = practice[0]
+                            expected_case = authored["examples"][mode]
+                            assert block["practice_mode"] == mode and block["problem"] == expected_case["problem"]
+                            assert block["source_section_ids"] == ["reviewed-ncert:" + expected_case["page_id"]]
+                            assert block["worked_steps"][-len(expected_case["steps"]):] == expected_case["steps"]
+                            cases.append(block["problem"])
+                            if curriculum["chapter_number"] in {3, 4}:
+                                expected_point = "trap" if mode == "mostly_confident" else "application"
+                                recap = payload["pages"][-1].get("recap", {})
+                                assert recap.get("points") == [authored["recap"]["core"], authored["recap"][expected_point]], "Missing authored recap"
+                        assert len(set(cases)) == len(PROFICIENCIES), "Worked problem reused"
                         db.commit()
                         rows_before=db.query(AdaptiveNoteLesson).count()
                         with patch('services.adaptive_content_compiler.compile_adaptive_lesson',side_effect=AssertionError('Shared variant cache missed')):

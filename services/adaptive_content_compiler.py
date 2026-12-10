@@ -13,7 +13,7 @@ import re
 from copy import deepcopy
 from typing import Any
 
-COMPILER_VERSION = "adaptive_content_v7"
+COMPILER_VERSION = "adaptive_content_v8"
 PROFICIENCIES = ("new_to_it", "know_the_basics", "mostly_confident")
 SOURCE_LABELS = {"NCERT": "NCERT"}
 PROFICIENCY_LABELS = {
@@ -413,6 +413,8 @@ def _section_steps(section, blocks, proficiency):
     if runs:
         if section.get("transition"):
             runs[-1]["transition"] = section["transition"]
+        if section.get("recap_points"):
+            runs[-1]["recap_points"] = section["recap_points"]
         objective = section["objectives"].get(proficiency)
         if objective:
             runs[0]["objective"] = objective
@@ -433,6 +435,8 @@ def _section_steps(section, blocks, proficiency):
             result[-1]["blocks"].extend(run["blocks"])
             if run.get("transition"):
                 result[-1]["transition"] = run["transition"]
+            if run.get("recap_points"):
+                result[-1]["recap_points"] = run["recap_points"]
         else:
             result.append(run)
     return result
@@ -462,6 +466,8 @@ def _paginate_steps(steps, proficiency):
         if merge:
             pages[-1]["blocks"].extend(step["blocks"])
             pages[-1]["transition"] = step.get("transition")
+            if step.get("recap_points"):
+                pages[-1]["recap_points"] = step["recap_points"]
         else:
             pages.append(deepcopy(step))
     return pages
@@ -577,7 +583,8 @@ def _attach_practice(pages, questions, proficiency):
         taught.update(ref["id"] for ref in page["source_refs"])
         boundary = index == len(pages)-1 or set(page["source_section_ids"]) != set(pages[index+1]["source_section_ids"])
         meaningful_break = boundary or any(b["kind"] in {"worked_example", "misconception", "comparison", "takeaway"} for b in page["blocks"])
-        if not meaningful_break or index-last_interrupt < 2:
+        if (not meaningful_break or index-last_interrupt < 2
+                or any(block.get("practice_mode") for block in page["blocks"])):
             continue
         candidates = [(i, q) for i, q in enumerate(questions) if i not in used and q["difficulty"] == target
                       and set(q["subtopic_ids"]) <= set(page["source_section_ids"]) and set(q["source_refs"]) <= taught]
@@ -594,7 +601,8 @@ def _attach_practice(pages, questions, proficiency):
             page["interrupts"] = [_derived_activity(page,proficiency)]
         last_interrupt = index
     if not any(p.get("interrupts") for p in pages):
-        pages[-1]["interrupts"] = [_derived_activity(pages[-1],proficiency)]
+        page = next((p for p in reversed(pages) if not any(b.get("practice_mode") for b in p["blocks"])), pages[-1])
+        page["interrupts"] = [_derived_activity(page,proficiency)]
     # Revision stays on an existing meaningful final page. Select distinct
     # outcome/type combinations, not an arbitrary final-page question quota.
     revision, covered = [], set()
@@ -637,12 +645,44 @@ def _attach_recaps(pages, proficiency):
     start = 0
     for index, page in enumerate(pages):
         next_scope = pages[index + 1]["source_section_ids"] if index + 1 < len(pages) else None
-        if page["source_section_ids"] != next_scope:
+        if page["source_section_ids"] != next_scope and not page.get("recap"):
             recap = teaching_recap(pages[start:index + 1], proficiency)
             inline = {b["text"] for b in page["blocks"] if b["kind"] == "takeaway"}
             if recap and set(recap["points"]) - inline:
                 page["recap"] = recap
+        if page["source_section_ids"] != next_scope:
             start = index + 1
+
+
+def _practice_step(section, proficiency):
+    case = section.get("mode_practice", {}).get(proficiency)
+    if not case:
+        return None
+    heading = {
+        "new_to_it": "Guided worked example",
+        "know_the_basics": "Apply the method",
+        "mostly_confident": "Exam-style worked example",
+    }[proficiency]
+    problem, steps = case["problem"], case["steps"]
+    solution = "\n".join(steps)
+    block = _present_block(
+        {"kind": "worked_example", "text": problem + "\n" + solution}, section, f"practice:{proficiency}", proficiency, "balanced",
+    )
+    block.update(problem=problem, practice_mode=proficiency, worked_steps=[problem, *steps],
+                 derivation="reviewed_worked_practice")
+    if proficiency != "new_to_it":
+        block.update(text=problem, expanded_text=solution, worked_steps=steps, presentation="source_preview")
+    return {"title": heading, "phase": "worked", "blocks": [block], "teaching_format": "worked_practice"}
+
+
+def _authored_recap(points, proficiency):
+    details = {
+        "new_to_it": ("What to remember", "application"),
+        "know_the_basics": ("Apply these ideas", "application"),
+        "mostly_confident": ("Before the exam", "trap"),
+    }
+    heading, detail = details[proficiency]
+    return {"heading": heading, "points": [points["core"], points[detail]]}
 
 
 def compile_adaptive_lesson(material, *, proficiency="new_to_it", style="balanced", duration=None, generator=None):
@@ -694,7 +734,16 @@ def compile_adaptive_lesson(material, *, proficiency="new_to_it", style="balance
                 continue
             seen[key] = candidate
             presented.append(candidate)
-        steps.extend(_section_steps(section,_attach_source_details(presented,hidden),proficiency))
+        section_steps = _section_steps(section, _attach_source_details(presented, hidden), proficiency)
+        practice = _practice_step(section, proficiency)
+        if section_steps and practice:
+            # Teach the verified method first, then give it a new application.
+            previous = section_steps[-1]
+            for name in ("transition", "recap_points"):
+                if name in previous:
+                    practice[name] = previous.pop(name)
+            section_steps.append(practice)
+        steps.extend(section_steps)
     grouped = _paginate_steps(steps,proficiency)
     pages = []
     for index, group in enumerate(grouped):
@@ -712,6 +761,8 @@ def compile_adaptive_lesson(material, *, proficiency="new_to_it", style="balance
                 "teaching_format":group["teaching_format"],"content_anchor":"anchor_"+_digest(anchor),
                 "text":"\n\n".join(block["text"] for block in blocks),
                 **{key: group[key] for key in ("objective", "flow") if key in group}}
+        if group.get("recap_points"):
+            page["recap"] = _authored_recap(group["recap_points"], proficiency)
         if index + 1 < len(grouped) and group.get("transition"):
             page["transition"] = group["transition"]
         # Hash the actual taught content and immutable source evidence, not an

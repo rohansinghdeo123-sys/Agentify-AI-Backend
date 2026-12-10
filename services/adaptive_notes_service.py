@@ -293,10 +293,14 @@ def retrieve_context(db, chapter_ref, topic_id, *, subject=None,class_level=None
         if focus is None:
             pages = []
     attribution = {"reviewed_teacher_explanation": "Reviewed teaching explanation based on NCERT",
-                   "ai_explanation": "AI explanation based on NCERT"}
+                   "ai_explanation": "AI explanation based on NCERT",
+                   "reviewed_worked_practice": "Authored practice applying the cited NCERT concept"}
     def passage(block):
         label = attribution.get(block.get("derivation"), block["source_type"])
-        return f"[{label}] " + (block.get("expanded_text") or block["text"])
+        explanation = block.get("expanded_text") or block["text"]
+        if block.get("practice_mode") and block.get("expanded_text"):
+            explanation = block["problem"] + "\n" + explanation
+        return f"[{label}] " + explanation
     context = '\n\n'.join(f'[{p["source"]}; {p["title"]}]\n' +
         '\n\n'.join(passage(b) for b in p['blocks'] if b is not focus) for p in pages)
     if focus:

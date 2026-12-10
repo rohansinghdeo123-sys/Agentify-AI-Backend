@@ -1,0 +1,2099 @@
+{
+  "chem11_u01_lu01_chemistry_and_its_importance": {
+    "examples": {
+      "new_to_it": {
+        "page_id": "teacher-ch1-opening-06",
+        "problem": "Ice melts in a closed container. Is the liquid still the same substance?",
+        "steps": [
+          "Melting changes how water molecules are arranged and how freely they move.",
+          "The molecules are still H₂O. With no new substance formed, melting is a physical change."
+        ]
+      },
+      "know_the_basics": {
+        "page_id": "teacher-ch1-opening-08",
+        "problem": "Classify clear saltwater and a stirred sand–water sample. How could you test the distinction?",
+        "steps": [
+          "Dissolved salt is distributed uniformly through the clear water, so a sample has the same composition throughout. It is a homogeneous mixture.",
+          "Sand remains a separate solid phase and settles. The sample is heterogeneous even when stirring briefly disperses the grains."
+        ]
+      },
+      "mostly_confident": {
+        "page_id": "teacher-ch1-opening-09",
+        "problem": "Distillation recovers water from saltwater. Explain why the same argument cannot separate hydrogen and oxygen from pure water.",
+        "steps": [
+          "Saltwater contains physically mixed components. Boiling and condensing the more volatile water can separate it without changing H₂O molecules.",
+          "Hydrogen and oxygen atoms in water are chemically bonded in a fixed ratio. Recovering them as H₂ and O₂ requires a chemical change."
+        ]
+      }
+    }
+  },
+  "chem11_u01_lu03_measuring_matter": {
+    "examples": {
+      "new_to_it": {
+        "page_id": "teacher-ch1-measurement-04",
+        "problem": "A 24 g object occupies 8 cm³. Find its density.",
+        "steps": [
+          "Density ρ is mass m divided by volume V, so ρ = m/V.",
+          "Substitute the data: 24 g ÷ 8 cm³ = 3 g cm⁻³."
+        ]
+      },
+      "know_the_basics": {
+        "page_id": "teacher-ch1-measurement-09",
+        "problem": "A liquid has density 1.25 g cm⁻³. What mass is present in 20.0 mL?",
+        "steps": [
+          "Use 1 mL = 1 cm³, so the volume is 20.0 cm³.",
+          "Rearrange ρ = m/V to m = ρV. The product is (1.25 g cm⁻³)(20.0 cm³) = 25.0 g."
+        ]
+      },
+      "mostly_confident": {
+        "page_id": "teacher-ch1-measurement-09",
+        "problem": "A solid has mass 12.30 g; water rises from 20.0 mL to 24.8 mL. Report the density with justified precision.",
+        "steps": [
+          "Subtract first: the displacement is 4.8 mL, to the tenths place of both readings.",
+          "Divide 12.30 g by 4.8 mL. The displacement limits the result to two significant figures: 2.6 g mL⁻¹. Do not round the mass before division."
+        ]
+      }
+    }
+  },
+  "chem11_u01_lu05_laws_of_combination": {
+    "examples": {
+      "new_to_it": {
+        "page_id": "laws-02",
+        "problem": "A sealed vessel contains 10 g and 6 g of two reactants. After both react completely, what is the total product mass?",
+        "steps": [
+          "In a sealed vessel no matter enters or leaves during an ordinary chemical reaction.",
+          "Total mass is conserved, so the products together have mass 10 g + 6 g = 16 g."
+        ]
+      },
+      "know_the_basics": {
+        "page_id": "laws-04",
+        "problem": "Two pure oxides contain 4.0 g and 8.0 g of oxygen per 3.0 g of carbon. Which law does this illustrate?",
+        "steps": [
+          "The mass of carbon is the same in both compounds, so compare only the oxygen masses.",
+          "The ratio 4.0:8.0 simplifies to 1:2. A simple whole-number ratio for one element per fixed mass of the other illustrates multiple proportions."
+        ]
+      },
+      "mostly_confident": {
+        "page_id": "laws-07",
+        "problem": "At the same temperature and pressure, 3 volumes of H₂ are supplied with 2 volumes of O₂. After complete reaction and condensation of water, what gas remains?",
+        "steps": [
+          "The balanced reaction is 2H₂ + O₂ → 2H₂O. At the same temperature and pressure, gas volumes follow the mole coefficients.",
+          "3 volumes of H₂ require 1.5 volumes of O₂. Hydrogen is exhausted and 0.5 volume of O₂ remains when measured at the original temperature and pressure. Liquid water is excluded from this gas-volume balance."
+        ]
+      }
+    }
+  },
+  "chem11_u01_lu07_atomic_and_molecular_masses": {
+    "examples": {
+      "new_to_it": {
+        "page_id": "masses-07",
+        "problem": "Given H = 1 u and O = 16 u, what is the molecular mass of H₂O₂?",
+        "steps": [
+          "Subscripts count the atoms in one molecule. H₂O₂ contains two H atoms and two O atoms.",
+          "Add their masses: 2(1 u) + 2(16 u) = 34 u."
+        ]
+      },
+      "know_the_basics": {
+        "page_id": "masses-09",
+        "problem": "Calculate the formula mass of Ca(OH)₂ using Ca = 40 u, O = 16 u and H = 1 u.",
+        "steps": [
+          "The subscript outside parentheses multiplies both O and H. One formula unit contains Ca₁O₂H₂.",
+          "The formula mass is 40 u + 2(16 u + 1 u) = 74 u. Use formula mass because calcium hydroxide is represented as an ionic compound."
+        ]
+      },
+      "mostly_confident": {
+        "page_id": "masses-05",
+        "problem": "A model element has isotopes of mass 35 u and 37 u and an average atomic mass of 35.50 u. Find the abundance of the heavier isotope.",
+        "steps": [
+          "Let f be the fraction of the heavier isotope. Then 35(1 − f) + 37f = 35.50.",
+          "Solve 2f = 0.50, so f = 0.25 or 25%. The mean lies closer to 35 u because the lighter isotope is more abundant."
+        ]
+      }
+    }
+  },
+  "chem11_u01_lu08_mole_and_molar_mass": {
+    "examples": {
+      "new_to_it": {
+        "page_id": "u04-page-04",
+        "problem": "How many molecules are in 0.50 mol of CO₂? Use Nₐ = 6.022 × 10²³ mol⁻¹.",
+        "steps": [
+          "Nₐ gives the number of specified entities in one mole. Here each entity is one CO₂ molecule.",
+          "Use N = nNₐ: 0.50 mol × 6.022 × 10²³ mol⁻¹ ≈ 3.0 × 10²³ molecules."
+        ]
+      },
+      "know_the_basics": {
+        "page_id": "u04-page-08",
+        "problem": "A compound is 40.0% C, 6.7% H and 53.3% O by mass. Find its empirical formula using atomic masses 12, 1 and 16.",
+        "steps": [
+          "In 100 g, the amounts are 40.0/12 ≈ 3.33 mol C, 6.7/1 = 6.7 mol H, and 53.3/16 ≈ 3.33 mol O.",
+          "Divide by the smallest amount. The rounded mole ratio is 1:2:1, giving CH₂O."
+        ]
+      },
+      "mostly_confident": {
+        "page_id": "u04-page-09",
+        "problem": "A compound is 30.4% N and 69.6% O by mass. Its molar mass is 92 g mol⁻¹. Use N = 14 and O = 16 to find its molecular formula.",
+        "steps": [
+          "For 100 g, the amounts are 30.4/14 ≈ 2.17 mol and 69.6/16 = 4.35 mol, giving the empirical formula NO₂.",
+          "The empirical-formula mass corresponds to 46 g mol⁻¹. The measured molar mass is twice this, so the molecular formula is N₂O₄. Mass percentages alone could establish only the simplest ratio."
+        ]
+      }
+    }
+  },
+  "chem11_u01_lu10_stoichiometry_and_solutions": {
+    "examples": {
+      "new_to_it": {
+        "page_id": "u05-page-03",
+        "problem": "How many moles of MgO form from 0.25 mol of Mg with excess oxygen?",
+        "steps": [
+          "Balance the reaction: 2Mg + O₂ → 2MgO. The coefficients give a 1:1 mole ratio for Mg and MgO.",
+          "0.25 mol of Mg therefore yields 0.25 mol of MgO."
+        ]
+      },
+      "know_the_basics": {
+        "page_id": "u05-page-04",
+        "problem": "Mix 3 mol H₂ and 2 mol O₂ and react them completely. How much H₂O forms and what remains?",
+        "steps": [
+          "For 2H₂ + O₂ → 2H₂O, 3 mol of H₂ need only 1.5 mol of O₂. H₂ limits the reaction.",
+          "The reaction makes 3 mol H₂O and leaves 2 − 1.5 = 0.5 mol O₂."
+        ]
+      },
+      "mostly_confident": {
+        "page_id": "u05-page-08",
+        "problem": "Dilute 25.0 mL of 0.400 M HCl to 100.0 mL. Then mix with 30.0 mL of 0.200 M NaOH. Which reagent remains in excess and by how much?",
+        "steps": [
+          "Diluting preserves HCl amount: 0.0250 L × 0.400 mol L⁻¹ = 0.0100 mol. The NaOH contributes 0.0300 L × 0.200 mol L⁻¹ = 0.00600 mol.",
+          "HCl and NaOH react in a 1:1 ratio, so NaOH limits the reaction. The mixture contains 0.00400 mol of excess HCl equivalents. Dilution changes concentration, so comparing concentrations alone would be misleading."
+        ]
+      }
+    }
+  },
+  "chem11_u02_lu01_subatomic_particles": {
+    "examples": {
+      "new_to_it": {
+        "page_id": "chem11_ch2_unit0_page9",
+        "problem": "An atom has six protons and six electrons. What is its net charge in units of the elementary charge?",
+        "steps": [
+          "Each proton contributes +1 and each electron contributes −1. Neutrons, if present, contribute zero.",
+          "The net charge is 6(+1) + 6(−1) = 0. The atom is neutral."
+        ]
+      },
+      "know_the_basics": {
+        "page_id": "chem11_ch2_unit0_page6",
+        "problem": "The measured magnitudes of electron charge and charge-to-mass ratio are 1.60 × 10⁻¹⁹ C and 1.76 × 10¹¹ C kg⁻¹. Calculate its mass.",
+        "steps": [
+          "Divide the charge magnitude by the measured charge-to-mass ratio. The units are C ÷ (C kg⁻¹) = kg.",
+          "Substitution gives 9.09 × 10⁻³¹ kg. Mass is positive even though the electron charge is negative."
+        ]
+      },
+      "mostly_confident": {
+        "page_id": "chem11_ch2_unit0_page9",
+        "problem": "A negative beam and a positive beam bend in opposite directions in the same electric field. Can their deflection directions establish their particle masses or prove the positive beam contains only protons?",
+        "steps": [
+          "The electric force is F = qE, so opposite deflections identify opposite charge signs.",
+          "Acceleration depends on q/m as well as the field. Once speeds and fields are controlled, curvature can help determine q/m, but the sign alone cannot identify mass or exclude heavier positive ions."
+        ]
+      }
+    }
+  },
+  "chem11_u02_lu02_atomic_models_and_identity": {
+    "examples": {
+      "new_to_it": {
+        "page_id": "chem11_ch2_unit1_page6",
+        "problem": "How many protons, electrons and neutrons are in ²³Na⁺ (Z = 11)?",
+        "steps": [
+          "Atomic number Z gives 11 protons. Mass number A counts protons plus neutrons, so 23 − 11 = 12 neutrons.",
+          "A +1 charge means one fewer electron than protons, giving 10 electrons."
+        ]
+      },
+      "know_the_basics": {
+        "page_id": "chem11_ch2_unit1_page7",
+        "problem": "Compare ³⁵Cl⁻ and ³⁷Cl⁻, each with Z = 17. What is the same and what differs?",
+        "steps": [
+          "Both nuclei contain 17 protons, so the species are chlorine. Both anions have 18 electrons.",
+          "Their neutron numbers are 35 − 17 = 18 and 37 − 17 = 20. The different neutron counts make the nuclei isotopes."
+        ]
+      },
+      "mostly_confident": {
+        "page_id": "chem11_ch2_unit1_page8",
+        "problem": "Compare ⁴⁰Ar (Z = 18), ⁴⁰Ca²⁺ (Z = 20) and ³⁹K⁺ (Z = 19). Identify which are isobaric and whether electron count establishes element identity.",
+        "steps": [
+          "⁴⁰Ar and ⁴⁰Ca have the same mass number but different atomic numbers. They are isobars.",
+          "All three species have 18 electrons, but their nuclei contain 18, 20 and 19 protons. Atomic number, rather than electron count or mass number, identifies each element."
+        ]
+      }
+    }
+  },
+  "chem11_u02_lu03_radiation_and_atomic_spectra": {
+    "examples": {
+      "new_to_it": {
+        "page_id": "chem11_ch2_unit2_page4",
+        "problem": "Light has wavelength 600 nm. Find its frequency using c = 3.00 × 10⁸ m s⁻¹.",
+        "steps": [
+          "Wavelength λ is distance per cycle and frequency ν is cycles per second. Use c = λν.",
+          "Convert λ to 6.00 × 10⁻⁷ m and divide c by λ. The frequency is 5.00 × 10¹⁴ s⁻¹."
+        ]
+      },
+      "know_the_basics": {
+        "page_id": "chem11_ch2_unit2_page6",
+        "problem": "Which photon carries more energy, one at 400 nm or one at 800 nm? Give the ratio.",
+        "steps": [
+          "E = hν = hc/λ, so energy is inversely proportional to wavelength.",
+          "The 400 nm photon has 800/400 = 2 times the energy of the 800 nm photon."
+        ]
+      },
+      "mostly_confident": {
+        "page_id": "chem11_ch2_unit2_page8",
+        "problem": "A surface has a work function of 3.0 eV. Compare the result of shining intense 2.0 eV photons and weak 5.0 eV photons in the ordinary photoelectric regime.",
+        "steps": [
+          "An individual photon must supply at least the work function. At 2.0 eV there is no emission in the single-photon regime, even when more such photons arrive.",
+          "At 5.0 eV the maximum electron kinetic energy is 5.0 − 3.0 = 2.0 eV. Intensity can affect emission rate but cannot replace missing energy per photon."
+        ]
+      }
+    }
+  },
+  "chem11_u02_lu04_bohr_model_hydrogen": {
+    "examples": {
+      "new_to_it": {
+        "page_id": "chem11_ch2_unit3_page5",
+        "problem": "Use Eₙ = −13.6 eV/n² to find the energy of hydrogen at n = 2.",
+        "steps": [
+          "n labels the Bohr energy level. The zero is a separated electron and proton.",
+          "E₂ = −13.6/4 = −3.40 eV. The negative sign means this level is bound."
+        ]
+      },
+      "know_the_basics": {
+        "page_id": "chem11_ch2_unit3_page7",
+        "problem": "For a hydrogen electron dropping from n = 4 to n = 2, find the photon energy in eV.",
+        "steps": [
+          "Evaluate the levels: E₄ = −0.850 eV and E₂ = −3.40 eV.",
+          "The atom loses energy, so the emitted photon carries E₄ − E₂ = 2.55 eV."
+        ]
+      },
+      "mostly_confident": {
+        "page_id": "chem11_ch2_unit3_page8",
+        "problem": "Hydrogen initially at n = 2 absorbs a 4.00 eV photon. Can it ionise, and what kinetic energy is available above threshold?",
+        "steps": [
+          "The n = 2 level is 3.40 eV below the continuum, so 4.00 eV exceeds its ionisation threshold.",
+          "There is 4.00 − 3.40 = 0.60 eV above the threshold, approximately the electron kinetic energy when recoil is neglected. Using the 13.6 eV ground-state threshold would give the wrong conclusion."
+        ]
+      }
+    }
+  },
+  "chem11_u02_lu05_wave_particle_quantum_transition": {
+    "examples": {
+      "new_to_it": {
+        "page_id": "chem11_ch2_unit4_page3",
+        "problem": "A particle’s momentum doubles. What happens to its de Broglie wavelength?",
+        "steps": [
+          "The relation is λ = h/p, where h is Planck’s constant and p is momentum.",
+          "With p doubled, λ becomes half its original value."
+        ]
+      },
+      "know_the_basics": {
+        "page_id": "chem11_ch2_unit4_page7",
+        "problem": "If Δx is reduced by a factor of 4, how does the lower bound on Δp change?",
+        "steps": [
+          "The uncertainty relation is ΔxΔp ≥ ħ/2, where ħ = h/(2π).",
+          "The lower bound is ħ/(2Δx). Reducing Δx to one-quarter multiplies that bound on Δp by 4."
+        ]
+      },
+      "mostly_confident": {
+        "page_id": "chem11_ch2_unit4_page8",
+        "problem": "An electron and a proton are each localised with the same Δx. Which has the larger minimum velocity uncertainty in the nonrelativistic limit?",
+        "steps": [
+          "Both have the same lower bound Δp ≥ ħ/(2Δx) at that localisation.",
+          "Using Δp = mΔv, the smaller electron mass gives the larger minimum Δv. Equal position and momentum bounds do not imply equal velocity uncertainty."
+        ]
+      }
+    }
+  },
+  "chem11_u02_lu06_quantum_numbers_and_orbitals": {
+    "examples": {
+      "new_to_it": {
+        "page_id": "chem11_ch2_unit5_page4",
+        "problem": "Which values can mₗ take for a 2p electron, and how many orbitals does that give?",
+        "steps": [
+          "For a p subshell, l = 1. mₗ is an integer from −l to +l.",
+          "The values are −1, 0 and +1. They represent three orbitals."
+        ]
+      },
+      "know_the_basics": {
+        "page_id": "chem11_ch2_unit5_page8",
+        "problem": "For a 3d orbital, find the number of radial and angular nodes.",
+        "steps": [
+          "For 3d, n = 3 and l = 2. Angular nodes equal l, giving 2.",
+          "Radial nodes equal n − l − 1 = 3 − 2 − 1 = 0."
+        ]
+      },
+      "mostly_confident": {
+        "page_id": "chem11_ch2_unit5_page9",
+        "problem": "A state is assigned n = 4, l = 3, mₗ = −3, mₛ = +½. Is it allowed? How many electrons can share n = 4 and l = 3?",
+        "steps": [
+          "The restrictions are 0 ≤ l ≤ n − 1, −l ≤ mₗ ≤ l and mₛ = ±½. All four assigned values satisfy them.",
+          "With l = 3, the 4f subshell has 2l + 1 = 7 spatial orbitals. Each accepts two opposite spins, giving a capacity of 14 electrons."
+        ]
+      }
+    }
+  },
+  "chem11_u02_lu07_orbital_energies_and_electronic_configuration": {
+    "examples": {
+      "new_to_it": {
+        "page_id": "chem11_ch2_unit6_page6",
+        "problem": "Give the ground-state electron configuration of nitrogen (Z = 7) and count the unpaired electrons.",
+        "steps": [
+          "Place two electrons in 1s and two in 2s. The remaining three go into 2p, so the configuration is 1s² 2s² 2p³.",
+          "The three equal-energy 2p orbitals fill one at a time by Hund’s rule. Nitrogen has three unpaired electrons."
+        ]
+      },
+      "know_the_basics": {
+        "page_id": "chem11_ch2_unit6_page7",
+        "problem": "Write the ground-state configuration of sulfur (Z = 16) using a noble-gas core, and count the unpaired electrons.",
+        "steps": [
+          "Use [Ne] for the first 10 electrons. The six remaining electrons give [Ne] 3s² 3p⁴.",
+          "Put one electron in each 3p orbital before pairing the fourth. Two 3p orbitals remain singly occupied."
+        ]
+      },
+      "mostly_confident": {
+        "page_id": "chem11_ch2_unit6_page8",
+        "problem": "A student assigns neutral Cu the configuration [Ar] 3d⁹ 4s². Give the observed ground-state configuration and explain what the attempted shortcut misses.",
+        "steps": [
+          "Neutral copper has 29 electrons, so either proposed arrangement counts to 29. Electron count alone does not establish the ground state.",
+          "The observed ground state is [Ar] 3d¹⁰ 4s¹. The 3d and 4s energies are close, and their relative total energies depend on electron interactions. The filling shortcut cannot settle that close comparison."
+        ]
+      }
+    }
+  },
+  "unit_ncert_class_11_chemistry_chapter_3_classification_of_elements_and_periodicity_in_properties_100b2ef3e7": {
+    "examples": {
+      "new_to_it": {
+        "page_id": "chem11_ch3_unit0_page2",
+        "problem": "Lithium, sodium and potassium have approximate masses 7, 23 and 39 u. Does sodium meet the mass test for a Döbereiner triad?",
+        "steps": [
+          "Find the mean of the first and third masses: (7 + 39)/2 = 23 u.",
+          "Sodium has that approximate mass. These elements also have similar chemistry, so the mass relationship supports this triad."
+        ]
+      },
+      "know_the_basics": {
+        "page_id": "chem11_ch3_unit0_page7",
+        "problem": "Sodium is in period 3 and potassium is in period 4. Why are both in group 1?",
+        "steps": [
+          "Sodium ends in 3s¹ and potassium in 4s¹. The largest occupied principal quantum number distinguishes their periods.",
+          "Both have a single outer s electron. The common outer-electron pattern explains why they share a group."
+        ]
+      },
+      "mostly_confident": {
+        "page_id": "chem11_ch3_unit0_page6",
+        "problem": "Argon has a greater average atomic mass than potassium. Explain why Ar still precedes K in the modern table and how their configurations support that order.",
+        "steps": [
+          "Modern order follows atomic number: Ar has Z = 18 and K has Z = 19, so average mass cannot reverse their positions.",
+          "Ar closes the 3p subshell and ends period 3. K begins the 4s subshell and starts period 4. Their chemistry supports the shell boundary."
+        ]
+      }
+    },
+    "recap": {
+      "core": "Modern periodic law arranges elements by atomic number. Repeating valence configurations explain repeating properties.",
+      "application": "Compare historical models by the predictions they made and the exceptions they could explain.",
+      "trap": "Average atomic mass can put a pair in the wrong order. Use atomic number for placement."
+    }
+  },
+  "unit_ncert_class_11_chemistry_chapter_3_classification_of_elements_and_periodicity_in_properties_509d3c2e26": {
+    "examples": {
+      "new_to_it": {
+        "page_id": "chem11_ch3_unit1_page2",
+        "problem": "Construct the temporary systematic name and symbol for the hypothetical element with Z = 119.",
+        "steps": [
+          "Use un, un and enn for the digits 1, 1 and 9, then add the ending -ium.",
+          "The name is ununennium and the temporary symbol is Uue."
+        ]
+      },
+      "know_the_basics": {
+        "page_id": "chem11_ch3_unit1_page6",
+        "problem": "An element has the configuration [Ne] 3s² 3p³. Find its period, block and main-group number.",
+        "steps": [
+          "The highest occupied n is 3, and the differentiating electrons enter p. It is a period 3 p-block element.",
+          "It has five outer s and p electrons. For this p-block element that gives group 15."
+        ]
+      },
+      "mostly_confident": {
+        "page_id": "chem11_ch3_unit1_page9",
+        "problem": "Find the period, block and group of an atom with configuration [Ar] 3d¹⁰ 4s² 4p⁵. Why are the filled 3d electrons excluded from the main-group shortcut?",
+        "steps": [
+          "The highest occupied n is 4 and the differentiating electrons occupy 4p, so the element is in period 4 and the p block.",
+          "The outer n = 4 shell contains seven s and p electrons, placing it in group 17. The filled 3d subshell belongs to the inner shell and is not counted for this shortcut."
+        ]
+      }
+    },
+    "recap": {
+      "core": "Atomic number determines the temporary systematic name. Electron configuration determines period, block, and the relevant group pattern.",
+      "application": "Use the highest occupied n for the period, then identify the subshell being filled for the block.",
+      "trap": "The p-block shortcut counts outer s and p electrons. It does not count filled inner d electrons or classify helium by the same shortcut."
+    }
+  },
+  "unit_ncert_class_11_chemistry_chapter_3_classification_of_elements_and_periodicity_in_properties_5cf5ab3a1e": {
+    "examples": {
+      "new_to_it": {
+        "page_id": "chem11_ch3_unit2_page5",
+        "problem": "The distance between the nuclei in a bond between two identical atoms is 160 pm. Estimate one atom’s covalent radius.",
+        "steps": [
+          "The identical atoms contribute equally to the internuclear distance.",
+          "Half of 160 pm is 80 pm, the covalent radius under those bonding conditions."
+        ]
+      },
+      "know_the_basics": {
+        "page_id": "chem11_ch3_unit2_page8",
+        "problem": "Which is larger, a sulfur atom or S²⁻? Explain at fixed nuclear charge.",
+        "steps": [
+          "Both have the same proton number. The anion has two extra electrons.",
+          "The extra electrons increase repulsion within the outer shell. S²⁻ has a larger radius than its parent S atom in the usual comparison."
+        ]
+      },
+      "mostly_confident": {
+        "page_id": "chem11_ch3_unit2_page9",
+        "problem": "Rank O²⁻, F⁻ and Mg²⁺ by decreasing radius. Explain which evidence makes the ranking reliable.",
+        "steps": [
+          "Each has 10 electrons, so they are isoelectronic. Their nuclear charges are 8, 9 and 12 respectively.",
+          "For an isoelectronic set, more protons attract the same electron population more strongly. The radius order is O²⁻ > F⁻ > Mg²⁺."
+        ]
+      }
+    },
+    "recap": {
+      "core": "Use a consistent radius definition. Atomic size generally decreases across a period and increases down a group.",
+      "application": "Cations are usually smaller and anions larger than their parent atoms. Within an isoelectronic set, rank by nuclear charge.",
+      "trap": "Check the electron counts before treating a list of ions as isoelectronic. A trend for neutral atoms need not rank arbitrary ions."
+    }
+  },
+  "unit_ncert_class_11_chemistry_chapter_3_classification_of_elements_and_periodicity_in_properties_0a885fe998": {
+    "examples": {
+      "new_to_it": {
+        "page_id": "chem11_ch3_unit3_page2",
+        "problem": "Write the equation for the first ionisation of gaseous magnesium. What is the sign of the enthalpy change?",
+        "steps": [
+          "Start with a neutral gas-phase atom and remove one electron: Mg(g) → Mg⁺(g) + e⁻.",
+          "Energy is needed to remove the bound electron, so first ionisation enthalpy is positive."
+        ]
+      },
+      "know_the_basics": {
+        "page_id": "chem11_ch3_unit3_page6",
+        "problem": "An element has first, second and third ionisation enthalpies of roughly 740, 1450 and 7730 kJ mol⁻¹. How many readily removable valence electrons does it have?",
+        "steps": [
+          "The first two removals have much lower energy costs than the third.",
+          "The large jump starts once two electrons have been removed. Removing the third would disturb an inner shell, indicating two valence electrons in this main-group example."
+        ]
+      },
+      "mostly_confident": {
+        "page_id": "chem11_ch3_unit3_page8",
+        "problem": "Explain why chlorine has a more negative first electron gain enthalpy than fluorine, despite fluorine’s smaller radius.",
+        "steps": [
+          "Adding an electron to F puts it into a small, crowded 2p subshell with appreciable electron–electron repulsion.",
+          "The added electron in Cl occupies a larger 3p region. The weaker repulsion makes its addition more exothermic in this comparison, an exception to a size-only argument."
+        ]
+      }
+    },
+    "recap": {
+      "core": "Ionisation removes a gas-phase electron and requires energy. Electron gain adds one and can release or require energy.",
+      "application": "A large jump in successive ionisation enthalpies indicates that removal has reached an inner shell.",
+      "trap": "Compare the orbital and electron repulsion before ranking exceptions such as Be/B, N/O, or F/Cl."
+    }
+  },
+  "unit_ncert_class_11_chemistry_chapter_3_classification_of_elements_and_periodicity_in_properties_975425172f": {
+    "examples": {
+      "new_to_it": {
+        "page_id": "chem11_ch3_unit4_page5",
+        "problem": "In H–F, which end is partially negative and why?",
+        "steps": [
+          "Fluorine attracts the shared bonding pair more strongly than hydrogen.",
+          "Electron density is shifted toward F. Label it δ⁻ and H as δ⁺."
+        ]
+      },
+      "know_the_basics": {
+        "page_id": "chem11_ch3_unit4_page4",
+        "problem": "Compare the polarity of H–Cl and H–Br using the trend down group 17.",
+        "steps": [
+          "Cl is more electronegative than Br. Both attract the shared pair more strongly than H.",
+          "H–Cl has the larger electronegativity difference and the more polar bond in this comparison. The direction in each case is toward the halogen."
+        ]
+      },
+      "mostly_confident": {
+        "page_id": "chem11_ch3_unit4_page9",
+        "problem": "A student says F is more electronegative than Cl, so adding an electron to an isolated F atom must release more energy. Is the conclusion valid?",
+        "steps": [
+          "Electronegativity compares attraction for a shared pair in a bond. Electron gain enthalpy measures an energy change for an isolated gas-phase atom.",
+          "The quantities answer different questions. Cl has a more negative first electron gain enthalpy despite F having greater electronegativity."
+        ]
+      }
+    },
+    "recap": {
+      "core": "Electronegativity describes a bonded atom’s attraction for shared electrons. The more electronegative end of a polar bond is δ⁻.",
+      "application": "Compare electronegativity differences to predict unequal sharing. The trend is generally upward across a period and downward down a group.",
+      "trap": "A partial charge is not an ion charge. Electronegativity cannot substitute for electron gain enthalpy or by itself determine a molecule’s net dipole."
+    }
+  },
+  "unit_ncert_class_11_chemistry_chapter_3_classification_of_elements_and_periodicity_in_properties_9fa373be9c": {
+    "examples": {
+      "new_to_it": {
+        "page_id": "chem11_ch3_unit5_page3",
+        "problem": "Predict the formula of the ionic compound formed from magnesium and fluorine.",
+        "steps": [
+          "Mg commonly forms Mg²⁺ and F forms F⁻. A formula unit must be electrically neutral.",
+          "Two F⁻ ions balance each Mg²⁺ ion. The formula is MgF₂."
+        ]
+      },
+      "know_the_basics": {
+        "page_id": "chem11_ch3_unit5_page8",
+        "problem": "Compare MgO and SO₃ by predicting how each responds to acid or base.",
+        "steps": [
+          "MgO is a basic metal oxide. It reacts with acid, for example MgO + 2HCl → MgCl₂ + H₂O.",
+          "SO₃ is an acidic non-metal oxide. With excess base, SO₃ + 2NaOH → Na₂SO₄ + H₂O. Their chemistry follows the general across-period change in oxide character."
+        ]
+      },
+      "mostly_confident": {
+        "page_id": "chem11_ch3_unit5_page5",
+        "problem": "Lithium and magnesium both form nitrides on heating in nitrogen. Does this make their valencies equal? Use their nitride formulas.",
+        "steps": [
+          "Lithium is typically +1 and nitride is N³⁻, so the neutral formula is Li₃N. Magnesium is typically +2, so three Mg²⁺ balance two N³⁻ in Mg₃N₂.",
+          "The common ability to form a nitride illustrates a selective diagonal similarity. The different charge balances show that their usual valencies remain different."
+        ]
+      }
+    },
+    "recap": {
+      "core": "Valence and oxide character connect an element’s outer electrons and periodic position to its chemistry.",
+      "application": "Use common charges to predict neutral formulas. Compare reacting conditions when applying chemical trends.",
+      "trap": "First members and diagonal neighbours can share selected properties. Do not infer that their valence or every reaction is identical."
+    }
+  },
+  "unit_ncert_class_11_chemistry_chapter_3_classification_of_elements_and_periodicity_in_properties_0f7bfe2fbe": {
+    "examples": {
+      "new_to_it": {
+        "page_id": "chem11_ch3_unit6_page2",
+        "problem": "An atom has configuration [Ne] 3s². Predict the period and its typical ionic charge.",
+        "steps": [
+          "The highest occupied shell is n = 3, so it is in period 3.",
+          "Losing the two outer s electrons leaves the [Ne] configuration, giving a typical +2 ion."
+        ]
+      },
+      "know_the_basics": {
+        "page_id": "chem11_ch3_unit6_page5",
+        "problem": "Element X has successive ionisation enthalpies 520, 7300 and 11800 kJ mol⁻¹. Infer its likely main group and explain the jump.",
+        "steps": [
+          "The first electron is much easier to remove than the second. The major jump follows the first removal.",
+          "The atom has one readily removable valence electron and is consistent with group 1. The second electron would come from the inner configuration."
+        ]
+      },
+      "mostly_confident": {
+        "page_id": "chem11_ch3_unit6_page6",
+        "problem": "Compare Mg and Al. Which has greater first ionisation enthalpy, and which neutral atom has the smaller radius in the usual across-period comparison?",
+        "steps": [
+          "Mg ends in 3s². Al’s first removal is from a higher-energy 3p electron, so first ionisation costs less for Al than Mg.",
+          "Greater effective nuclear attraction across period 3 generally makes Al smaller than Mg. The size trend alone misses the subshell difference in ionisation."
+        ]
+      }
+    },
+    "recap": {
+      "core": "Start by identifying the quantity, then write the relevant configuration or electron count before predicting a trend.",
+      "application": "Check whether the comparison is across a period, down a group, between isoelectronic species, or about a defined energy change.",
+      "trap": "Even a correct size trend can fail to predict an ionisation exception. Check which subshell loses the electron."
+    }
+  },
+  "unit_ncert_class_11_chemistry_chapter_4_chemical_bonding_and_molecular_structure_12ba3b879a": {
+    "examples": {
+      "new_to_it": {
+        "page_id": "chem11_ch4_unit0_page4",
+        "problem": "Draw the Lewis bond and count lone pairs for HCl.",
+        "steps": [
+          "H supplies one valence electron and Cl seven. A shared pair between the atoms uses two of the eight electrons.",
+          "The remaining six electrons form three lone pairs on Cl. H has a duplet and Cl has an octet."
+        ]
+      },
+      "know_the_basics": {
+        "page_id": "chem11_ch4_unit0_page7",
+        "problem": "Find the formal charge on oxygen in H₃O⁺ if it has three single O–H bonds and one lone pair.",
+        "steps": [
+          "For oxygen, formal charge = valence electrons − nonbonding electrons − half the bonding electrons.",
+          "Use 6 − 2 − 6/2 = +1. Each H is neutral in the drawing, so the formal charges sum to the ion charge +1."
+        ]
+      },
+      "mostly_confident": {
+        "page_id": "chem11_ch4_unit0_page8",
+        "problem": "Compare Lewis descriptions of BF₃ and NO. Why must an octet rule applied blindly fail in both cases?",
+        "steps": [
+          "BF₃ has 24 valence electrons. Three B–F bonds and terminal F octets leave only six electrons around boron in the simple structure.",
+          "NO has 5 + 6 = 11 valence electrons, so at least one electron remains unpaired. BF₃ is electron-deficient at boron, while NO is an odd-electron species."
+        ]
+      }
+    },
+    "recap": {
+      "core": "Count all valence electrons, including the adjustment for charge, before completing a Lewis structure.",
+      "application": "Check the formal charges against the overall charge. Both Lewis bonds and lone pairs use the same electron inventory.",
+      "trap": "Incomplete octets, odd electron counts, and expanded textbook Lewis shells are distinct exceptions. Do not alter the inventory to force every atom to eight."
+    }
+  },
+  "unit_ncert_class_11_chemistry_chapter_4_chemical_bonding_and_molecular_structure_db41969b50": {
+    "examples": {
+      "new_to_it": {
+        "page_id": "chem11_ch4_unit1_page4",
+        "problem": "In Cl₂ the Cl–Cl distance is about 198 pm. What covalent radius does that imply for Cl in this bond?",
+        "steps": [
+          "The nuclei belong to identical atoms, so the distance is divided equally in this estimate.",
+          "The covalent radius is about 198/2 = 99 pm."
+        ]
+      },
+      "know_the_basics": {
+        "page_id": "chem11_ch4_unit1_page8",
+        "problem": "Carbonate has three equivalent C–O bonds. Use Lewis contributors to find the average bond order.",
+        "steps": [
+          "Each equivalent contributor places one double bond and two single bonds among the three C–O positions.",
+          "The total order is 2 + 1 + 1 = 4 across three equivalent bonds, giving 4/3 per bond in this resonance description."
+        ]
+      },
+      "mostly_confident": {
+        "page_id": "chem11_ch4_unit1_page9",
+        "problem": "O₃ has equal O–O bond lengths but a nonzero molecular dipole. Explain why these observations are compatible.",
+        "steps": [
+          "The two main Lewis contributors exchange the single and double O–O bonds. Equivalent bonding in the resonance hybrid gives equal bond lengths.",
+          "O₃ is bent and has an asymmetric charge distribution with respect to its centre versus its ends. Equal bond lengths do not impose vector cancellation, so a molecular dipole is possible."
+        ]
+      }
+    },
+    "recap": {
+      "core": "Bond length and angle describe geometry. Bond order and dissociation enthalpy describe bonding, while lattice enthalpy refers to an ionic solid and gaseous ions.",
+      "application": "Use resonance when measurements show equivalent bonds that a single Lewis contributor treats as different.",
+      "trap": "Equivalent bond lengths do not guarantee zero molecular dipole. Check geometry and charge distribution separately."
+    }
+  },
+  "unit_ncert_class_11_chemistry_chapter_4_chemical_bonding_and_molecular_structure_03f4c45196": {
+    "examples": {
+      "new_to_it": {
+        "page_id": "chem11_ch4_unit2_page3",
+        "problem": "A model bond has equal, opposite charges of magnitude 1.0 × 10⁻²⁰ C separated by 1.0 × 10⁻¹⁰ m. Find the dipole magnitude.",
+        "steps": [
+          "Dipole magnitude μ equals the charge magnitude q times the separation r.",
+          "μ = qr = 1.0 × 10⁻³⁰ C m."
+        ]
+      },
+      "know_the_basics": {
+        "page_id": "chem11_ch4_unit2_page5",
+        "problem": "Both CO₂ and H₂O contain polar bonds. Which molecule has a net dipole, and why?",
+        "steps": [
+          "CO₂ is linear. Its equal C–O bond dipoles point in opposite directions and cancel.",
+          "H₂O is bent. The two O–H dipoles do not cancel, so water has a net dipole."
+        ]
+      },
+      "mostly_confident": {
+        "page_id": "chem11_ch4_unit2_page8",
+        "problem": "Use Fajans’ rules to compare the covalent character of LiF, LiI and CsI. Include the effect of changing each ion separately.",
+        "steps": [
+          "Holding Li⁺ fixed, I⁻ is larger and more polarisable than F⁻, so LiI has more covalent character than LiF.",
+          "Holding I⁻ fixed, small Li⁺ has greater polarising power than Cs⁺, so LiI has more covalent character than CsI. The two comparisons alone do not rank LiF against CsI."
+        ]
+      }
+    },
+    "recap": {
+      "core": "A molecular dipole is a vector sum. Ionic polarisation is distortion of an ion’s electron cloud.",
+      "application": "Use molecular geometry for cancellation and Fajans’ size-and-charge comparisons for covalent character in salts.",
+      "trap": "For a valid Fajans comparison, hold one ion fixed or account for both changes. Polar bonds need not make a polar molecule."
+    }
+  },
+  "unit_ncert_class_11_chemistry_chapter_4_chemical_bonding_and_molecular_structure_bdbc324725": {
+    "examples": {
+      "new_to_it": {
+        "page_id": "chem11_ch4_unit3_page4",
+        "problem": "Use VSEPR to predict the shape of NH₃.",
+        "steps": [
+          "Nitrogen has three bonded atoms and one lone pair, so there are four electron domains in total.",
+          "The domain arrangement is tetrahedral. Only three positions are occupied by atoms, giving a trigonal pyramidal molecular shape."
+        ]
+      },
+      "know_the_basics": {
+        "page_id": "chem11_ch4_unit3_page7",
+        "problem": "Predict the molecular shape and lone-pair positions of SF₄.",
+        "steps": [
+          "Four bonding domains and one lone pair give a trigonal bipyramidal domain arrangement.",
+          "The lone pair occupies an equatorial position, which has fewer 90° interactions than an axial position. The atoms form a seesaw."
+        ]
+      },
+      "mostly_confident": {
+        "page_id": "chem11_ch4_unit3_page8",
+        "problem": "Compare the molecular shapes of XeF₄ and SF₄. Explain why four bonded atoms do not determine one shape.",
+        "steps": [
+          "XeF₄ has four bonds and two lone pairs. The six domains are octahedral, and the lone pairs occupy opposite positions. The four F atoms are square planar.",
+          "SF₄ has one lone pair and five domains. Its equatorial lone pair leaves a seesaw of four bonded atoms. Total domains and lone-pair positions both matter."
+        ]
+      }
+    },
+    "recap": {
+      "core": "Count bonding domains and lone pairs to choose the electron-domain geometry. Name the molecular shape from the positions of atoms.",
+      "application": "Place lone pairs where they minimise strong repulsions, then use those positions to explain changes in shape or angles.",
+      "trap": "A double bond counts as one directional domain. Equal numbers of attached atoms can yield different shapes when lone-pair counts differ."
+    }
+  },
+  "unit_ncert_class_11_chemistry_chapter_4_chemical_bonding_and_molecular_structure_6b828afade": {
+    "examples": {
+      "new_to_it": {
+        "page_id": "chem11_ch4_unit4_page4",
+        "problem": "Which overlap forms the bond between the two H atoms in H₂?",
+        "steps": [
+          "Each H supplies one 1s orbital with one electron. The orbitals overlap along the line between the nuclei.",
+          "Head-on overlap has σ symmetry, so the H–H bond is a σ bond."
+        ]
+      },
+      "know_the_basics": {
+        "page_id": "chem11_ch4_unit4_page6",
+        "problem": "Count σ and π bonds in H–C≡N.",
+        "steps": [
+          "Every directly bonded atom pair has one σ component. H–C contributes one and C≡N contributes a second.",
+          "The triple bond has two additional sideways overlaps. The molecule contains two σ and two π bonds."
+        ]
+      },
+      "mostly_confident": {
+        "page_id": "chem11_ch4_unit4_page7",
+        "problem": "Why does rotation about C=C in ethene require much more energy than rotation about a typical C–C single bond?",
+        "steps": [
+          "The C–C σ overlap is directed along the bond axis and can remain during rotation.",
+          "The unhybridised p orbitals in ethene must stay parallel to overlap sideways. Twisting destroys their π overlap near 90°, raising the energy."
+        ]
+      }
+    },
+    "recap": {
+      "core": "A stable bond lies at an energy minimum. Head-on overlap gives σ symmetry and sideways overlap gives π symmetry.",
+      "application": "Count one σ bond per connected pair of atoms, then count the additional π bonds in multiple bonds.",
+      "trap": "Orbital phase is not electric charge. Twisting a double bond can preserve σ overlap while destroying π overlap."
+    }
+  },
+  "unit_ncert_class_11_chemistry_chapter_4_chemical_bonding_and_molecular_structure_52587b0f4f": {
+    "examples": {
+      "new_to_it": {
+        "page_id": "chem11_ch4_unit5_page3",
+        "problem": "What is the hybridisation of each carbon in ethyne and the direction of its two σ bonds?",
+        "steps": [
+          "Each carbon forms σ bonds to H and to the other carbon, requiring two directions.",
+          "In the textbook model, two sp orbitals give directions 180° apart. The two unhybridised p orbitals make the two π bonds."
+        ]
+      },
+      "know_the_basics": {
+        "page_id": "chem11_ch4_unit5_page7",
+        "problem": "Count σ and π bonds in propene, CH₃–CH=CH₂. Identify the carbon hybridisations.",
+        "steps": [
+          "Six C–H bonds and two C–C connections give eight σ bonds. The double bond adds one π component.",
+          "The two alkene carbons are sp² and supply the unhybridised p orbitals. The methyl carbon has four σ directions and is sp³."
+        ]
+      },
+      "mostly_confident": {
+        "page_id": "chem11_ch4_unit5_page8",
+        "problem": "For CH₂=CH–C≡CH, identify each carbon hybridisation from left to right and check the total σ and π bonds.",
+        "steps": [
+          "The first pair has three σ directions on each atom and is sp². Each carbon in the triple-bond pair has two σ directions and is sp.",
+          "Four C–H bonds and three C–C connections give seven σ bonds. The double bond contributes one π and the triple contributes two, giving three π."
+        ]
+      }
+    },
+    "recap": {
+      "core": "Two, three and four σ directions correspond to sp, sp² and sp³ in these examples.",
+      "application": "Identify the σ skeleton first. The remaining unhybridised p orbitals can supply the π components.",
+      "trap": "A multiple bond adds π overlap while keeping a single σ direction between its two atoms. Count that direction only once."
+    }
+  },
+  "unit_ncert_class_11_chemistry_chapter_4_chemical_bonding_and_molecular_structure_ab83358e30": {
+    "examples": {
+      "new_to_it": {
+        "page_id": "chem11_ch4_unit6_page9",
+        "problem": "In the MO picture of H₂, where do its two electrons go?",
+        "steps": [
+          "Two 1s atomic orbitals combine to form one bonding and one antibonding orbital.",
+          "Both electrons occupy the lower-energy bonding orbital with opposite spins. The antibonding orbital stays empty."
+        ]
+      },
+      "know_the_basics": {
+        "page_id": "chem11_ch4_unit6_page8",
+        "problem": "In a simple LCAO picture, why do two 1s orbitals on nearby H atoms make two molecular orbitals, while poorly matched orbitals can mix weakly?",
+        "steps": [
+          "Adding the in-phase functions gives a bonding combination. Subtracting the functions gives an out-of-phase combination with a node between the nuclei.",
+          "Two independent input functions give two independent combinations. Significant mixing also needs suitable symmetry, overlap and sufficiently similar energies."
+        ]
+      },
+      "mostly_confident": {
+        "page_id": "chem11_ch4_unit6_page7",
+        "problem": "An electron in H₂ is promoted from its bonding σ1s orbital to σ*1s. What happens to the bond order in this simple picture?",
+        "steps": [
+          "Ground-state H₂ has two bonding and zero antibonding electrons, giving bond order (2 − 0)/2 = 1.",
+          "After promotion there is one electron in each type. The simple bond order becomes (1 − 1)/2 = 0; an occupied orbital need not contribute to bonding."
+        ]
+      }
+    },
+    "recap": {
+      "core": "Five and six electron-domain directions are used to describe PCl₅ and SF₆. Molecular orbitals instead describe electronic states spanning the molecule.",
+      "application": "Keep the number of input and resulting orbitals consistent. Electron occupation decides whether bonding outweighs antibonding.",
+      "trap": "Treat sp³d and sp³d² as traditional course labels for the geometries. Those labels alone do not establish a physical d-orbital contribution."
+    }
+  },
+  "unit_ncert_class_11_chemistry_chapter_4_chemical_bonding_and_molecular_structure_bd9a540096": {
+    "examples": {
+      "new_to_it": {
+        "page_id": "chem11_ch4_unit7_page5",
+        "problem": "A diatomic molecule has two bonding electrons and one antibonding electron. Find its bond order.",
+        "steps": [
+          "Bond order = (bonding electrons − antibonding electrons)/2.",
+          "The bond order is (2 − 1)/2 = ½. The antibonding electron reduces the bond order."
+        ]
+      },
+      "know_the_basics": {
+        "page_id": "chem11_ch4_unit7_page8",
+        "problem": "O₂ has two electrons in separate π* orbitals. What magnetic response do you predict, and which rule gives that occupation?",
+        "steps": [
+          "The two π* orbitals have equal energy. Hund’s rule places one electron in each before pairing.",
+          "The two unpaired electrons make O₂ paramagnetic, even though a simple Lewis structure shows all electrons paired."
+        ]
+      },
+      "mostly_confident": {
+        "page_id": "chem11_ch4_unit7_page9",
+        "problem": "Compare O₂⁺, O₂ and O₂²⁻ in bond order and magnetism.",
+        "steps": [
+          "Remove one antibonding electron from O₂ to give O₂⁺, with bond order 2.5 and one unpaired electron. O₂ itself has bond order 2 and two unpaired electrons.",
+          "Adding two electrons to O₂ fills both π* orbitals. Peroxide O₂²⁻ has bond order 1 and all electrons paired. Bond order increases when antibonding occupation decreases."
+        ]
+      }
+    },
+    "recap": {
+      "core": "Bond order uses the difference between bonding and antibonding populations. Magnetism depends on the number of unpaired electrons.",
+      "application": "Use the correct energy order and Hund’s rule, then change occupations to compare ions.",
+      "trap": "Adding an electron can weaken a bond if it occupies an antibonding orbital. A larger bond order does not by itself determine magnetism."
+    }
+  },
+  "unit_ncert_class_11_chemistry_chapter_4_chemical_bonding_and_molecular_structure_c4fb6dbc8c": {
+    "examples": {
+      "new_to_it": {
+        "page_id": "chem11_ch4_unit8_page3",
+        "problem": "In an O–H···O connection between two water molecules, which part is the hydrogen bond?",
+        "steps": [
+          "O–H is a covalent bond within the donor molecule. The second oxygen supplies a lone pair.",
+          "The dotted H···O attraction between molecules is the hydrogen bond."
+        ]
+      },
+      "know_the_basics": {
+        "page_id": "chem11_ch4_unit8_page6",
+        "problem": "Why is ordinary ice less dense than liquid water near its melting point?",
+        "steps": [
+          "In ordinary ice, hydrogen bonds support an open network with space between the molecules.",
+          "On melting, the network partly collapses and the molecules pack more closely on average. The same amount of water then occupies a smaller volume."
+        ]
+      },
+      "mostly_confident": {
+        "page_id": "chem11_ch4_unit8_page9",
+        "problem": "Select a model for each observation: NH₃ is pyramidal, O₂ is attracted by a magnetic field, and water boils far above H₂S.",
+        "steps": [
+          "Use VSEPR for NH₃ because its bonding domains and lone pair predict its shape. Use MO occupation for O₂ because its unpaired electrons explain the magnetism.",
+          "Use intermolecular hydrogen bonding for water’s high boiling point. Local bond geometry alone does not account for the energy needed to separate water molecules."
+        ]
+      }
+    },
+    "recap": {
+      "core": "Hydrogen bonding is an attraction involving a suitable bonded H and an acceptor. It is distinct from the covalent bond to H.",
+      "application": "Choose VSEPR for shapes, the valence-bond model for overlap, MO theory for occupation and magnetism, and hydrogen bonding for molecular association.",
+      "trap": "Association can occur within a molecule or between molecules. Decide which is present before using it to explain a bulk property."
+    }
+  },
+  "unit_ncert_class_11_chemistry_chapter_5_thermodynamics_aefe39ecbd": {
+    "examples": {
+      "new_to_it": {
+        "page_id": "chem11-ch05-u01-p04",
+        "problem": "A capped metal flask warms when placed in hot water. Is it open, closed or isolated?",
+        "steps": [
+          "The cap prevents matter exchange, so the system cannot be open.",
+          "Heat crosses its boundary from the bath. It exchanges energy and is closed rather than isolated."
+        ]
+      },
+      "know_the_basics": {
+        "page_id": "chem11-ch05-u01-p08",
+        "problem": "An insulated piston cylinder contains gas. The piston moves inward and the gas warms. Can the process still be adiabatic?",
+        "steps": [
+          "Insulation can make the heat transfer q essentially zero, which is the adiabatic condition.",
+          "The surroundings can still do work through the moving piston. That energy transfer can increase the gas’s internal energy, so adiabatic does not imply isolated."
+        ]
+      },
+      "mostly_confident": {
+        "page_id": "chem11-ch05-u01-p09",
+        "problem": "Gas in an insulated cylinder expands and does 240 J of work. Later, with the piston fixed, it absorbs 240 J of heat. Find the total internal-energy change. Do the final and initial states have to be identical?",
+        "steps": [
+          "For the expansion q = 0 and w = −240 J, giving ΔU = −240 J. In the fixed-volume step q = +240 J and w = 0 under the stated work assumptions.",
+          "The total ΔU is zero. The final volume differs from the initial volume, so equal U does not imply the same thermodynamic state."
+        ]
+      }
+    }
+  },
+  "unit_ncert_class_11_chemistry_chapter_5_thermodynamics_9cbe0ae807": {
+    "examples": {
+      "new_to_it": {
+        "page_id": "chem11-ch05-u02-p04",
+        "problem": "A gas absorbs 120 J of heat and does 40 J of work. Find its change in internal energy.",
+        "steps": [
+          "Use ΔU = q + w. Heat entering the gas gives q = +120 J. Work done by the gas gives w = −40 J.",
+          "ΔU = 120 − 40 = +80 J."
+        ]
+      },
+      "know_the_basics": {
+        "page_id": "chem11-ch05-u02-p09",
+        "problem": "A gas compresses from 4.0 L to 2.0 L against 2.0 bar and loses 100 J of heat. Find ΔU. Use 1 L bar = 100 J.",
+        "steps": [
+          "ΔV = −2.0 L. At constant opposing pressure w = −PₑₓₜΔV = +4.0 L bar = +400 J.",
+          "With q = −100 J, ΔU = +300 J. The mechanical work entering the gas exceeds the heat it loses."
+        ]
+      },
+      "mostly_confident": {
+        "page_id": "chem11-ch05-u02-p09",
+        "problem": "A gas expands from 1.0 L to 3.0 L. Path A uses 1.0 bar throughout. Path B uses 2.0 bar for the first litre and 0.5 bar for the second. The same final state is reached and ΔU = 0. Compare work and heat.",
+        "steps": [
+          "Path A gives w = −2.0 L bar = −200 J. Path B gives w = −(2.0 × 1.0 + 0.5 × 1.0) L bar = −250 J.",
+          "Since ΔU is the same for both paths, q must be +200 J and +250 J respectively. Heat and work depend on how the change occurs."
+        ]
+      }
+    }
+  },
+  "unit_ncert_class_11_chemistry_chapter_5_thermodynamics_b0c3239b69": {
+    "examples": {
+      "new_to_it": {
+        "page_id": "chem11-ch05-u03-p05",
+        "problem": "For N₂(g) + 3H₂(g) → 2NH₃(g), what is Δn₍g₎ per mole of reaction?",
+        "steps": [
+          "Count only gaseous coefficients. Products contain 2 and reactants contain 1 + 3 = 4.",
+          "Δn₍g₎ = 2 − 4 = −2."
+        ]
+      },
+      "know_the_basics": {
+        "page_id": "chem11-ch05-u03-p05",
+        "problem": "At 300 K, a reaction has ΔU = −90.0 kJ mol⁻¹ and Δn₍g₎ = −1. Find ΔH assuming ideal gases.",
+        "steps": [
+          "Use ΔH = ΔU + Δn₍g₎RT. RT = 8.314 × 300 J mol⁻¹ = 2.49 kJ mol⁻¹.",
+          "ΔH = −90.0 − 2.49 ≈ −92.5 kJ mol⁻¹. The reduction in gas moles makes the correction negative."
+        ]
+      },
+      "mostly_confident": {
+        "page_id": "chem11-ch05-u03-p03",
+        "problem": "One mole of ideal gas doubles its volume at 300 K by reversible isothermal expansion. An identical sample reaches the same final state isothermally against constant pressure equal to the final gas pressure. Compare the work.",
+        "steps": [
+          "The reversible path gives w = −nRT ln 2 ≈ −1.73 kJ.",
+          "For the constant-pressure path, Pₑₓₜ = nRT/V₂ and ΔV = V₂/2, so w = −nRT/2 ≈ −1.25 kJ. The gas delivers more work in the reversible expansion."
+        ]
+      }
+    }
+  },
+  "unit_ncert_class_11_chemistry_chapter_5_thermodynamics_82caa0a312": {
+    "examples": {
+      "new_to_it": {
+        "page_id": "chem11-ch05-u04-p02",
+        "problem": "Write the standard formation reaction for one mole of CO₂(g).",
+        "steps": [
+          "Start from carbon as graphite and oxygen as O₂(g), their reference forms under the stated standard conditions.",
+          "C(graphite) + O₂(g) → CO₂(g) makes exactly one mole of the compound."
+        ]
+      },
+      "know_the_basics": {
+        "page_id": "chem11-ch05-u04-p05",
+        "problem": "Use ΔH°f(H₂O(l)) = −285.8 kJ mol⁻¹ to find ΔH° for 2H₂(g) + O₂(g) → 2H₂O(l).",
+        "steps": [
+          "H₂(g) and O₂(g) have zero standard enthalpies of formation in their reference states.",
+          "The two product moles give ΔH° = 2(−285.8) = −571.6 kJ for the equation as written."
+        ]
+      },
+      "mostly_confident": {
+        "page_id": "chem11-ch05-u04-p08",
+        "problem": "Given C(graphite) + O₂ → CO₂ has ΔH° = −393.5 kJ and CO + ½O₂ → CO₂ has ΔH° = −283.0 kJ, find ΔH° for 2CO → 2C(graphite) + O₂.",
+        "steps": [
+          "Add the first equation to the reverse of the second. This gives C(graphite) + ½O₂ → CO with ΔH° = −393.5 + 283.0 = −110.5 kJ.",
+          "Reverse that formation equation and multiply by two. The requested decomposition has ΔH° = +221.0 kJ."
+        ]
+      }
+    }
+  },
+  "unit_ncert_class_11_chemistry_chapter_5_thermodynamics_9f002a08c1": {
+    "examples": {
+      "new_to_it": {
+        "page_id": "chem11-ch05-u05-p02",
+        "problem": "Breaking one mole of Cl–Cl bonds in gaseous Cl₂ requires 243 kJ. What is the enthalpy change for Cl₂(g) → 2Cl(g)?",
+        "steps": [
+          "The equation breaks one mole of bonds and makes two moles of atoms. Energy enters during bond breaking.",
+          "ΔH = +243 kJ for that equation. The atomisation change per mole of Cl atoms would be half as large."
+        ]
+      },
+      "know_the_basics": {
+        "page_id": "chem11-ch05-u05-p05",
+        "problem": "Estimate ΔH for H₂(g) + Br₂(g) → 2HBr(g) using H–H = 436, Br–Br = 193 and H–Br = 366 kJ mol⁻¹.",
+        "steps": [
+          "Breaking one H–H and one Br–Br bond costs 436 + 193 = 629 kJ per reaction as written.",
+          "Forming two H–Br bonds releases 732 kJ. ΔH is approximately 629 − 732 = −103 kJ."
+        ]
+      },
+      "mostly_confident": {
+        "page_id": "chem11-ch05-u05-p08",
+        "problem": "For one mole of a model MX salt, formation enthalpy is −420 kJ mol⁻¹. Metal atomisation is +110, ionisation +500, halogen atom formation +120 and electron gain −330 kJ mol⁻¹. Find lattice enthalpy for dissociation.",
+        "steps": [
+          "The four steps to form gaseous ions sum to +400 kJ mol⁻¹. Adding gaseous ions → MX(s) must give the overall −420 kJ mol⁻¹.",
+          "Lattice formation is −820 kJ mol⁻¹, so dissociation is +820 kJ mol⁻¹. State the direction because sign conventions vary."
+        ]
+      }
+    }
+  },
+  "unit_ncert_class_11_chemistry_chapter_5_thermodynamics_7225630c18": {
+    "examples": {
+      "new_to_it": {
+        "page_id": "chem11-ch05-u06-p03",
+        "problem": "A salt dissolves in water and the insulated cup becomes cooler. Is the dissolution endothermic or exothermic?",
+        "steps": [
+          "Cooling water gives energy to the dissolving salt under this interpretation of the experiment.",
+          "The dissolution absorbs heat, so its enthalpy change is positive."
+        ]
+      },
+      "know_the_basics": {
+        "page_id": "chem11-ch05-u06-p06",
+        "problem": "Dissolution of one mole of a salt to concentration A gives ΔH = +12 kJ mol⁻¹. Dissolution to a more dilute concentration B gives +7 kJ mol⁻¹. Find the molar enthalpy of dilution from A to B.",
+        "steps": [
+          "The route via A adds dissolution to A and then dilution to B. It reaches the same final state as dissolution directly to B.",
+          "Hess’s law gives ΔH(dilution) = +7 − (+12) = −5 kJ mol⁻¹ of solute."
+        ]
+      },
+      "mostly_confident": {
+        "page_id": "chem11-ch05-u06-p08",
+        "problem": "A salt dissolves spontaneously in an insulated cup even though the water cools. Explain why this is consistent with the second law.",
+        "steps": [
+          "The temperature drop indicates an endothermic dissolution in this example. Heat effects alone do not determine the natural direction.",
+          "Dissolved particles can access more arrangements than particles in a crystal. A spontaneous change in the isolated cup requires total entropy to rise despite the cooling."
+        ]
+      }
+    }
+  },
+  "unit_ncert_class_11_chemistry_chapter_5_thermodynamics_4963356ee9": {
+    "examples": {
+      "new_to_it": {
+        "page_id": "chem11-ch05-u07-p05",
+        "problem": "At a specified temperature and pressure, a process has ΔG = −8 kJ mol⁻¹ under the current conditions. Which direction is spontaneous?",
+        "steps": [
+          "The Gibbs criterion at constant temperature and pressure uses the sign of ΔG for the direction considered.",
+          "A negative value favours the forward direction. It does not tell how quickly the process occurs."
+        ]
+      },
+      "know_the_basics": {
+        "page_id": "chem11-ch05-u07-p06",
+        "problem": "At 300 K, ΔH = +24 kJ mol⁻¹ and ΔS = +100 J mol⁻¹ K⁻¹. Calculate ΔG and predict the direction.",
+        "steps": [
+          "Convert ΔS to +0.100 kJ mol⁻¹ K⁻¹. Then TΔS = +30 kJ mol⁻¹.",
+          "ΔG = 24 − 30 = −6 kJ mol⁻¹, so the forward process is spontaneous under those conditions."
+        ]
+      },
+      "mostly_confident": {
+        "page_id": "chem11-ch05-u07-p07",
+        "problem": "A process has ΔH = −45 kJ mol⁻¹ and ΔS = −150 J mol⁻¹ K⁻¹. Approximate the crossover temperature and predict direction at 250 K and 350 K.",
+        "steps": [
+          "Assuming ΔH and ΔS are approximately constant, ΔG = −45 + 0.150T in kJ mol⁻¹. It is zero at 300 K.",
+          "At 250 K, ΔG = −7.5 kJ mol⁻¹ and the forward process is favoured. At 350 K, ΔG = +7.5 kJ mol⁻¹ and the reverse direction is favoured."
+        ]
+      }
+    }
+  },
+  "unit_ncert_class_11_chemistry_chapter_5_thermodynamics_5157e65ddf": {
+    "examples": {
+      "new_to_it": {
+        "page_id": "chem11-ch05-u08-p02",
+        "problem": "A sample receives 150 J of heat and 35 J of work. Find ΔU using the system sign convention.",
+        "steps": [
+          "Both transfers enter the sample, so q = +150 J and w = +35 J.",
+          "The first law gives ΔU = +185 J."
+        ]
+      },
+      "know_the_basics": {
+        "page_id": "chem11-ch05-u08-p04",
+        "problem": "A gas reaction has ΔH = −65.0 kJ mol⁻¹ and Δn₍g₎ = +2 at 298 K. Find ΔU assuming ideal-gas behaviour.",
+        "steps": [
+          "Use ΔU = ΔH − Δn₍g₎RT. The correction is 2 × 8.314 × 298 J mol⁻¹ ≈ 4.96 kJ mol⁻¹.",
+          "ΔU ≈ −65.0 − 4.96 = −70.0 kJ mol⁻¹."
+        ]
+      },
+      "mostly_confident": {
+        "page_id": "chem11-ch05-u08-p08",
+        "problem": "At 300 K under standard conditions, a gas reaction has ΔU° = +8.0 kJ mol⁻¹, Δn₍g₎ = +2 and ΔS° = +50 J mol⁻¹ K⁻¹. Is the standard forward Gibbs energy positive or negative?",
+        "steps": [
+          "Assuming ideal gases, ΔH° = ΔU° + 2RT ≈ +8.0 + 4.99 = +13.0 kJ mol⁻¹.",
+          "TΔS° = 15.0 kJ mol⁻¹, giving ΔG° ≈ −2.0 kJ mol⁻¹. A positive internal-energy change can coexist with a negative standard Gibbs energy."
+        ]
+      }
+    }
+  },
+  "unit_ncert_class_11_chemistry_chapter_6_equilibrium_065da76778": {
+    "examples": {
+      "new_to_it": {
+        "page_id": "chem11-ch06-u01-p01",
+        "problem": "In a sealed glass of water at constant temperature, the water level stops changing. Have the molecules stopped evaporating?",
+        "steps": [
+          "Molecules at the surface still escape into the vapour. Vapour molecules also return to the liquid.",
+          "At dynamic equilibrium these rates are equal, so the amounts of liquid and vapour stay steady while the exchange continues."
+        ]
+      },
+      "know_the_basics": {
+        "page_id": "chem11-ch06-u01-p03",
+        "problem": "Water boils below 100 °C at a high-altitude site. What does this imply about the ambient pressure?",
+        "steps": [
+          "Boiling begins when the liquid’s vapour pressure matches the external pressure.",
+          "Water has a lower vapour pressure at a lower temperature, so the ambient pressure is less than the pressure at which it boils at 100 °C."
+        ]
+      },
+      "mostly_confident": {
+        "page_id": "chem11-ch06-u01-p07",
+        "problem": "A sealed carbonated bottle is opened and then kept at a higher temperature. Explain why these two changes can both promote loss of CO₂.",
+        "steps": [
+          "Opening lowers the CO₂ partial pressure above the liquid. The old dissolved amount exceeds the equilibrium amount at the lower pressure, so CO₂ leaves.",
+          "For dissolved CO₂ in water over ordinary beverage temperatures, warming generally reduces solubility. Pressure and temperature therefore both favour loss in this example."
+        ]
+      }
+    }
+  },
+  "unit_ncert_class_11_chemistry_chapter_6_equilibrium_5be83987b9": {
+    "examples": {
+      "new_to_it": {
+        "page_id": "chem11-ch06-u02-p03",
+        "problem": "At equilibrium for A(g) ⇌ B(g), [A] = 0.10 mol L⁻¹ and [B] = 0.30 mol L⁻¹. Find the concentration ratio Kc.",
+        "steps": [
+          "The written equation has one B for one A, so the equilibrium expression is [B]/[A].",
+          "Kc = 0.30/0.10 = 3.0."
+        ]
+      },
+      "know_the_basics": {
+        "page_id": "chem11-ch06-u02-p05",
+        "problem": "At fixed temperature Kc = 4 for A(g) ⇌ B(g). Find Kc for 2B(g) ⇌ 2A(g).",
+        "steps": [
+          "Reversing swaps the numerator and denominator and gives 1/4.",
+          "Doubling every coefficient squares the equilibrium expression. The desired Kc is (1/4)² = 1/16."
+        ]
+      },
+      "mostly_confident": {
+        "page_id": "chem11-ch06-u02-p09",
+        "problem": "For N₂O₄(g) ⇌ 2NO₂(g), Kc = 0.20 in a consistent ideal-gas concentration convention. What is Kp at 300 K using R = 0.08314 L bar mol⁻¹ K⁻¹ and corresponding pressure values in bar?",
+        "steps": [
+          "Use Kp = Kc(RT) raised to Δn₍g₎. Here Δn₍g₎ = 2 − 1 = 1.",
+          "RT ≈ 24.94 L bar mol⁻¹. The numerical Kp value in the stated convention is 0.20 × 24.94 ≈ 4.99. A different unit convention requires consistent conversion."
+        ]
+      }
+    }
+  },
+  "unit_ncert_class_11_chemistry_chapter_6_equilibrium_01e9504d65": {
+    "examples": {
+      "new_to_it": {
+        "page_id": "chem11-ch06-u03-p05",
+        "problem": "Write Kp for CaCO₃(s) ⇌ CaO(s) + CO₂(g). What happens to the expression if extra pure CaO is added?",
+        "steps": [
+          "Pure solids have unit activity as long as they are present. Only gaseous CO₂ enters the expression.",
+          "Kp is the equilibrium CO₂ partial pressure relative to the standard pressure. Adding more pure CaO does not add a concentration term."
+        ]
+      },
+      "know_the_basics": {
+        "page_id": "chem11-ch06-u03-p07",
+        "problem": "For H₂(g) + I₂(g) ⇌ 2HI(g), Kc = 49. At one moment [H₂] = [I₂] = 0.10 M and [HI] = 0.30 M. Predict the direction of change.",
+        "steps": [
+          "Qc = [HI]²/([H₂][I₂]) = 0.09/0.01 = 9.",
+          "Q is smaller than K, so the reaction proceeds forward to form more HI until the ratio reaches K."
+        ]
+      },
+      "mostly_confident": {
+        "page_id": "chem11-ch06-u03-p09",
+        "problem": "A 1.00 L system initially has 0.600 mol A and no B. For A(g) ⇌ 2B(g), Kc = 0.80 in the stated numerical concentration convention. Find the equilibrium concentrations.",
+        "steps": [
+          "Let x mol L⁻¹ of A react. Then [A] = 0.600 − x and [B] = 2x, so 4x²/(0.600 − x) = 0.80.",
+          "The admissible root is x ≈ 0.261 mol L⁻¹. Thus [A] ≈ 0.339 M and [B] ≈ 0.521 M. The negative root would give a negative B concentration."
+        ]
+      }
+    }
+  },
+  "unit_ncert_class_11_chemistry_chapter_6_equilibrium_bcb5423f24": {
+    "examples": {
+      "new_to_it": {
+        "page_id": "chem11-ch06-u04-p03",
+        "problem": "For a reaction at fixed temperature, K = 100. What sign does ΔG° have?",
+        "steps": [
+          "Use ΔG° = −RT ln K. Because K > 1, ln K is positive.",
+          "The minus sign gives a negative standard Gibbs energy change."
+        ]
+      },
+      "know_the_basics": {
+        "page_id": "chem11-ch06-u04-p07",
+        "problem": "Compress an equilibrium mixture for N₂O₄(g) ⇌ 2NO₂(g) at fixed temperature. Predict the change using Qp.",
+        "steps": [
+          "Immediately after compression each partial pressure rises by the same factor f > 1. Qp = p(NO₂)²/p(N₂O₄) therefore rises by a factor f.",
+          "Qp becomes greater than Kp, so the reverse direction is favoured. It consumes NO₂ and forms N₂O₄."
+        ]
+      },
+      "mostly_confident": {
+        "page_id": "chem11-ch06-u04-p09",
+        "problem": "An inert gas is added to an equilibrated ideal mixture for N₂ + 3H₂ ⇌ 2NH₃ at constant pressure and temperature. Predict the shift and contrast with adding it at fixed volume.",
+        "steps": [
+          "At constant pressure volume increases, so reactive partial pressures are all scaled by f < 1. The quotient for ammonia formation scales by f²/f⁴ = 1/f², so Qp rises above Kp.",
+          "The reaction shifts toward N₂ and H₂. At fixed volume the reactive partial pressures stay constant and Qp does not change."
+        ]
+      }
+    }
+  },
+  "unit_ncert_class_11_chemistry_chapter_6_equilibrium_b41a0af67a": {
+    "examples": {
+      "new_to_it": {
+        "page_id": "chem11-ch06-u05-p07",
+        "problem": "Identify the conjugate base of H₂CO₃.",
+        "steps": [
+          "A Brønsted acid can donate a proton. Removing H⁺ from H₂CO₃ gives HCO₃⁻.",
+          "H₂CO₃ and HCO₃⁻ differ by one proton and form a conjugate acid–base pair."
+        ]
+      },
+      "know_the_basics": {
+        "page_id": "chem11-ch06-u05-p09",
+        "problem": "In NH₃ + H₂O ⇌ NH₄⁺ + OH⁻, identify the acid, base and their conjugates.",
+        "steps": [
+          "NH₃ accepts a proton to become NH₄⁺, so NH₃ is the base and NH₄⁺ its conjugate acid.",
+          "H₂O donates the proton to become OH⁻, so H₂O is the acid and OH⁻ its conjugate base."
+        ]
+      },
+      "mostly_confident": {
+        "page_id": "chem11-ch06-u05-p09",
+        "problem": "Compare HCO₃⁻ + H₂O ⇌ H₂CO₃ + OH⁻ with HCO₃⁻ + H₂O ⇌ CO₃²⁻ + H₃O⁺. Why can the same ion have opposite roles?",
+        "steps": [
+          "In the first equation HCO₃⁻ gains a proton and is a base. Its conjugate acid is H₂CO₃.",
+          "In the second it loses a proton and is an acid. Its conjugate base is CO₃²⁻. Bicarbonate is amphiprotic, so identify its role from the proton transfer."
+        ]
+      }
+    }
+  },
+  "unit_ncert_class_11_chemistry_chapter_6_equilibrium_3ce2e05aac": {
+    "examples": {
+      "new_to_it": {
+        "page_id": "chem11-ch06-u06-p09",
+        "problem": "Find the pH when [H₃O⁺] = 1.0 × 10⁻³ mol L⁻¹ in a dilute solution.",
+        "steps": [
+          "Use pH = −log₁₀[H₃O⁺] when concentration approximates activity.",
+          "The negative of log₁₀(10⁻³) is 3.00."
+        ]
+      },
+      "know_the_basics": {
+        "page_id": "chem11-ch06-u06-p07",
+        "problem": "At 25 °C, a dilute solution has [OH⁻] = 2.0 × 10⁻⁴ M. Calculate [H₃O⁺] and pH.",
+        "steps": [
+          "Use the water ion product K(w) = 1.0 × 10⁻¹⁴, giving [H₃O⁺] = 1.0 × 10⁻¹⁴/(2.0 × 10⁻⁴) = 5.0 × 10⁻¹¹ M.",
+          "pH = −log₁₀(5.0 × 10⁻¹¹) ≈ 10.30. The solution is basic."
+        ]
+      },
+      "mostly_confident": {
+        "page_id": "chem11-ch06-u06-p09",
+        "problem": "At a temperature where K(w) = 1.0 × 10⁻¹², find the pH of pure water. Is it acidic?",
+        "steps": [
+          "Neutral water has equal [H₃O⁺] and [OH⁻], so each equals √K(w) = 1.0 × 10⁻⁶ M in the dilute approximation.",
+          "The pH is 6.00. Neutrality means equality of the two ion activities, so the usual pH 7 benchmark changes with temperature."
+        ]
+      }
+    }
+  },
+  "unit_ncert_class_11_chemistry_chapter_6_equilibrium_029c7f7606": {
+    "examples": {
+      "new_to_it": {
+        "page_id": "chem11-ch06-u07-p03",
+        "problem": "Write the acid-ionisation expression for HA + H₂O ⇌ H₃O⁺ + A⁻.",
+        "steps": [
+          "Water is the solvent and its activity is treated as constant in this expression.",
+          "Kₐ = [H₃O⁺][A⁻]/[HA] in the dilute concentration approximation."
+        ]
+      },
+      "know_the_basics": {
+        "page_id": "chem11-ch06-u07-p05",
+        "problem": "Estimate the pH of 0.100 M HA with Kₐ = 1.0 × 10⁻⁵, assuming a weak monoprotic acid.",
+        "steps": [
+          "Let x be the concentration ionised. Then x²/(0.100 − x) = 1.0 × 10⁻⁵, so x ≈ √(0.100 × 10⁻⁵) = 1.0 × 10⁻³ M.",
+          "About 1% ionises, supporting the approximation. pH ≈ 3.00."
+        ]
+      },
+      "mostly_confident": {
+        "page_id": "chem11-ch06-u07-p07",
+        "problem": "At 25 °C a weak acid has Kₐ = 5.0 × 10⁻¹⁰. Estimate the pH of a 0.100 M solution of its sodium salt and check the approximation.",
+        "steps": [
+          "For the conjugate base, Kᵦ = K(w)/Kₐ = 2.0 × 10⁻⁵. Hydrolysis approximately gives [OH⁻] ≈ √(Kᵦ × 0.100) = 1.41 × 10⁻³ M.",
+          "Roughly 1.4% of base reacts. Thus pOH ≈ 2.85 and pH ≈ 11.15. The acid’s Kₐ cannot be substituted for its conjugate base’s Kᵦ."
+        ]
+      }
+    }
+  },
+  "unit_ncert_class_11_chemistry_chapter_6_equilibrium_78a4940e9f": {
+    "examples": {
+      "new_to_it": {
+        "page_id": "chem11-ch06-u08-p05",
+        "problem": "An acetic acid/acetate buffer has equal concentrations of acid and acetate. What is its pH relative to pKₐ?",
+        "steps": [
+          "The Henderson–Hasselbalch relation gives pH = pKₐ + log₁₀([acetate]/[acid]).",
+          "Equal concentrations make the ratio one and the log zero, so pH ≈ pKₐ."
+        ]
+      },
+      "know_the_basics": {
+        "page_id": "chem11-ch06-u08-p05",
+        "problem": "A buffer contains 0.200 M acetate and 0.0500 M acetic acid. If pKₐ = 4.76, estimate pH.",
+        "steps": [
+          "The concentration ratio of conjugate base to acid is 0.200/0.0500 = 4.",
+          "The pH is 4.76 + log₁₀4 ≈ 5.36. The excess conjugate base makes it higher than pKₐ."
+        ]
+      },
+      "mostly_confident": {
+        "page_id": "chem11-ch06-u08-p07",
+        "problem": "A 1.00 L ammonia buffer has 0.200 mol NH₃ and 0.100 mol NH₄⁺. Add 0.050 mol strong acid. Estimate pH at 25 °C given pKₐ(NH₄⁺) = 9.25.",
+        "steps": [
+          "The strong acid reacts with 0.050 mol NH₃ to make NH₄⁺. After neutralisation there are 0.150 mol of each buffer component.",
+          "The concentrations have ratio one because they share the same final volume. pH ≈ 9.25. Using the starting ratio would miss the neutralisation."
+        ]
+      }
+    }
+  },
+  "unit_ncert_class_11_chemistry_chapter_6_equilibrium_b5d42bc694": {
+    "examples": {
+      "new_to_it": {
+        "page_id": "chem11-ch06-u09-p03",
+        "problem": "For AgCl(s) ⇌ Ag⁺ + Cl⁻ with Ksp = 1.6 × 10⁻¹⁰, estimate its molar solubility in pure water assuming ideal behaviour.",
+        "steps": [
+          "Each dissolved formula unit gives one of each ion, so both concentrations equal s and Ksp = s².",
+          "s = √(1.6 × 10⁻¹⁰) ≈ 1.3 × 10⁻⁵ mol L⁻¹."
+        ]
+      },
+      "know_the_basics": {
+        "page_id": "chem11-ch06-u09-p05",
+        "problem": "Estimate AgCl molar solubility in 0.10 M NaCl given Ksp = 1.6 × 10⁻¹⁰, assuming ideal concentrations for the exercise.",
+        "steps": [
+          "The existing chloride concentration is much larger than the amount contributed by AgCl, so Ksp ≈ s(0.10).",
+          "s ≈ 1.6 × 10⁻⁹ M. This small result confirms the common-ion approximation in the model."
+        ]
+      },
+      "mostly_confident": {
+        "page_id": "chem11-ch06-u09-p07",
+        "problem": "Mix 50.0 mL of 2.0 × 10⁻⁴ M AgNO₃ with 150.0 mL of 2.0 × 10⁻⁵ M NaCl. Predict whether AgCl precipitates for Ksp = 1.6 × 10⁻¹⁰.",
+        "steps": [
+          "Before precipitation the mixed concentrations are 5.0 × 10⁻⁵ M Ag⁺ and 1.5 × 10⁻⁵ M Cl⁻, calculated using the total volume 200.0 mL.",
+          "Qsp = 7.5 × 10⁻¹⁰ exceeds Ksp, so precipitation is expected. Compare the mixed concentrations, not the original stock concentrations."
+        ]
+      }
+    }
+  },
+  "unit_ncert_class_11_chemistry_chapter_6_equilibrium_43cf13c488": {
+    "examples": {
+      "new_to_it": {
+        "page_id": "chem11-ch06-u10-p05",
+        "problem": "A dilute 0.010 M strong acid is diluted tenfold. What happens to its pH at 25 °C?",
+        "steps": [
+          "In this concentration range the strong acid supplies essentially all H₃O⁺. Dilution changes [H₃O⁺] to 0.0010 M.",
+          "The pH rises from 2.00 to 3.00 because the concentration fell by one power of ten."
+        ]
+      },
+      "know_the_basics": {
+        "page_id": "chem11-ch06-u10-p03",
+        "problem": "For an ideal equilibrium A(g) ⇌ 2B(g), what happens just after the volume doubles at fixed temperature?",
+        "steps": [
+          "Each partial pressure halves. The numerator of Qp is squared and becomes one-quarter while the denominator becomes one-half.",
+          "Qp halves and lies below Kp, so the reaction shifts forward toward more gas particles."
+        ]
+      },
+      "mostly_confident": {
+        "page_id": "chem11-ch06-u10-p09",
+        "problem": "Equal volumes of two solutions give initial mixed concentrations 6.0 × 10⁻⁴ M Ba²⁺ and 2.0 × 10⁻⁴ M SO₄²⁻. With Ksp = 1.0 × 10⁻¹⁰, estimate the soluble sulfate left after precipitation in the ideal model.",
+        "steps": [
+          "Qsp = 1.2 × 10⁻⁷ exceeds Ksp. Precipitation removes the ions in a 1:1 ratio, leaving Ba²⁺ in excess by 4.0 × 10⁻⁴ M.",
+          "Let dissolved sulfate be s. Then s(4.0 × 10⁻⁴ + s) = 1.0 × 10⁻¹⁰, giving s ≈ 2.5 × 10⁻⁷ M. Its small size justifies treating dissolved Ba²⁺ as the excess."
+        ]
+      }
+    }
+  },
+  "unit_ncert_class_11_chemistry_chapter_7_redox_reactions_5e91d09a63": {
+    "examples": {
+      "new_to_it": {
+        "page_id": "chem11-ch07-u01-p03",
+        "problem": "In Mg → Mg²⁺ + 2e⁻, is magnesium oxidised or reduced?",
+        "steps": [
+          "Electrons appear on the product side, so magnesium loses two electrons.",
+          "Loss of electrons is oxidation. Magnesium is the species oxidised."
+        ]
+      },
+      "know_the_basics": {
+        "page_id": "chem11-ch07-u01-p04",
+        "problem": "Combine Al → Al³⁺ + 3e⁻ and Cu²⁺ + 2e⁻ → Cu. Identify the agents.",
+        "steps": [
+          "Use the least common electron count, six. Double the aluminium half and triple the copper half.",
+          "2Al + 3Cu²⁺ → 2Al³⁺ + 3Cu. Al supplies electrons and is the reducing agent. Cu²⁺ accepts them and is the oxidising agent."
+        ]
+      },
+      "mostly_confident": {
+        "page_id": "chem11-ch07-u01-p06",
+        "problem": "Zinc displaces copper from Cu²⁺ solution, and copper displaces silver from Ag⁺ solution. Predict the zinc–silver displacement and check whether the reverse is favoured under comparable conditions.",
+        "steps": [
+          "In the stated comparisons zinc donates electrons more readily than copper, and copper more readily than silver. Expect zinc to reduce Ag⁺.",
+          "Zn supplies two electrons as Zn → Zn²⁺ + 2e⁻. Two Ag⁺ ions accept those electrons, giving Zn + 2Ag⁺ → Zn²⁺ + 2Ag.",
+          "Both sides carry charge +2. Under comparable conditions the reverse would require silver to donate electrons to the more strongly reducing zinc couple, so it is not favoured."
+        ]
+      }
+    }
+  },
+  "unit_ncert_class_11_chemistry_chapter_7_redox_reactions_96eba327ff": {
+    "examples": {
+      "new_to_it": {
+        "page_id": "chem11-ch07-u02-p02",
+        "problem": "In 2Mg + O₂ → 2MgO, give the direction of change in oxidation number for Mg and O.",
+        "steps": [
+          "In the elements both oxidation numbers start at zero. In MgO, Mg is +2 and O is −2.",
+          "Mg’s increase is oxidation and oxygen’s decrease is reduction."
+        ]
+      },
+      "know_the_basics": {
+        "page_id": "chem11-ch07-u02-p04",
+        "problem": "Classify 2NaHCO₃ → Na₂CO₃ + H₂O + CO₂ as redox or non-redox. Check every element.",
+        "steps": [
+          "Na, H and O keep oxidation numbers +1, +1 and −2 on both sides.",
+          "Carbon is +4 in bicarbonate, carbonate and carbon dioxide. There is no oxidation-number change, so the decomposition is non-redox."
+        ]
+      },
+      "mostly_confident": {
+        "page_id": "chem11-ch07-u02-p08",
+        "problem": "Explain whether 2H₂O₂ → 2H₂O + O₂ is disproportionation. Account for the electron changes.",
+        "steps": [
+          "Oxygen is −1 in H₂O₂. Two oxygen atoms become −2 in water and gain one electron each. Two become 0 in O₂ and lose one electron each.",
+          "The gains and losses each total two electrons. The same initial element state is both oxidised and reduced, so the reaction is disproportionation."
+        ]
+      }
+    }
+  },
+  "unit_ncert_class_11_chemistry_chapter_7_redox_reactions_f6f12e63b0": {
+    "examples": {
+      "new_to_it": {
+        "page_id": "chem11-ch07-u03-p03",
+        "problem": "In Zn + 2H⁺ → Zn²⁺ + H₂, identify the species that gains electrons.",
+        "steps": [
+          "H⁺ changes from oxidation state +1 to zero in H₂.",
+          "Two H⁺ ions gain two electrons overall. Hydrogen ions are reduced."
+        ]
+      },
+      "know_the_basics": {
+        "page_id": "chem11-ch07-u03-p04",
+        "problem": "A halogen strength order is Cl₂ > Br₂ > I₂. Which halide can Br₂ displace, I⁻ or Cl⁻?",
+        "steps": [
+          "Br₂ can take electrons from I⁻, the halide of a weaker oxidant. The equation is Br₂ + 2I⁻ → 2Br⁻ + I₂.",
+          "Br₂ cannot similarly displace Cl⁻ under the stated comparison because chlorine is the stronger oxidant."
+        ]
+      },
+      "mostly_confident": {
+        "page_id": "chem11-ch07-u03-p07",
+        "problem": "Cold dilute alkali gives Cl⁻ and ClO⁻ from chlorine. Balance the ionic equation and show why the two chlorine products occur in equal amounts.",
+        "steps": [
+          "Cl starts at zero, becomes −1 in Cl⁻ and +1 in ClO⁻. Equal gains and losses require one of each product per Cl₂.",
+          "Adding hydroxide and water to balance atoms and charge gives Cl₂ + 2OH⁻ → Cl⁻ + ClO⁻ + H₂O. Both sides carry charge −2."
+        ]
+      }
+    }
+  },
+  "unit_ncert_class_11_chemistry_chapter_7_redox_reactions_7311025523": {
+    "examples": {
+      "new_to_it": {
+        "page_id": "chem11-ch07-u04-p05",
+        "problem": "Balance Fe²⁺ → Fe³⁺ as a half-reaction.",
+        "steps": [
+          "There is one Fe atom on both sides, so only the charge needs adjustment.",
+          "Fe²⁺ → Fe³⁺ + e⁻ has charge +2 on both sides. The electron leaves on oxidation."
+        ]
+      },
+      "know_the_basics": {
+        "page_id": "chem11-ch07-u04-p04",
+        "problem": "Balance Cr₂O₇²⁻ → Cr³⁺ in acid as a half-reaction.",
+        "steps": [
+          "Balance chromium with 2Cr³⁺, then put 7H₂O on the right for oxygen and 14H⁺ on the left for hydrogen.",
+          "The left is initially +12 and the right +6. Add 6e⁻ on the left: Cr₂O₇²⁻ + 14H⁺ + 6e⁻ → 2Cr³⁺ + 7H₂O."
+        ]
+      },
+      "mostly_confident": {
+        "page_id": "chem11-ch07-u04-p09",
+        "problem": "Complete the basic-medium reaction MnO₄⁻ + I⁻ → MnO₂ + I₂ and verify total charge.",
+        "steps": [
+          "Use MnO₄⁻ + 2H₂O + 3e⁻ → MnO₂ + 4OH⁻ and 2I⁻ → I₂ + 2e⁻. Multiply the first by two and the second by three.",
+          "Cancel six electrons. The result is 2MnO₄⁻ + 6I⁻ + 4H₂O → 2MnO₂ + 3I₂ + 8OH⁻. Both sides have charge −8 and the atom counts agree."
+        ]
+      }
+    }
+  },
+  "unit_ncert_class_11_chemistry_chapter_7_redox_reactions_412d2a7d8e": {
+    "examples": {
+      "new_to_it": {
+        "page_id": "chem11-ch07-u05-p06",
+        "problem": "In a zinc–copper galvanic cell, which electrode releases electrons into the external circuit?",
+        "steps": [
+          "Zinc is oxidised according to Zn → Zn²⁺ + 2e⁻.",
+          "Oxidation occurs at the anode. Electrons leave the zinc electrode and travel through the conductor toward the copper electrode."
+        ]
+      },
+      "know_the_basics": {
+        "page_id": "chem11-ch07-u05-p03",
+        "problem": "A 25.0 mL Fe²⁺ sample requires 10.0 mL of 0.0200 M MnO₄⁻ in acidic solution. Calculate its Fe²⁺ concentration.",
+        "steps": [
+          "There are 0.0100 L × 0.0200 mol L⁻¹ = 2.00 × 10⁻⁴ mol MnO₄⁻. Each permanganate accepts five electrons and therefore reacts with five Fe²⁺.",
+          "Fe²⁺ amount is 1.00 × 10⁻³ mol. Divide by 0.0250 L to obtain 0.0400 M."
+        ]
+      },
+      "mostly_confident": {
+        "page_id": "chem11-ch07-u05-p09",
+        "problem": "Given E°(Ag⁺/Ag) = +0.80 V and E°(Cu²⁺/Cu) = +0.34 V, write the spontaneous standard reaction and compute E°cell.",
+        "steps": [
+          "Ag⁺ has the more positive reduction potential and is reduced. Cu is oxidised, so the balanced reaction is Cu + 2Ag⁺ → Cu²⁺ + 2Ag.",
+          "E°cell = +0.80 − (+0.34) = +0.46 V. The potential is an intensive quantity; doubling the silver half-reaction does not double its potential."
+        ]
+      }
+    }
+  },
+  "unit_ncert_class_11_chemistry_chapter_7_redox_reactions_16a9ee8e98": {
+    "examples": {
+      "new_to_it": {
+        "page_id": "chem11-ch07-u06-p02",
+        "problem": "In MnO₂, find the oxidation number of Mn using −2 for oxide oxygen.",
+        "steps": [
+          "There are two oxide oxygens, which contribute a total of −4.",
+          "The compound is neutral, so x − 4 = 0 and manganese is +4."
+        ]
+      },
+      "know_the_basics": {
+        "page_id": "chem11-ch07-u06-p04",
+        "problem": "Determine how many moles of acidified permanganate are required for 0.060 mol Fe²⁺ if MnO₄⁻ is reduced to Mn²⁺.",
+        "steps": [
+          "Each permanganate takes five electrons and each Fe²⁺ supplies one electron when oxidised to Fe³⁺.",
+          "The amount required is 0.060/5 = 0.012 mol of MnO₄⁻."
+        ]
+      },
+      "mostly_confident": {
+        "page_id": "chem11-ch07-u06-p09",
+        "problem": "Balance SO₂ oxidised to sulfate by Br₂ in water. Explain the electron count and why oxygen gas is not needed.",
+        "steps": [
+          "Sulfur goes from +4 to +6 and loses two electrons. Two bromine atoms in Br₂ each gain one. The aqueous half-reactions are SO₂ + 2H₂O → SO₄²⁻ + 4H⁺ + 2e⁻ and Br₂ + 2e⁻ → 2Br⁻.",
+          "Their sum is SO₂ + Br₂ + 2H₂O → SO₄²⁻ + 2Br⁻ + 4H⁺. The charges match at zero and water supplies the additional oxygen atoms."
+        ]
+      }
+    }
+  },
+  "unit_ncert_class_11_chemistry_chapter_8_organic_chemistry_some_basic_principles_and_techniques_51580ba567": {
+    "examples": {
+      "new_to_it": {
+        "page_id": "teacher-ch8-unit1-page05",
+        "problem": "In CH₄, what approximate angle separates any two C–H bonds?",
+        "steps": [
+          "There are four equivalent bonding directions around carbon. These point toward the corners of a tetrahedron.",
+          "The H–C–H angle is approximately 109.5°."
+        ]
+      },
+      "know_the_basics": {
+        "page_id": "teacher-ch8-unit1-page07",
+        "problem": "Count σ and π bonds around the C=C group in CH₂=CH–CH₃. What prevents free rotation around it?",
+        "steps": [
+          "Between the two double-bonded carbons there is one σ and one π component. Each carbon also makes two σ bonds to its other neighbours.",
+          "Twisting the C=C group disrupts the parallel p orbitals that supply π overlap. That makes rotation much more restricted than at a single bond."
+        ]
+      },
+      "mostly_confident": {
+        "page_id": "teacher-ch8-unit1-page09",
+        "problem": "Compare the C=C and C–Cl bonds in CH₂=CHCl. Identify the origin of restricted rotation and the direction of the C–Cl bond dipole.",
+        "steps": [
+          "Restricted rotation is a consequence of sideways p overlap in the C=C π bond. Rotation substantially reduces this overlap.",
+          "The C–Cl dipole instead arises from chlorine attracting shared electron density more strongly than carbon. It points in the chemical convention toward Cl."
+        ]
+      }
+    }
+  },
+  "unit_ncert_class_11_chemistry_chapter_8_organic_chemistry_some_basic_principles_and_techniques_4edb490c10": {
+    "examples": {
+      "new_to_it": {
+        "page_id": "teacher-ch8-unit2-page05",
+        "problem": "Name CH₃–CH(CH₃)–CH₂–CH₃.",
+        "steps": [
+          "The longest chain has four carbons, so the parent is butane. One methyl group remains as a substituent.",
+          "Numbering from the nearer end gives position 2. The name is 2-methylbutane."
+        ]
+      },
+      "know_the_basics": {
+        "page_id": "teacher-ch8-unit2-page07",
+        "problem": "Name CH₃–CH(OH)–CH₂–CH₃, including the position of its principal functional group.",
+        "steps": [
+          "The four-carbon parent contains the OH group and uses the suffix -ol.",
+          "Number to give OH the lower position, 2 rather than 3. The name is butan-2-ol."
+        ]
+      },
+      "mostly_confident": {
+        "page_id": "teacher-ch8-unit2-page08",
+        "problem": "Name HOCH₂–CH=CH–CH(CH₃)–CH₃. Explain which unsaturation and substituent locants follow from giving the principal group priority.",
+        "steps": [
+          "The longest parent with OH and C=C has five carbons. Start from the OH end so its locant is 1.",
+          "The double bond starts at C2 and the methyl branch is at C4. The name is 4-methylpent-2-en-1-ol. The condensed formula does not specify E/Z geometry."
+        ]
+      }
+    }
+  },
+  "unit_ncert_class_11_chemistry_chapter_8_organic_chemistry_some_basic_principles_and_techniques_f5450796d4": {
+    "examples": {
+      "new_to_it": {
+        "page_id": "teacher-ch8-unit3-page04",
+        "problem": "Do butane and 2-methylpropane represent different molecular formulas or different carbon skeletons?",
+        "steps": [
+          "Count the atoms in each: both have formula C₄H₁₀.",
+          "One chain is unbranched and the other is branched, so they are chain isomers."
+        ]
+      },
+      "know_the_basics": {
+        "page_id": "teacher-ch8-unit3-page05",
+        "problem": "Classify the isomerism between propan-1-ol and propan-2-ol, and between ethanol and dimethyl ether.",
+        "steps": [
+          "The two propanols have the same carbon skeleton and functional group. Their OH positions differ, giving position isomerism.",
+          "Ethanol and dimethyl ether have the same formula C₂H₆O but alcohol and ether functionalities. They are functional isomers."
+        ]
+      },
+      "mostly_confident": {
+        "page_id": "teacher-ch8-unit3-page09",
+        "problem": "Predict which carbocation is better stabilised, (CH₃)₃C⁺ or CH₃CH₂⁺, and distinguish this comparison from isomerism.",
+        "steps": [
+          "The tert-butyl cation has three methyl groups around the positive carbon, providing inductive donation and more neighbouring C–H bonds for hyperconjugation.",
+          "The ethyl cation has one adjacent methyl group and is less stabilised in this comparison. The ions have different formulas, so the relation is not isomerism."
+        ]
+      }
+    }
+  },
+  "unit_ncert_class_11_chemistry_chapter_8_organic_chemistry_some_basic_principles_and_techniques_42ad8d2759": {
+    "examples": {
+      "new_to_it": {
+        "page_id": "teacher-ch8-unit4-page04",
+        "problem": "In an acid–base encounter between H⁺ and NH₃, which partner donates an electron pair?",
+        "steps": [
+          "Nitrogen in ammonia has a lone pair available for donation.",
+          "NH₃ is the nucleophile (electron-pair donor) and H⁺ is the electrophile (acceptor). Their bond formation gives NH₄⁺."
+        ]
+      },
+      "know_the_basics": {
+        "page_id": "teacher-ch8-unit4-page06",
+        "problem": "Compare chloroacetic acid and acetic acid. Which conjugate base is more stabilised by an inductive effect?",
+        "steps": [
+          "Chlorine draws electron density through σ bonds. This negative inductive effect stabilises the chloroacetate ion.",
+          "Chloroacetate is stabilised relative to acetate by this effect, so chloroacetic acid is the stronger acid."
+        ]
+      },
+      "mostly_confident": {
+        "page_id": "teacher-ch8-unit4-page09",
+        "problem": "A halogen substituent withdraws inductively yet can donate through resonance. Explain how both statements can be true in chlorobenzene.",
+        "steps": [
+          "Chlorine pulls electron density along the C–Cl σ bond because of its electronegativity. That is the inductive effect.",
+          "Its lone pair can also overlap with the ring π orbitals, giving resonance donation at particular ring positions. The two effects use different parts of the bonding system."
+        ]
+      }
+    }
+  },
+  "unit_ncert_class_11_chemistry_chapter_8_organic_chemistry_some_basic_principles_and_techniques_235995632e": {
+    "examples": {
+      "new_to_it": {
+        "page_id": "teacher-ch8-unit5-page03",
+        "problem": "Which has more neighbouring C–H bonds available for hyperconjugation, CH₃CH₂⁺ or (CH₃)₂CH⁺?",
+        "steps": [
+          "Ethyl has one methyl group beside the empty orbital, supplying three neighbouring C–H bonds.",
+          "The isopropyl cation has two adjacent methyl groups, supplying six. That provides more opportunities for hyperconjugation in this comparison."
+        ]
+      },
+      "know_the_basics": {
+        "page_id": "teacher-ch8-unit5-page07",
+        "problem": "A stable liquid boils near 80 °C and its only impurity is a nonvolatile solid. Which basic purification method fits and why?",
+        "steps": [
+          "The liquid can enter the vapour phase while the nonvolatile solid remains behind.",
+          "Simple distillation can collect the liquid after condensation. The method relies on the difference in volatility."
+        ]
+      },
+      "mostly_confident": {
+        "page_id": "teacher-ch8-unit5-page09",
+        "problem": "Choose a method for separating two stable miscible liquids with close boiling points, and a different method for an oil that decomposes near its normal boiling point.",
+        "steps": [
+          "Use fractional distillation for close boiling points because repeated vapour–liquid equilibrations improve separation.",
+          "For the decomposing oil, reduced-pressure distillation lowers the temperature needed for boiling. The limiting issue is stability rather than close boiling points."
+        ]
+      }
+    }
+  },
+  "unit_ncert_class_11_chemistry_chapter_8_organic_chemistry_some_basic_principles_and_techniques_1e06fb051d": {
+    "examples": {
+      "new_to_it": {
+        "page_id": "teacher-ch8-unit6-page05",
+        "problem": "A chromatography spot moves 3.0 cm while the solvent front moves 6.0 cm from the same line. Calculate Rf.",
+        "steps": [
+          "Rf is the spot distance divided by the solvent-front distance under the same conditions.",
+          "Rf = 3.0/6.0 = 0.50. The distances cancel, so Rf is dimensionless."
+        ]
+      },
+      "know_the_basics": {
+        "page_id": "teacher-ch8-unit6-page03",
+        "problem": "A neutral solute is much more soluble in an organic phase than in water. What makes extraction possible, and where should most solute be found after equilibration with equal volumes?",
+        "steps": [
+          "The two liquids must form separate phases, and solute partitions between them.",
+          "With the stated preference and equal volumes, more solute is in the organic layer. Layer position is set by density, not by solute preference."
+        ]
+      },
+      "mostly_confident": {
+        "page_id": "teacher-ch8-unit6-page05",
+        "problem": "A chromatogram gives spots at 2.4 and 5.6 cm from the origin. The solvent front is 8.0 cm away. Does either Rf prove the identity of a substance by itself?",
+        "steps": [
+          "The two ratios are 2.4/8.0 = 0.30 and 5.6/8.0 = 0.70, giving distinct spots under these conditions.",
+          "Rf depends on solvent and stationary phase, and distinct substances can share a value. Identity requires comparison with a standard under the same conditions or other evidence."
+        ]
+      }
+    }
+  },
+  "unit_ncert_class_11_chemistry_chapter_8_organic_chemistry_some_basic_principles_and_techniques_e1d56abbfe": {
+    "examples": {
+      "new_to_it": {
+        "page_id": "teacher-ch8-unit7-page03",
+        "problem": "Complete combustion produces 44.0 g of CO₂. What mass of carbon did that CO₂ contain? Use C = 12 and O = 16.",
+        "steps": [
+          "CO₂ has molar mass 44.0 g mol⁻¹. Each mole contains one mole of carbon atoms.",
+          "44.0 g is 1.00 mol CO₂, so the carbon mass is 12.0 g."
+        ]
+      },
+      "know_the_basics": {
+        "page_id": "teacher-ch8-unit7-page09",
+        "problem": "A 0.200 g sample produces 0.233 g BaSO₄ in a sulfur determination. Estimate the sulfur percentage using M(BaSO₄) = 233 g mol⁻¹ and S = 32 g mol⁻¹.",
+        "steps": [
+          "0.233/233 = 0.00100 mol BaSO₄. There is one S atom per formula unit, so the sulfur mass is 0.0320 g.",
+          "The mass percentage is (0.0320/0.200) × 100 = 16.0%."
+        ]
+      },
+      "mostly_confident": {
+        "page_id": "teacher-ch8-unit7-page03",
+        "problem": "A 0.300 g compound containing only C, H and O yields 0.440 g CO₂ and 0.180 g H₂O on complete combustion. Determine the empirical formula.",
+        "steps": [
+          "CO₂ supplies 0.0100 mol C = 0.120 g. Water supplies 0.0200 mol H atoms = 0.0200 g, using atomic masses 12, 1 and 16.",
+          "Oxygen by mass difference is 0.160 g or 0.0100 mol. The mole ratio is 1:2:1, so the empirical formula is CH₂O."
+        ]
+      }
+    }
+  },
+  "unit_ncert_class_11_chemistry_chapter_8_organic_chemistry_some_basic_principles_and_techniques_f65169a9cd": {
+    "examples": {
+      "new_to_it": {
+        "page_id": "teacher-ch8-unit8-page07",
+        "problem": "Count the σ and π bonds in H₂C=O.",
+        "steps": [
+          "Each of the two C–H bonds contributes one σ bond. The C=O double bond has one σ and one π component.",
+          "There are three σ bonds and one π bond."
+        ]
+      },
+      "know_the_basics": {
+        "page_id": "teacher-ch8-unit8-page03",
+        "problem": "In an oxygen determination, all sample oxygen is ultimately recovered as 0.0100 mol of CO. What mass of oxygen does the result correspond to?",
+        "steps": [
+          "Each CO molecule contains one oxygen atom, so there are 0.0100 mol of O atoms.",
+          "Using 16.0 g mol⁻¹ for oxygen atoms gives 0.160 g of oxygen attributable to the sample under the stated assumption."
+        ]
+      },
+      "mostly_confident": {
+        "page_id": "teacher-ch8-unit8-page09",
+        "problem": "Describe the bonds and electron distribution in the carboxylate part of CH₃COO⁻. Why is a drawing with one permanent C=O incomplete?",
+        "steps": [
+          "The two important resonance contributors place the π bond and negative formal charge on opposite O atoms. The C–O σ framework is the same in both.",
+          "The actual ion has delocalised electrons, with equivalent C–O bonds intermediate between single and double. A single drawing localises both the bond and charge incorrectly."
+        ]
+      }
+    }
+  },
+  "unit_ncert_class_11_chemistry_chapter_8_organic_chemistry_some_basic_principles_and_techniques_4c54425608": {
+    "examples": {
+      "new_to_it": {
+        "page_id": "teacher-ch8-unit9-page05",
+        "problem": "Why must covalently bound chlorine in an organic sample be converted into a form that supplies Cl⁻ before a silver-ion test?",
+        "steps": [
+          "The precipitation test responds to free chloride ions, not simply to the element being present in a C–Cl bond.",
+          "After suitable conversion, Ag⁺ + Cl⁻ → AgCl(s) gives the ionic evidence for chloride."
+        ]
+      },
+      "know_the_basics": {
+        "page_id": "teacher-ch8-unit9-page03",
+        "problem": "A water-immiscible volatile organic compound decomposes near its normal boiling point and is reasonably stable in steam. What separation could exploit these facts?",
+        "steps": [
+          "In steam distillation the two immiscible liquids contribute separate vapour pressures. Boiling can occur when their sum reaches the external pressure.",
+          "The two materials co-distil at a temperature below the organic compound’s normal boiling point, limiting thermal decomposition when the stated stability holds."
+        ]
+      },
+      "mostly_confident": {
+        "page_id": "teacher-ch8-unit9-page09",
+        "problem": "Compare the expected acid strength of CH₃COOH and ClCH₂COOH and connect the trend to conjugate-base stability.",
+        "steps": [
+          "The Cl substituent withdraws through σ bonds by the inductive effect. Its presence stabilises the negative charge in chloroacetate relative to acetate.",
+          "The more stable conjugate base makes ClCH₂COOH the stronger acid. Moving the withdrawing group farther away generally weakens this effect."
+        ]
+      }
+    }
+  },
+  "unit_ncert_class_11_chemistry_chapter_8_organic_chemistry_some_basic_principles_and_techniques_6e37b8a0f0": {
+    "examples": {
+      "new_to_it": {
+        "page_id": "teacher-ch8-unit10-page05",
+        "problem": "What carbon mass is present in 0.220 g of CO₂ recovered by complete combustion? Use M(CO₂) = 44.0 g mol⁻¹.",
+        "steps": [
+          "The sample produces 0.220/44.0 = 0.00500 mol CO₂ and therefore 0.00500 mol C atoms.",
+          "The carbon mass is 0.00500 × 12.0 = 0.0600 g."
+        ]
+      },
+      "know_the_basics": {
+        "page_id": "teacher-ch8-unit10-page07",
+        "problem": "Give the hybridisation from left to right in CH₃–C≡CH, and count σ and π bonds.",
+        "steps": [
+          "The methyl carbon has four σ directions and is sp³. The other two carbons each have two σ directions and are sp.",
+          "There are four C–H σ bonds and two C–C σ bonds. The triple bond supplies two π bonds."
+        ]
+      },
+      "mostly_confident": {
+        "page_id": "teacher-ch8-unit10-page03",
+        "problem": "In a halogen test the sample may also contain sulfur. Why can a dark silver precipitate interfere with identifying which halide was present?",
+        "steps": [
+          "If sulfide is present in the test solution, it can form dark Ag₂S when silver ions are added. A precipitate may then reflect sulfur rather than a halide.",
+          "A reliable comparison uses the validated pretreatment and a clean halide test. Appearance alone cannot distinguish a mixture of silver salts."
+        ]
+      }
+    }
+  },
+  "unit_ncert_class_11_chemistry_chapter_9_hydrocarbons_269ed2ce74": {
+    "examples": {
+      "new_to_it": {
+        "page_id": "teacher-ch9-unit1-page06",
+        "problem": "Is C₃H₈ a saturated hydrocarbon? Use the acyclic alkane formula to check.",
+        "steps": [
+          "For an acyclic alkane, the formula is CₙH₂ₙ₊₂. At n = 3 the hydrogen count is 2(3) + 2 = 8.",
+          "Propane matches the expected count and its carbon chain contains only single bonds."
+        ]
+      },
+      "know_the_basics": {
+        "page_id": "teacher-ch9-unit1-page07",
+        "problem": "Draw the carbon skeletons of n-pentane and 2-methylbutane. Do they need different formulas?",
+        "steps": [
+          "One skeleton is a straight chain of five carbons. The other has four carbons in its longest chain and one methyl branch.",
+          "Each skeleton is a saturated acyclic five-carbon structure, so both have formula C₅H₁₂. They are chain isomers."
+        ]
+      },
+      "mostly_confident": {
+        "page_id": "teacher-ch9-unit1-page09",
+        "problem": "A C₄H₈ compound gives butane on addition of one mole of H₂ per mole. Can the formula and that product alone locate the original double bond?",
+        "steps": [
+          "But-1-ene and but-2-ene each have formula C₄H₈. Both give the same unbranched butane under complete hydrogenation.",
+          "The result supports one C=C in the butane skeleton under ordinary alkene hydrogenation conditions, but does not locate it. Formula alone also admits ring structures, so a structural test is needed."
+        ]
+      }
+    }
+  },
+  "unit_ncert_class_11_chemistry_chapter_9_hydrocarbons_78624c8196": {
+    "examples": {
+      "new_to_it": {
+        "page_id": "teacher-ch9-unit2-page03",
+        "problem": "Name the alkane formed by complete hydrogenation of but-1-ene.",
+        "steps": [
+          "Hydrogen adds across the double bond without changing the four-carbon straight skeleton.",
+          "The new C–C bond is single and the product is butane, C₄H₁₀."
+        ]
+      },
+      "know_the_basics": {
+        "page_id": "teacher-ch9-unit2-page06",
+        "problem": "Predict the alkane skeleton obtained on decarboxylation of sodium butanoate using the textbook transformation.",
+        "steps": [
+          "The carboxylate carbon is removed. The three-carbon chain attached to it stays as the alkyl fragment.",
+          "Replacing the lost carboxylate connection with H yields propane. Counting the carboxyl carbon in the product would give an extra carbon."
+        ]
+      },
+      "mostly_confident": {
+        "page_id": "teacher-ch9-unit2-page08",
+        "problem": "A student proposes coupling CH₃Br and C₂H₅Br together to prepare pure propane by the Wurtz reaction. What product mixture is possible and why?",
+        "steps": [
+          "Cross-coupling methyl and ethyl fragments makes propane, but each fragment can also couple to its own kind.",
+          "Methyl–methyl gives ethane and ethyl–ethyl gives butane. Mixed starting halides do not provide a clean single-product answer under these conditions."
+        ]
+      }
+    }
+  },
+  "unit_ncert_class_11_chemistry_chapter_9_hydrocarbons_5d388f4543": {
+    "examples": {
+      "new_to_it": {
+        "page_id": "teacher-ch9-unit3-page03",
+        "problem": "Which is expected to boil higher, n-butane or 2-methylpropane, and why?",
+        "steps": [
+          "The compounds have the same molecular mass. The straight skeleton generally offers greater contact area between molecules.",
+          "Dispersion attractions are stronger for n-butane in this comparison, so it has the higher boiling point."
+        ]
+      },
+      "know_the_basics": {
+        "page_id": "teacher-ch9-unit3-page08",
+        "problem": "Balance the complete combustion of propane, C₃H₈.",
+        "steps": [
+          "Match carbon with 3CO₂ and hydrogen with 4H₂O. The products contain 3(2) + 4 = 10 oxygen atoms.",
+          "Five oxygen molecules supply these atoms: C₃H₈ + 5O₂ → 3CO₂ + 4H₂O."
+        ]
+      },
+      "mostly_confident": {
+        "page_id": "teacher-ch9-unit3-page06",
+        "problem": "Classify Cl· + CH₄ → HCl + CH₃·, CH₃· + Cl₂ → CH₃Cl + Cl· and CH₃· + Cl· → CH₃Cl in a radical-chain account.",
+        "steps": [
+          "The first two are propagation. Each consumes a radical and generates one, transferring then regenerating the carrier Cl·.",
+          "The third produces no radical from two radicals, so it is termination even though it also forms CH₃Cl. Classify steps by the radical balance, not just the products."
+        ]
+      }
+    }
+  },
+  "unit_ncert_class_11_chemistry_chapter_9_hydrocarbons_7a6bc9b36c": {
+    "examples": {
+      "new_to_it": {
+        "page_id": "teacher-ch9-unit4-page07",
+        "problem": "Which ethane conformation is lower in energy, staggered or eclipsed?",
+        "steps": [
+          "Looking along the C–C bond, the bonds on the two carbons are offset in the staggered form.",
+          "The staggered form has less torsional strain and is lower in energy than the eclipsed form."
+        ]
+      },
+      "know_the_basics": {
+        "page_id": "teacher-ch9-unit4-page04",
+        "problem": "Classify C₆H₁₄ → C₃H₈ + C₃H₆, and check its molecular accounting.",
+        "steps": [
+          "The products have 3 + 3 = 6 carbons and 8 + 6 = 14 hydrogens, so this example is balanced.",
+          "The large hydrocarbon splits into smaller alkane and alkene molecules, which illustrates cracking rather than a simple change of shape."
+        ]
+      },
+      "mostly_confident": {
+        "page_id": "teacher-ch9-unit4-page09",
+        "problem": "Compare 60° rotation about the C–C bond of ethane with changing cis-but-2-ene to trans-but-2-ene. Why are the energy requirements different?",
+        "steps": [
+          "Rotation about ethane’s single bond changes its conformation while preserving the σ framework. It crosses a small torsional barrier.",
+          "The alkene retains a π bond with parallel p orbitals. Changing cis into trans by twisting disrupts this overlap, so the change is not ordinary low-barrier conformational rotation."
+        ]
+      }
+    }
+  },
+  "unit_ncert_class_11_chemistry_chapter_9_hydrocarbons_89ff9c631c": {
+    "examples": {
+      "new_to_it": {
+        "page_id": "teacher-ch9-unit5-page02",
+        "problem": "Name CH₃–CH=CH–CH₂–CH₃ and give the double-bond position.",
+        "steps": [
+          "The longest chain containing C=C has five carbons. Number it from the end that gives the double bond the smaller locant.",
+          "The double bond begins at position 2, giving pent-2-ene. The condensed formula leaves its stereochemistry unspecified."
+        ]
+      },
+      "know_the_basics": {
+        "page_id": "teacher-ch9-unit5-page08",
+        "problem": "Predict the major product when HBr adds to but-1-ene without peroxide.",
+        "steps": [
+          "The favoured protonation gives a secondary carbocation at C2 rather than a primary one at the end of the chain.",
+          "Bromide attacks C2, giving mainly 2-bromobutane under the textbook ionic conditions."
+        ]
+      },
+      "mostly_confident": {
+        "page_id": "teacher-ch9-unit5-page09",
+        "problem": "Predict the major product when HBr adds ionically to 2-methylbut-2-ene. Compare the two carbocation intermediates.",
+        "steps": [
+          "Protonation at C3 gives a tertiary carbocation at C2. Protonation at C2 would leave a secondary carbocation at C3.",
+          "The tertiary carbocation is favoured in this textbook comparison. Bromide attacks C2, giving 2-bromo-2-methylbutane as the main product."
+        ]
+      }
+    }
+  },
+  "unit_ncert_class_11_chemistry_chapter_9_hydrocarbons_70303b4a86": {
+    "examples": {
+      "new_to_it": {
+        "page_id": "teacher-ch9-unit6-page05",
+        "problem": "What functional groups result when ethene undergoes mild dihydroxylation across its double bond?",
+        "steps": [
+          "One OH adds to each of the two double-bonded carbon atoms.",
+          "The product HO–CH₂–CH₂–OH has two adjacent hydroxyl groups and is ethane-1,2-diol."
+        ]
+      },
+      "know_the_basics": {
+        "page_id": "teacher-ch9-unit6-page07",
+        "problem": "Predict the carbonyl fragments from reductive ozonolysis of pent-2-ene, CH₃–CH=CH–CH₂–CH₃.",
+        "steps": [
+          "Cut the bond between C2 and C3. Each alkene carbon keeps its attached H and carbon group and becomes a carbonyl carbon.",
+          "The fragments are CH₃CHO (ethanal) and CH₃CH₂CHO (propanal)."
+        ]
+      },
+      "mostly_confident": {
+        "page_id": "teacher-ch9-unit6-page08",
+        "problem": "Reductive ozonolysis of one acyclic monoalkene yields acetone and methanal. Reconstruct the alkene and check whether it has E/Z isomers.",
+        "steps": [
+          "Replace each carbonyl oxygen with a shared C=C between the carbonyl carbons. Acetone supplies C(CH₃)₂ and methanal supplies CH₂.",
+          "The alkene is CH₂=C(CH₃)₂, 2-methylpropene. The terminal carbon has two H atoms, so it cannot exhibit E/Z isomerism."
+        ]
+      }
+    }
+  },
+  "unit_ncert_class_11_chemistry_chapter_9_hydrocarbons_d69d90b2ac": {
+    "examples": {
+      "new_to_it": {
+        "page_id": "teacher-ch9-unit7-page02",
+        "problem": "Name CH₃–C≡CH and identify whether it is terminal.",
+        "steps": [
+          "Its parent chain has three carbons and the triple bond begins at the end. The compound is propyne.",
+          "One triple-bonded carbon bears H, so it is a terminal alkyne."
+        ]
+      },
+      "know_the_basics": {
+        "page_id": "teacher-ch9-unit7-page08",
+        "problem": "Which would form an alkynide by loss of a hydrogen from a triple-bonded carbon, but-1-yne or but-2-yne?",
+        "steps": [
+          "But-1-yne has a terminal C≡C–H group. The conjugate base places the negative charge on an sp carbon.",
+          "Both triple-bonded carbons in but-2-yne are attached to carbon groups. It lacks a terminal hydrogen, so it cannot give that product by the same deprotonation."
+        ]
+      },
+      "mostly_confident": {
+        "page_id": "teacher-ch9-unit7-page09",
+        "problem": "A C₄H₆ hydrocarbon forms a terminal alkynide and consumes two equivalents of H₂ on complete hydrogenation to n-butane. Identify it and explain why the internal isomer is excluded.",
+        "steps": [
+          "Two equivalents of H₂ fit reduction of one triple bond to a single bond. The unbranched product fixes the four-carbon skeleton for the ordinary hydrogenation.",
+          "The alkynide test requires a triple-bonded carbon bearing H. The structure is HC≡C–CH₂–CH₃ (but-1-yne). But-2-yne would also hydrogenate to butane but cannot pass the terminal-H test."
+        ]
+      }
+    }
+  },
+  "unit_ncert_class_11_chemistry_chapter_9_hydrocarbons_01a8f9ca57": {
+    "examples": {
+      "new_to_it": {
+        "page_id": "teacher-ch9-unit8-page02",
+        "problem": "How many moles of H₂ are required to hydrogenate 0.25 mol of ethyne completely to ethane?",
+        "steps": [
+          "One triple bond can be reduced first to a double bond, then to a single bond. Each step consumes one H₂ per molecule.",
+          "Two H₂ are needed per ethyne. The required amount is 2 × 0.25 = 0.50 mol."
+        ]
+      },
+      "know_the_basics": {
+        "page_id": "teacher-ch9-unit8-page05",
+        "problem": "Ethyne hydration first gives an enol. Name the stable product and explain the relationship.",
+        "steps": [
+          "Addition across ethyne gives CH₂=CHOH, an enol with OH attached directly to a double-bonded carbon.",
+          "The enol rearranges by tautomerisation to CH₃CHO. The stable product under the textbook conditions is ethanal."
+        ]
+      },
+      "mostly_confident": {
+        "page_id": "teacher-ch9-unit8-page07",
+        "problem": "Compare three ethyne molecules forming benzene with 0.30 mol ethyne undergoing complete hydrogenation. Calculate the molecular and hydrogen requirements.",
+        "steps": [
+          "Cyclotrimerisation uses 3C₂H₂ → C₆H₆, so 0.30 mol of ethyne can give 0.10 mol benzene with no H₂ incorporated.",
+          "Complete hydrogenation instead incorporates two H₂ per ethyne, requiring 0.60 mol H₂ and giving 0.30 mol ethane. The alternatives conserve atoms by different routes."
+        ]
+      }
+    }
+  },
+  "unit_ncert_class_11_chemistry_chapter_9_hydrocarbons_867b774968": {
+    "examples": {
+      "new_to_it": {
+        "page_id": "teacher-ch9-unit9-page02",
+        "problem": "What does benzene’s single observed C–C bond length imply about alternating permanent single and double bonds?",
+        "steps": [
+          "The six carbon–carbon connections are experimentally equivalent rather than separated into three short and three long bonds.",
+          "The π electrons are delocalised over the ring. Alternating Lewis contributors are descriptions, not a switch between fixed bond types."
+        ]
+      },
+      "know_the_basics": {
+        "page_id": "teacher-ch9-unit9-page08",
+        "problem": "Predict the major substitution positions for a second electrophile on toluene, and explain the directing effect.",
+        "steps": [
+          "The methyl group donates electron density and helps stabilise the σ complexes for attack ortho and para to itself.",
+          "Ortho and para products are favoured relative to meta in typical electrophilic substitution. Their relative yields can also depend on steric effects and conditions."
+        ]
+      },
+      "mostly_confident": {
+        "page_id": "teacher-ch9-unit9-page08",
+        "problem": "Chlorobenzene reacts more slowly than benzene in electrophilic substitution yet gives mainly ortho and para products. Explain the two observations together.",
+        "steps": [
+          "Chlorine withdraws through the σ framework, decreasing the ring’s overall reactivity toward an electrophile.",
+          "Its lone pair can donate by resonance and stabilise the ortho and para σ complexes relative to meta. A substituent can therefore deactivate the ring overall while directing substitution to those two positions."
+        ]
+      }
+    }
+  }
+}

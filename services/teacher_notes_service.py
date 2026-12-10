@@ -119,6 +119,39 @@ def _load_lesson(unit_id: str):
     raise ValueError("No verified teaching lesson for this Planning unit")
 
 
+@lru_cache(maxsize=1)
+def _worked_practice_index():
+    path = ROOT / "data/notes/teacher_chemistry/worked_practice.json"
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+@lru_cache(maxsize=256)
+def worked_practice(unit_id):
+    """Validate the selected unit's examples against its reviewed source pages."""
+    from services.adaptive_content_compiler import PROFICIENCIES
+
+    entry = _worked_practice_index().get(unit_id, {})
+    if not entry:
+        return entry
+    page_ids = {page["id"] for page in _load_lesson(unit_id)["pages"]}
+    examples = entry["examples"]
+    if set(examples) != set(PROFICIENCIES):
+        raise ValueError(f"Worked practice needs all three modes for {unit_id}")
+    if len({case["problem"] for case in examples.values()}) != len(PROFICIENCIES):
+        raise ValueError(f"Worked problems must differ by mode for {unit_id}")
+    for case in examples.values():
+        if (case["page_id"] not in page_ids or not 2 <= len(case["steps"]) <= 5
+                or not all(isinstance(text, str) and text.strip() and "\ufffd" not in text
+                           for text in [case["problem"], *case["steps"]])):
+            raise ValueError(f"Worked practice needs a valid source page, problem and solution for {unit_id}")
+    recap = entry.get("recap")
+    if recap and (set(recap) != {"core", "application", "trap"}
+                  or not all(isinstance(point, str) and point.strip() and "\ufffd" not in point
+                             for point in recap.values())):
+        raise ValueError(f"A teaching recap needs a core idea, application and exam point for {unit_id}")
+    return entry
+
+
 def validate_lesson(lesson, unit):
     if lesson.get("unit_id") != unit["id"]:
         raise ValueError("Teaching lesson does not match its Planning unit")

@@ -76,7 +76,7 @@ def _is_worked_solution(text):
 
 def _reviewed_sections(db, curriculum, unit, missing):
     """Reuse reviewed teaching content only if its source AND mapping still match."""
-    from services.teacher_notes_service import teacher_curricula, _load_lesson, _verify_source, _source_pages
+    from services.teacher_notes_service import teacher_curricula, _load_lesson, _verify_source, _source_pages, worked_practice
     original = next((c for c in teacher_curricula() if c['curriculum_key'] == curriculum['curriculum_key']),None)
     if not original:
         return []
@@ -89,6 +89,10 @@ def _reviewed_sections(db, curriculum, unit, missing):
         return []
     _verify_source(original['source']['path'],expected)
     lesson = _load_lesson(unit['id'])
+    practice = worked_practice(unit["id"])
+    practice_by_page = {}
+    for mode, example in practice.get("examples", {}).items():
+        practice_by_page.setdefault(example["page_id"], {})[mode] = example
     pages = [page for page in lesson['pages'] if set(page['source_section_ids']) <= missing]
     checks_by_page = {}
     for skill in (subtopic['id'] for subtopic in old_unit['ncert_subtopics'] if subtopic['id'] in missing):
@@ -110,6 +114,8 @@ def _reviewed_sections(db, curriculum, unit, missing):
                 if set(q['source_section_ids']) <= set(ids)] if page['page_number'] == len(lesson['pages']) else []),
             'transition':page.get('transition'),
             **{k: page[k] for k in ('objectives', 'flow') if k in page},
+            "mode_practice": practice_by_page.get(page["id"], {}),
+            "recap_points": practice.get("recap") if page["id"] == lesson["pages"][-1]["id"] else None,
             'daily_checks':checks_by_page.get(page['id'], []),
             'subtopic_ids':ids,'source_pages':_source_pages(old_unit,ids),'source_type':'NCERT',
             'teaching_format':format_hint,'source_document':{'title':curriculum['chapter_title'],'sha256':expected,'role':'NCERT'},
