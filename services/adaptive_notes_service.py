@@ -75,16 +75,17 @@ def learner_settings(db, user_id, state, selection, unit):
 
 
 def compiled_lesson(db, curriculum, unit, *, proficiency='new_to_it',style='balanced',material=None,requested_version=None):
-    from services.adaptive_content_compiler import compile_adaptive_lesson, COMPILER_VERSION
+    from services.adaptive_content_compiler import compile_adaptive_lesson, lesson_compiler_version
     material = material or retrieve_material(db,curriculum,unit)
     duration = unit['estimated_minutes']
-    key = digest([EDITION,COMPILER_VERSION,curriculum['curriculum_key'],unit['id'],proficiency,style,
+    compiler_version = lesson_compiler_version(material)
+    key = digest([EDITION,compiler_version,curriculum['curriculum_key'],unit['id'],proficiency,style,
                   material['source_fingerprint'],duration])
     version = EDITION+'_'+key[:40]
     if requested_version:
         pinned = db.query(AdaptiveNoteLesson).filter_by(content_version=requested_version,curriculum_key=curriculum['curriculum_key'],unit_id=unit['id']).first()
         if (pinned and pinned.proficiency == proficiency and pinned.explanation_style == style
-                and pinned.payload_json.get('compiler_version') == COMPILER_VERSION
+                and pinned.payload_json.get('compiler_version') == compiler_version
                 and pinned.source_fingerprint == material['source_fingerprint']
                 and (pinned.minimum_minutes,pinned.maximum_minutes) == (duration['min'],duration['max'])):
             return deepcopy(pinned.payload_json),material

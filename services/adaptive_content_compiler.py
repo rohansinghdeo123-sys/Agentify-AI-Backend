@@ -14,6 +14,7 @@ from copy import deepcopy
 from typing import Any
 
 COMPILER_VERSION = "adaptive_content_v8"
+CHEMISTRY_COMPILER_VERSION = "adaptive_content_v9"
 PROFICIENCIES = ("new_to_it", "know_the_basics", "mostly_confident")
 SOURCE_LABELS = {"NCERT": "NCERT"}
 PROFICIENCY_LABELS = {
@@ -488,6 +489,10 @@ def _question_difficulty(question):
     return 1 if re.search(r"^(?:what|name|identify|define)\b", text) else 2
 
 
+def _question_key(question):
+    return " ".join(question.split()).rstrip("?!.")
+
+
 def _questions(sections, allowed):
     result, seen = [], set()
     for section in sections:
@@ -575,39 +580,83 @@ def _derived_activity(page, proficiency):
             "source_refs":_ordered(ref["id"] for b in blocks for ref in b["source_refs"])}
 
 
-def _attach_practice(pages, questions, proficiency):
+def _practice_card(question, target, *, numerical=False):
+    types = {1: ("quick_knowledge_check", "Pause and recall"),
+             3: ("apply_your_knowledge", "Apply the idea"),
+             4: ("numerical_challenge" if numerical else "apply_your_knowledge", "Test the precise reasoning")}
+    kind, heading = types[target]
+    return {"type": kind, "heading": heading, "question": question["question"], "answer": question["answer"],
+            "hint": question.get("hint"), "derivation": question["derivation"],
+            "source_section_ids": question["subtopic_ids"], "source_refs": question["source_refs"]}
+
+
+def _authored_checks(sections, proficiency):
+    for section in sections:
+        item = section.get("formative_checks", {}).get(proficiency)
+        if item:
+            yield {**item, "derivation": "reviewed_practice",
+                   "subtopic_ids": section["subtopic_ids"], "source_refs": [section["id"]]}
+
+
+def _attach_practice(pages, questions, proficiency, *, sections, reviewed_only):
     target = {"new_to_it": 1, "know_the_basics": 3, "mostly_confident": 4}[proficiency]
+    reserved = set()
+    if reviewed_only:
+        # Keep formative activities separate from the questions that change a
+        # student's learning level. Never reveal a graded answer as a hint.
+        scored = {_question_key(q["question"]) for section in sections for q in section.get("daily_checks", [])
+                  if isinstance(q.get("question"), str)}
+        questions = [q for q in questions if _question_key(q["question"]) not in scored]
+        for question in _authored_checks(sections, proficiency):
+            if _question_key(question["question"]) in scored:
+                raise ValueError("A formative check duplicates a scored question")
+            source = question["source_refs"][0]
+            scope = set(question["subtopic_ids"])
+            # Place it after the last page teaching the supporting section.
+            # A new worked-practice page alone is not the prerequisite lesson.
+            candidates = [index for index, page in enumerate(pages) if scope <= set(page["source_section_ids"])
+                          and any(source in block["source_section_ids"] for block in page["blocks"]
+                                  if not block.get("practice_mode"))]
+            if candidates:
+                index = candidates[-1]
+                page = pages[index]
+                page["interrupts"].append(_practice_card(question, target))
+                reserved.add(index)
+
     used, taught = set(), set()
+    seen = {_question_key(item["question"]) for page in pages for item in page["interrupts"]}
     last_interrupt = -2
     for index, page in enumerate(pages):
         taught.update(ref["id"] for ref in page["source_refs"])
+        if index in reserved:
+            last_interrupt = index
+            continue
         boundary = index == len(pages)-1 or set(page["source_section_ids"]) != set(pages[index+1]["source_section_ids"])
         meaningful_break = boundary or any(b["kind"] in {"worked_example", "misconception", "comparison", "takeaway"} for b in page["blocks"])
-        if (not meaningful_break or index-last_interrupt < 2
+        if (not meaningful_break or index-last_interrupt < 2 or index+1 in reserved
                 or any(block.get("practice_mode") for block in page["blocks"])):
             continue
         candidates = [(i, q) for i, q in enumerate(questions) if i not in used and q["difficulty"] == target
+                      and (not reviewed_only or _question_key(q["question"]) not in seen)
                       and set(q["subtopic_ids"]) <= set(page["source_section_ids"]) and set(q["source_refs"]) <= taught]
         if candidates:
             chosen_index, chosen = candidates[0]
             used.add(chosen_index)
-            kinds = {1:("quick_knowledge_check","Pause and recall"),2:("think_about_it","Check your understanding"),
-                     3:("apply_your_knowledge","Apply the idea"),4:("numerical_challenge" if any(b['kind']=='worked_example' for b in page['blocks']) else "apply_your_knowledge","Test the precise reasoning")}
-            kind, heading = kinds[target]
-            page["interrupts"] = [{"type":kind,"heading":heading,"question":chosen["question"],"answer":chosen["answer"],
-                                   "hint":chosen.get("hint"),"derivation":chosen["derivation"],
-                                   "source_section_ids":chosen["subtopic_ids"],"source_refs":chosen["source_refs"]}]
-        else:
-            page["interrupts"] = [_derived_activity(page,proficiency)]
-        last_interrupt = index
-    if not any(p.get("interrupts") for p in pages):
+            seen.add(_question_key(chosen["question"]))
+            numerical = not reviewed_only and any(block["kind"] == "worked_example" for block in page["blocks"])
+            page["interrupts"] = [_practice_card(chosen, target, numerical=numerical)]
+        elif not reviewed_only:
+            page["interrupts"] = [_derived_activity(page, proficiency)]
+        if page["interrupts"]:
+            last_interrupt = index
+    if not reviewed_only and not any(p.get("interrupts") for p in pages):
         page = next((p for p in reversed(pages) if not any(b.get("practice_mode") for b in p["blocks"])), pages[-1])
-        page["interrupts"] = [_derived_activity(page,proficiency)]
+        page["interrupts"] = [_derived_activity(page, proficiency)]
     # Revision stays on an existing meaningful final page. Select distinct
     # outcome/type combinations, not an arbitrary final-page question quota.
     revision, covered = [], set()
     for i, question in sorted(enumerate(questions), key=lambda item:(abs(item[1]["difficulty"]-target),item[0])):
-        if i in used:
+        if i in used or (reviewed_only and _question_key(question["question"]) in seen):
             continue
         outcome = (tuple(question["subtopic_ids"]), question["difficulty"])
         if outcome in covered:
@@ -685,6 +734,10 @@ def _authored_recap(points, proficiency):
     return {"heading": heading, "points": [points["core"], points[detail]]}
 
 
+def lesson_compiler_version(material):
+    return CHEMISTRY_COMPILER_VERSION if material.get("reviewed_checks_only") else COMPILER_VERSION
+
+
 def compile_adaptive_lesson(material, *, proficiency="new_to_it", style="balanced", duration=None, generator=None):
     """Compile one source-verified Planning topic into a proficiency-aware view.
 
@@ -697,6 +750,7 @@ def compile_adaptive_lesson(material, *, proficiency="new_to_it", style="balance
     if style not in {"balanced", "concise", "detailed"}:
         raise ValueError("Unknown explanation preference")
     unit, allowed, sections = _normalise_material(material)
+    version = lesson_compiler_version(material)
     duration = deepcopy(duration or unit.get("estimated_minutes") or {})
     if (not isinstance(duration.get("min"), int) or isinstance(duration.get("min"), bool)
             or not isinstance(duration.get("max"), int) or isinstance(duration.get("max"), bool)
@@ -767,22 +821,23 @@ def compile_adaptive_lesson(material, *, proficiency="new_to_it", style="balance
             page["transition"] = group["transition"]
         # Hash the actual taught content and immutable source evidence, not an
         # array index: regeneration/proficiency changes cannot fake completion.
-        page["id"] = "adaptive_" + _digest([COMPILER_VERSION,unit["id"],proficiency,style,material.get("source_fingerprint"),anchor,blocks])
+        page["id"] = "adaptive_" + _digest([version,unit["id"],proficiency,style,material.get("source_fingerprint"),anchor,blocks])
         pages.append(page)
     if not pages:
         raise ValueError("The selected teaching view has no meaningful source content")
     questions = _questions(sections,allowed)
-    _attach_practice(pages,questions,proficiency)
+    _attach_practice(pages, questions, proficiency, sections=sections,
+                     reviewed_only=material.get("reviewed_checks_only", False))
     _attach_recaps(pages, proficiency)
     for page in pages:
         if page.get("questions"):
             page["text"] += "\n\nCheck your understanding\n"+"\n".join(q["question"] for q in page["questions"])
         if page.get("interrupts"):
             page["text"] += "\n\n"+"\n".join(i["question"] for i in page["interrupts"])
-        page["id"] = "adaptive_" + _digest([COMPILER_VERSION,unit["id"],proficiency,style,
+        page["id"] = "adaptive_" + _digest([version,unit["id"],proficiency,style,
             material.get("source_fingerprint"),page["content_anchor"],page["blocks"],page.get("questions",[]),page["interrupts"],page.get("recap")])
     return {
-        "pages":pages,"compiler_version":COMPILER_VERSION,"proficiency":proficiency,
+        "pages":pages,"compiler_version":version,"proficiency":proficiency,
         "proficiency_label":PROFICIENCY_LABELS[proficiency],"explanation_style":style,
         "estimated_minutes":duration,"source_fingerprint":material.get("source_fingerprint"),
         "source_types":_ordered(s["source_type"] for s in sections),

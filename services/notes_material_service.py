@@ -76,7 +76,9 @@ def _is_worked_solution(text):
 
 def _reviewed_sections(db, curriculum, unit, missing):
     """Reuse reviewed teaching content only if its source AND mapping still match."""
-    from services.teacher_notes_service import teacher_curricula, _load_lesson, _verify_source, _source_pages, worked_practice
+    from services.teacher_notes_service import (
+        _load_lesson, _source_pages, _verify_source, formative_checks, teacher_curricula, worked_practice,
+    )
     original = next((c for c in teacher_curricula() if c['curriculum_key'] == curriculum['curriculum_key']),None)
     if not original:
         return []
@@ -93,6 +95,9 @@ def _reviewed_sections(db, curriculum, unit, missing):
     practice_by_page = {}
     for mode, example in practice.get("examples", {}).items():
         practice_by_page.setdefault(example["page_id"], {})[mode] = example
+    formative_by_page = {}
+    for mode, item in formative_checks(unit["id"]).items():
+        formative_by_page.setdefault(item["page_id"], {})[mode] = item
     pages = [page for page in lesson['pages'] if set(page['source_section_ids']) <= missing]
     checks_by_page = {}
     for skill in (subtopic['id'] for subtopic in old_unit['ncert_subtopics'] if subtopic['id'] in missing):
@@ -115,6 +120,7 @@ def _reviewed_sections(db, curriculum, unit, missing):
             'transition':page.get('transition'),
             **{k: page[k] for k in ('objectives', 'flow') if k in page},
             "mode_practice": practice_by_page.get(page["id"], {}),
+            "formative_checks": formative_by_page.get(page["id"], {}),
             "recap_points": practice.get("recap") if page["id"] == lesson["pages"][-1]["id"] else None,
             'daily_checks':checks_by_page.get(page['id'], []),
             'subtopic_ids':ids,'source_pages':_source_pages(old_unit,ids),'source_type':'NCERT',
@@ -216,4 +222,5 @@ def retrieve_material(db, curriculum, unit, requested_subtopic_ids=None):
     teaching_sections = [{k: v for k, v in s.items() if k != 'daily_checks'} for s in sections]
     fingerprint = digest({'requested': sorted(requested), 'sections': teaching_sections, 'unit': unit['id']})
     return {'curriculum': curriculum, 'unit': unit, 'sections': sections, 'conflicts': [],
-            'missing_subtopics': sorted(requested - covered), 'source_fingerprint': fingerprint}
+            'missing_subtopics': sorted(requested - covered), 'source_fingerprint': fingerprint,
+            'reviewed_checks_only': str(curriculum.get("subject", "")).casefold() == "chemistry"}

@@ -31,7 +31,7 @@ from services.adaptive_content_compiler import PROFICIENCIES,PROTECTED_KINDS,_so
 from services.adaptive_notes_service import compiled_lesson,reading_progress,record_reading_position
 from services.notes_material_service import ncert_sections,retrieve_material
 from services.notes_scope_service import resolve_notes_curriculum,resolve_notes_topics
-from services.teacher_notes_service import teacher_curricula, worked_practice
+from services.teacher_notes_service import formative_checks, teacher_curricula, worked_practice
 
 
 def _normal(text):
@@ -164,12 +164,27 @@ def validate():
                             _assert_view(curriculum,unit,material,payload)
                             payloads.append(payload)
                         authored = worked_practice(unit["id"])
+                        reading_checks = formative_checks(unit["id"])
+                        scored_prompts = {item["question"] for section in material["sections"]
+                                          for item in section.get("daily_checks", [])}
                         cases = []
                         for mode, payload in zip(PROFICIENCIES, payloads):
                             practice = [b for page in payload["pages"] for b in page["blocks"] if b.get("practice_mode")]
                             assert len(practice) == 1, "Each mode needs its own worked problem"
                             block = practice[0]
                             expected_case = authored["examples"][mode]
+                            expected_check = reading_checks[mode]
+                            interrupts = [item for page in payload["pages"] for item in page["interrupts"]]
+                            assert all(item.get("derivation") == "reviewed_practice" for item in interrupts), "Generic Chemistry activity"
+                            assert all(item["question"] not in scored_prompts for item in interrupts), "Scored question shown as practice"
+                            matches = [(page, item) for page in payload["pages"] for item in page["interrupts"]
+                                       if item["question"] == expected_check["question"]]
+                            assert len(matches) == 1, "Missing mode-specific reading check"
+                            page, item = matches[0]
+                            source = "reviewed-ncert:" + expected_check["page_id"]
+                            assert item["source_refs"] == [source]
+                            assert any(ref["id"] == source for ref in page["source_refs"]), "Reading check shown outside its teaching page"
+                            assert all(item[key] == expected_check[key] for key in ("hint", "answer"))
                             assert block["practice_mode"] == mode and block["problem"] == expected_case["problem"]
                             assert block["source_section_ids"] == ["reviewed-ncert:" + expected_case["page_id"]]
                             assert block["worked_steps"][-len(expected_case["steps"]):] == expected_case["steps"]

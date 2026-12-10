@@ -1,0 +1,1442 @@
+{
+  "chem11_u01_lu01_chemistry_and_its_importance": {
+    "new_to_it": {
+      "page_id": "teacher-ch1-opening-05",
+      "question": "A fixed amount of air expands to fill a larger syringe. Which property of gases allows this?",
+      "hint": "Think about the distance between particles.",
+      "answer": "Gas particles are far apart and mobile. Their separation can increase to fill the available volume."
+    },
+    "know_the_basics": {
+      "page_id": "teacher-ch1-opening-08",
+      "question": "Samples from near the top and bottom of a well-mixed sugar solution are tested. What result supports calling it homogeneous?",
+      "hint": "Compare the composition, rather than the size of each sample.",
+      "answer": "The samples should have the same proportions of sugar and water. This shows uniform composition across the solution."
+    },
+    "mostly_confident": {
+      "page_id": "teacher-ch1-opening-09",
+      "question": "Two samples both contain sodium and chlorine. What evidence would distinguish pure NaCl from a mechanical mixture of those elements?",
+      "hint": "Check composition and whether the components retain their identities.",
+      "answer": "Pure NaCl has a fixed sodium-to-chlorine ratio and properties of a compound. A mechanical mixture can have varying proportions and retains separate components."
+    }
+  },
+  "chem11_u01_lu03_measuring_matter": {
+    "new_to_it": {
+      "page_id": "teacher-ch1-measurement-03",
+      "question": "A bottle has a mass of 250 g on Earth. Which quantity stays at 250 g on the Moon?",
+      "hint": "Gravity changes the force on the bottle.",
+      "answer": "Its mass remains 250 g. Its weight decreases because the Moon’s gravity is weaker."
+    },
+    "know_the_basics": {
+      "page_id": "teacher-ch1-measurement-07",
+      "question": "How many significant figures are in 0.00450 kg?",
+      "hint": "Leading zeros locate the decimal point.",
+      "answer": "Three. The digits 4 and 5 and the final zero after the decimal are significant."
+    },
+    "mostly_confident": {
+      "page_id": "teacher-ch1-measurement-08",
+      "question": "A balance repeatedly reads 10.30 g for a certified 10.00 g mass. Are the results precise, accurate, or both?",
+      "hint": "Treat agreement between readings separately from agreement with the reference.",
+      "answer": "The repeated values agree with each other, so they are precise. The 0.30 g bias makes them inaccurate at the stated precision."
+    }
+  },
+  "chem11_u01_lu05_laws_of_combination": {
+    "new_to_it": {
+      "page_id": "laws-02",
+      "question": "In an open flask, a reaction gives off a gas. Why can the measured contents lose mass?",
+      "hint": "Think about what leaves the measured system.",
+      "answer": "Escaping gas carries mass away. Conservation applies to the full system including the gas."
+    },
+    "know_the_basics": {
+      "page_id": "laws-03",
+      "question": "Two pure samples of the same oxide contain 60% and 65% metal by mass. Can both be that same pure compound?",
+      "hint": "A compound’s elemental mass ratio is fixed.",
+      "answer": "No. If the measurements are correct, the samples differ in composition, so at least one is not the same pure oxide."
+    },
+    "mostly_confident": {
+      "page_id": "laws-09",
+      "question": "What observation challenges Dalton’s claim that all atoms of an element have the same mass while preserving the element’s identity?",
+      "hint": "Compare nuclei by proton number and neutron number.",
+      "answer": "Isotopes have the same proton number but different neutron numbers and masses. They remain atoms of the same element."
+    }
+  },
+  "chem11_u01_lu07_atomic_and_molecular_masses": {
+    "new_to_it": {
+      "page_id": "masses-06",
+      "question": "How many oxygen atoms does one CO₂ molecule contain?",
+      "hint": "Read the subscript following O.",
+      "answer": "Two oxygen atoms."
+    },
+    "know_the_basics": {
+      "page_id": "masses-08",
+      "question": "Using C = 12 u and O = 16 u, by how much does CO₂ exceed CO in molecular mass?",
+      "hint": "Compare the formulas before adding.",
+      "answer": "The formulas differ by one O atom. CO₂ exceeds CO by 16 u."
+    },
+    "mostly_confident": {
+      "page_id": "masses-09",
+      "question": "A student calls the mass found by adding one Na and one Cl a molecular mass. What terminology fits ordinary solid NaCl?",
+      "hint": "Think about its repeating ionic structure.",
+      "answer": "Use formula mass. NaCl is a ratio of Na⁺ and Cl⁻ in an ionic lattice, not a collection of separate NaCl molecules."
+    }
+  },
+  "chem11_u01_lu08_mole_and_molar_mass": {
+    "new_to_it": {
+      "page_id": "u04-page-02",
+      "question": "What entity is counted in 1 mol of NaCl solid?",
+      "hint": "An ionic compound is represented by the simplest ratio of its ions.",
+      "answer": "The entities are NaCl formula units."
+    },
+    "know_the_basics": {
+      "page_id": "u04-page-05",
+      "question": "A 20 g sample contains 5 g oxygen. What percentage of its mass is oxygen?",
+      "hint": "Divide the part by the whole.",
+      "answer": "The percentage is (5/20) × 100 = 25%."
+    },
+    "mostly_confident": {
+      "page_id": "u04-page-09",
+      "question": "One compound has empirical formula CH₂O and molar mass 60 g mol⁻¹. Why would reporting CH₂O as its molecular formula be incomplete?",
+      "hint": "Compare the empirical-formula mass with the measured molar mass.",
+      "answer": "CH₂O corresponds to 30 g mol⁻¹. The compound has twice that molar mass and molecular formula C₂H₄O₂."
+    }
+  },
+  "chem11_u01_lu10_stoichiometry_and_solutions": {
+    "new_to_it": {
+      "page_id": "u05-page-02",
+      "question": "Is 2H₂ + O₂ → 2H₂O balanced for oxygen atoms?",
+      "hint": "Count O atoms on both sides.",
+      "answer": "Yes. One O₂ contains two O atoms, and two H₂O molecules contain two O atoms in total."
+    },
+    "know_the_basics": {
+      "page_id": "u05-page-07",
+      "question": "A solution contains 0.20 mol of solute in a final volume of 0.50 L. Find its molarity.",
+      "hint": "Use the volume of the final solution.",
+      "answer": "Molarity is 0.20/0.50 = 0.40 mol L⁻¹."
+    },
+    "mostly_confident": {
+      "page_id": "u05-page-09",
+      "question": "For the same solution, which concentration can change with temperature if no solvent evaporates: molality or molarity?",
+      "hint": "One denominator is a mass and the other is a volume.",
+      "answer": "Molarity can change because volume varies with temperature. Molality is based on the unchanged mass of solvent."
+    }
+  },
+  "chem11_u02_lu01_subatomic_particles": {
+    "new_to_it": {
+      "page_id": "chem11_ch2_unit0_page3",
+      "question": "If a cathode ray is attracted by a positive plate, what charge sign has its particle?",
+      "hint": "Opposite charges attract.",
+      "answer": "The particle has negative charge."
+    },
+    "know_the_basics": {
+      "page_id": "chem11_ch2_unit0_page6",
+      "question": "Two samples have the same charge magnitude, but one has twice the charge-to-mass ratio. How do their particle masses compare?",
+      "hint": "In the ratio the numerator is fixed.",
+      "answer": "The particle with twice the ratio has half the mass."
+    },
+    "mostly_confident": {
+      "page_id": "chem11_ch2_unit0_page8",
+      "question": "A particle has a mass comparable to a proton and shows no electric deflection under a suitable test. Why does mass alone fail to identify it as a proton?",
+      "hint": "Compare the electric charge of a neutron and a proton.",
+      "answer": "A neutron has comparable mass but zero charge. A proton carries positive charge and would be deflected under the same suitable conditions."
+    }
+  },
+  "chem11_u02_lu02_atomic_models_and_identity": {
+    "new_to_it": {
+      "page_id": "chem11_ch2_unit1_page5",
+      "question": "Which quantity identifies an element: its number of protons or its total nucleon count?",
+      "hint": "Every isotope of the same element has the same nuclear charge.",
+      "answer": "Its number of protons, the atomic number."
+    },
+    "know_the_basics": {
+      "page_id": "chem11_ch2_unit1_page6",
+      "question": "How many electrons are in an Al³⁺ ion with Z = 13?",
+      "hint": "A positive charge means an electron deficit.",
+      "answer": "The ion has 13 − 3 = 10 electrons."
+    },
+    "mostly_confident": {
+      "page_id": "chem11_ch2_unit1_page9",
+      "question": "Why could Rutherford’s nuclear model locate the positive charge yet fail to account for a stable classical electron orbit?",
+      "hint": "A charged particle in circular motion is accelerating.",
+      "answer": "In classical electrodynamics an accelerating electron would radiate energy. The Rutherford picture alone cannot keep it in a stable orbit."
+    }
+  },
+  "chem11_u02_lu03_radiation_and_atomic_spectra": {
+    "new_to_it": {
+      "page_id": "chem11_ch2_unit2_page3",
+      "question": "At fixed wave speed, what happens to frequency when wavelength shortens?",
+      "hint": "Use c = λν.",
+      "answer": "Frequency increases."
+    },
+    "know_the_basics": {
+      "page_id": "chem11_ch2_unit2_page6",
+      "question": "Which carries more energy per photon, 450 nm or 650 nm light?",
+      "hint": "E = hc/λ.",
+      "answer": "The 450 nm photons carry more energy because their wavelength is shorter."
+    },
+    "mostly_confident": {
+      "page_id": "chem11_ch2_unit2_page8",
+      "question": "Above the photoelectric threshold, does increasing light intensity at fixed frequency raise the maximum electron kinetic energy?",
+      "hint": "Separate the energy per photon from the number arriving.",
+      "answer": "No. The photon energy stays fixed and the maximum kinetic energy is hν minus the work function. Greater intensity can increase the rate of emission."
+    }
+  },
+  "chem11_u02_lu04_bohr_model_hydrogen": {
+    "new_to_it": {
+      "page_id": "chem11_ch2_unit3_page2",
+      "question": "What does the integer n label in the Bohr model?",
+      "hint": "Look at the energy-level diagram.",
+      "answer": "It labels an allowed stationary state, with n = 1 the lowest-energy state for hydrogen."
+    },
+    "know_the_basics": {
+      "page_id": "chem11_ch2_unit3_page6",
+      "question": "Does hydrogen absorb or emit light for the n = 2 to n = 3 transition?",
+      "hint": "Energy is supplied to reach a higher level.",
+      "answer": "It absorbs a photon whose energy equals the energy difference."
+    },
+    "mostly_confident": {
+      "page_id": "chem11_ch2_unit3_page9",
+      "question": "Is finding that Bohr predicts hydrogen’s spectrum enough to use the same formula unchanged for neutral helium?",
+      "hint": "Count how many electrons the formula treats.",
+      "answer": "No. The simple formula applies to one-electron species. Neutral helium has two electrons with interactions absent from the model."
+    }
+  },
+  "chem11_u02_lu05_wave_particle_quantum_transition": {
+    "new_to_it": {
+      "page_id": "chem11_ch2_unit4_page2",
+      "question": "Which has the longer de Broglie wavelength, a particle with momentum p or one with momentum 3p?",
+      "hint": "Wavelength and momentum are inversely related.",
+      "answer": "The particle with momentum p has the longer wavelength, by a factor of three."
+    },
+    "know_the_basics": {
+      "page_id": "chem11_ch2_unit4_page6",
+      "question": "What change in the position uncertainty bound follows from reducing Δp by half?",
+      "hint": "Use ΔxΔp ≥ ħ/2.",
+      "answer": "The lower bound on Δx doubles if the momentum uncertainty is halved."
+    },
+    "mostly_confident": {
+      "page_id": "chem11_ch2_unit4_page8",
+      "question": "Would a more precise instrument remove the position–momentum uncertainty limit for a prepared electron state?",
+      "hint": "Separate experimental error from a limit on the state’s distributions.",
+      "answer": "No. Better equipment reduces measurement error, while the quantum uncertainty relation still constrains the spreads of position and momentum."
+    }
+  },
+  "chem11_u02_lu06_quantum_numbers_and_orbitals": {
+    "new_to_it": {
+      "page_id": "chem11_ch2_unit5_page4",
+      "question": "How many possible mₗ values correspond to l = 0?",
+      "hint": "mₗ runs from −l to +l.",
+      "answer": "One. Only mₗ = 0 is allowed, giving one s orbital in that subshell."
+    },
+    "know_the_basics": {
+      "page_id": "chem11_ch2_unit5_page8",
+      "question": "Find the radial and angular nodes of a 3p orbital.",
+      "hint": "Use l for angular nodes and n − l − 1 for radial nodes.",
+      "answer": "For n = 3 and l = 1, there is one angular node and one radial node."
+    },
+    "mostly_confident": {
+      "page_id": "chem11_ch2_unit5_page9",
+      "question": "Can two electrons have n = 3, l = 1 and mₗ = 0 together but also share mₛ = +½?",
+      "hint": "Identify what is identical in the proposed states.",
+      "answer": "No. They would have all four quantum numbers identical, violating Pauli’s principle. Two electrons in that orbital need opposite spins."
+    }
+  },
+  "chem11_u02_lu07_orbital_energies_and_electronic_configuration": {
+    "new_to_it": {
+      "page_id": "chem11_ch2_unit6_page5",
+      "question": "Where do the first two electrons placed in a p subshell go?",
+      "hint": "The three orbitals of an isolated p subshell are degenerate.",
+      "answer": "They occupy two separate p orbitals with parallel spins before pairing."
+    },
+    "know_the_basics": {
+      "page_id": "chem11_ch2_unit6_page6",
+      "question": "How many unpaired electrons does a ground-state 2p⁴ subshell contain?",
+      "hint": "Start by placing one electron in each p orbital.",
+      "answer": "The fourth pairs in one orbital, leaving two singly occupied orbitals and two unpaired electrons."
+    },
+    "mostly_confident": {
+      "page_id": "chem11_ch2_unit6_page8",
+      "question": "An Aufbau shortcut gives [Ar] 3d⁴ 4s² for Cr. What is the observed configuration and why is electron count alone insufficient?",
+      "hint": "The 3d and 4s levels have close energies.",
+      "answer": "Neutral Cr is [Ar] 3d⁵ 4s¹. Both assignments have 24 electrons, but the competing arrangements have different total energies."
+    }
+  },
+  "unit_ncert_class_11_chemistry_chapter_3_classification_of_elements_and_periodicity_in_properties_100b2ef3e7": {
+    "new_to_it": {
+      "page_id": "chem11_ch3_unit0_page6",
+      "question": "Which element comes first in modern order, an element with Z = 19 or one with Z = 18?",
+      "hint": "Use nuclear charge, not average atomic mass.",
+      "answer": "Z = 18 comes first because the modern table follows increasing atomic number."
+    },
+    "know_the_basics": {
+      "page_id": "chem11_ch3_unit0_page8",
+      "question": "Why do lithium and sodium have similar chemistry even though their total electron counts differ?",
+      "hint": "Compare their outer configurations.",
+      "answer": "Both have one outer s electron. Their similar valence pattern accounts for their shared group chemistry."
+    },
+    "mostly_confident": {
+      "page_id": "chem11_ch3_unit0_page5",
+      "question": "Why did leaving a deliberate gap make Mendeleev’s table more testable than simply listing the known elements in mass order?",
+      "hint": "A gap can be used to predict an undiscovered element’s behaviour.",
+      "answer": "Mendeleev used neighbours to predict properties for the missing element. Discovering an element with those properties could test his classification."
+    }
+  },
+  "unit_ncert_class_11_chemistry_chapter_3_classification_of_elements_and_periodicity_in_properties_509d3c2e26": {
+    "new_to_it": {
+      "page_id": "chem11_ch3_unit1_page4",
+      "question": "An atom’s highest occupied shell is n = 3. Which period is it in?",
+      "hint": "Read the shell number.",
+      "answer": "Period 3."
+    },
+    "know_the_basics": {
+      "page_id": "chem11_ch3_unit1_page6",
+      "question": "What group contains a main-group element with outer configuration ns²np⁴?",
+      "hint": "Count the outer s and p electrons together.",
+      "answer": "It has six valence electrons and belongs to group 16."
+    },
+    "mostly_confident": {
+      "page_id": "chem11_ch3_unit1_page9",
+      "question": "Why is helium in group 18 even though its only occupied subshell is 1s?",
+      "hint": "Compare its complete shell with other noble gases.",
+      "answer": "Helium’s 1s² shell is complete. Its chemistry fits the noble gases even though its electron configuration is different from their ns²np⁶ pattern."
+    }
+  },
+  "unit_ncert_class_11_chemistry_chapter_3_classification_of_elements_and_periodicity_in_properties_5cf5ab3a1e": {
+    "new_to_it": {
+      "page_id": "chem11_ch3_unit2_page5",
+      "question": "A bond between identical atoms has length 180 pm. Estimate one atom’s covalent radius.",
+      "hint": "The two contributions are equal.",
+      "answer": "The covalent radius is 90 pm in that bond."
+    },
+    "know_the_basics": {
+      "page_id": "chem11_ch3_unit2_page8",
+      "question": "Which is larger, Cl⁻ or a neutral Cl atom? Explain the difference.",
+      "hint": "The nuclear charge is unchanged when an electron is added.",
+      "answer": "Cl⁻ is larger. The additional electron increases repulsion in the electron cloud while the proton number stays the same."
+    },
+    "mostly_confident": {
+      "page_id": "chem11_ch3_unit2_page9",
+      "question": "Arrange N³⁻, O²⁻ and F⁻ by decreasing radius. State what stays constant.",
+      "hint": "Count electrons before using nuclear charge.",
+      "answer": "All have ten electrons. As Z increases from 7 to 9, attraction increases, so the radius order is N³⁻ > O²⁻ > F⁻."
+    }
+  },
+  "unit_ncert_class_11_chemistry_chapter_3_classification_of_elements_and_periodicity_in_properties_0a885fe998": {
+    "new_to_it": {
+      "page_id": "chem11_ch3_unit3_page2",
+      "question": "For first ionisation, does Ca(g) release or require energy to become Ca⁺(g)?",
+      "hint": "An electron is pulled away from the atom.",
+      "answer": "It requires energy. The first ionisation enthalpy is positive."
+    },
+    "know_the_basics": {
+      "page_id": "chem11_ch3_unit3_page5",
+      "question": "Why is oxygen’s first ionisation enthalpy lower than nitrogen’s even though O has more protons?",
+      "hint": "Compare a paired versus singly occupied 2p orbital.",
+      "answer": "O has one paired 2p orbital. Repulsion within that pair makes one electron easier to remove than in the half-filled 2p³ arrangement of N."
+    },
+    "mostly_confident": {
+      "page_id": "chem11_ch3_unit3_page9",
+      "question": "Why is adding a second electron to gaseous O⁻ energetically different from adding the first to O?",
+      "hint": "Check the starting charge of each species.",
+      "answer": "The second electron is brought to a negative ion, so energy is required to overcome repulsion. A neutral atom does not start with that charge."
+    }
+  },
+  "unit_ncert_class_11_chemistry_chapter_3_classification_of_elements_and_periodicity_in_properties_975425172f": {
+    "new_to_it": {
+      "page_id": "chem11_ch3_unit4_page5",
+      "question": "In the H–Cl bond, which atom is δ⁻?",
+      "hint": "Compare their attraction for the shared pair.",
+      "answer": "Chlorine is δ⁻ because it is more electronegative than hydrogen."
+    },
+    "know_the_basics": {
+      "page_id": "chem11_ch3_unit4_page6",
+      "question": "Compare a Cl–Cl bond with an H–Cl bond. Which has unequal sharing and why?",
+      "hint": "Compare the two bonding partners in each molecule.",
+      "answer": "H–Cl has unequal sharing because Cl attracts electrons more strongly than H. The two Cl atoms in Cl–Cl attract the pair equally."
+    },
+    "mostly_confident": {
+      "page_id": "chem11_ch3_unit4_page8",
+      "question": "A student writes fluorine’s electronegativity in kJ mol⁻¹. Which related quantities are instead energy changes?",
+      "hint": "Separate the bonding scale from gas-phase processes.",
+      "answer": "Electronegativity on the Pauling scale is dimensionless. Ionisation enthalpy and electron gain enthalpy are energy changes commonly expressed in kJ mol⁻¹."
+    }
+  },
+  "unit_ncert_class_11_chemistry_chapter_3_classification_of_elements_and_periodicity_in_properties_9fa373be9c": {
+    "new_to_it": {
+      "page_id": "chem11_ch3_unit5_page3",
+      "question": "What is the simplest neutral formula from K⁺ and O²⁻?",
+      "hint": "Two singly charged cations balance a doubly charged anion.",
+      "answer": "K₂O is neutral because 2(+1) + (−2) = 0."
+    },
+    "know_the_basics": {
+      "page_id": "chem11_ch3_unit5_page8",
+      "question": "Which oxide would neutralise an acid, Na₂O or SO₃?",
+      "hint": "Decide whether each oxide is basic or acidic.",
+      "answer": "Na₂O is basic and can neutralise an acid. SO₃ is an acidic oxide."
+    },
+    "mostly_confident": {
+      "page_id": "chem11_ch3_unit5_page5",
+      "question": "Does a diagonal relationship between Li and Mg mean their compounds have the same charge ratios?",
+      "hint": "Compare the usual metal-ion charges.",
+      "answer": "No. Li⁺ and Mg²⁺ can show some similar chemistry while forming different neutral ratios, such as LiCl versus MgCl₂."
+    }
+  },
+  "unit_ncert_class_11_chemistry_chapter_3_classification_of_elements_and_periodicity_in_properties_0f7bfe2fbe": {
+    "new_to_it": {
+      "page_id": "chem11_ch3_unit6_page2",
+      "question": "What p-block period is indicated by outer configuration 4s²4p¹?",
+      "hint": "Use the largest n.",
+      "answer": "Period 4."
+    },
+    "know_the_basics": {
+      "page_id": "chem11_ch3_unit6_page4",
+      "question": "Mg²⁺ and Al³⁺ each have ten electrons. Which ion is smaller?",
+      "hint": "At equal electron count, compare proton numbers.",
+      "answer": "Al³⁺ is smaller because its nucleus has one more proton attracting the same number of electrons."
+    },
+    "mostly_confident": {
+      "page_id": "chem11_ch3_unit6_page6",
+      "question": "Why is assuming ionisation enthalpy rises without exception from Be to B unsafe?",
+      "hint": "Identify the subshell of the electron removed in each atom.",
+      "answer": "B loses a 2p electron, which is higher in energy than the 2s electron removed from Be. B therefore has the lower first ionisation enthalpy."
+    }
+  },
+  "unit_ncert_class_11_chemistry_chapter_4_chemical_bonding_and_molecular_structure_12ba3b879a": {
+    "new_to_it": {
+      "page_id": "chem11_ch4_unit0_page4",
+      "question": "How many electrons form one covalent bond in a Lewis drawing of Cl₂?",
+      "hint": "A bond line stands for a shared pair.",
+      "answer": "Two electrons form the bond."
+    },
+    "know_the_basics": {
+      "page_id": "chem11_ch4_unit0_page7",
+      "question": "In NH₄⁺, what formal charge belongs to N with four N–H single bonds and no lone pair?",
+      "hint": "Subtract the number of bonds assigned to N from its five valence electrons.",
+      "answer": "Formal charge on N is 5 − 0 − 4 = +1. Each H has zero formal charge."
+    },
+    "mostly_confident": {
+      "page_id": "chem11_ch4_unit0_page8",
+      "question": "Why can no ordinary all-paired Lewis drawing use all 17 valence electrons in NO₂?",
+      "hint": "Every lone pair and bond pair uses an even number of electrons.",
+      "answer": "The total is odd, so one electron must remain unpaired. An all-paired drawing would miscount the electrons."
+    }
+  },
+  "unit_ncert_class_11_chemistry_chapter_4_chemical_bonding_and_molecular_structure_db41969b50": {
+    "new_to_it": {
+      "page_id": "chem11_ch4_unit1_page4",
+      "question": "What exactly is measured by a 104.5° H–O–H angle?",
+      "hint": "Identify the atom at the vertex.",
+      "answer": "It is the angle between the directions of the two O–H bonds at the oxygen atom."
+    },
+    "know_the_basics": {
+      "page_id": "chem11_ch4_unit1_page7",
+      "question": "The two O–O distances in ozone are equal. What does this tell us about the single and double bonds in one Lewis contributor?",
+      "hint": "Compare a static drawing with the observed bond distances.",
+      "answer": "The two bonds in the real molecule are equivalent. A single localised contributor cannot represent both distances."
+    },
+    "mostly_confident": {
+      "page_id": "chem11_ch4_unit1_page3",
+      "question": "Why should a lattice dissociation enthalpy for NaCl be distinguished from the energy of breaking a Cl–Cl bond?",
+      "hint": "Write the species present before and after each process.",
+      "answer": "Lattice dissociation separates an ionic crystal into gaseous Na⁺ and Cl⁻. Cl–Cl bond dissociation separates a molecule into atoms."
+    }
+  },
+  "unit_ncert_class_11_chemistry_chapter_4_chemical_bonding_and_molecular_structure_03f4c45196": {
+    "new_to_it": {
+      "page_id": "chem11_ch4_unit2_page2",
+      "question": "Does a dipole moment depend on the amount of charge, the separation, or both?",
+      "hint": "Use μ = qr for a model pair.",
+      "answer": "Both. Multiplying the magnitude of one charge by the separation gives the dipole magnitude."
+    },
+    "know_the_basics": {
+      "page_id": "chem11_ch4_unit2_page6",
+      "question": "NH₃ and NF₃ are both pyramidal. Why do their dipole magnitudes differ?",
+      "hint": "Compare the directions of the bond dipoles with the lone-pair contribution.",
+      "answer": "In NH₃ the contributions reinforce one another more. In NF₃ the bond dipoles oppose the lone-pair contribution, reducing the net moment."
+    },
+    "mostly_confident": {
+      "page_id": "chem11_ch4_unit2_page8",
+      "question": "When the same halide is paired with Li⁺ or K⁺, which cation is more likely to increase covalent character?",
+      "hint": "The smaller ion has more concentrated charge.",
+      "answer": "Li⁺ polarises the same halide more strongly than K⁺ because its charge is concentrated in a smaller volume."
+    }
+  },
+  "unit_ncert_class_11_chemistry_chapter_4_chemical_bonding_and_molecular_structure_bdbc324725": {
+    "new_to_it": {
+      "page_id": "chem11_ch4_unit3_page3",
+      "question": "What arrangement places four equivalent electron domains farthest apart around one atom?",
+      "hint": "Think in three dimensions.",
+      "answer": "A tetrahedral arrangement."
+    },
+    "know_the_basics": {
+      "page_id": "chem11_ch4_unit3_page6",
+      "question": "What molecular shape does PCl₅ have in the gas-phase VSEPR picture?",
+      "hint": "It has five bonding domains and no central lone pair.",
+      "answer": "It is trigonal bipyramidal, with two axial and three equatorial bonds."
+    },
+    "mostly_confident": {
+      "page_id": "chem11_ch4_unit3_page8",
+      "question": "Why does a two-lone-pair octahedral arrangement in XeF₄ favour opposite positions for the lone pairs?",
+      "hint": "Compare separation of the repelling lone pairs.",
+      "answer": "Opposite positions separate the lone pairs by 180°. The four bonds then occupy a square plane."
+    }
+  },
+  "unit_ncert_class_11_chemistry_chapter_4_chemical_bonding_and_molecular_structure_6b828afade": {
+    "new_to_it": {
+      "page_id": "chem11_ch4_unit4_page4",
+      "question": "Is head-on overlap a σ or π interaction?",
+      "hint": "Look at the symmetry around the internuclear line.",
+      "answer": "It gives σ symmetry."
+    },
+    "know_the_basics": {
+      "page_id": "chem11_ch4_unit4_page6",
+      "question": "A C=C unit has two bonding components. Identify them.",
+      "hint": "Count the head-on overlap first.",
+      "answer": "It has one σ component and one π component."
+    },
+    "mostly_confident": {
+      "page_id": "chem11_ch4_unit4_page7",
+      "question": "If the p orbitals that produce a π bond are twisted to 90°, what happens to the π overlap?",
+      "hint": "Their axes must be parallel for strong sideways overlap.",
+      "answer": "The overlap falls to zero in the ideal geometry. Twisting therefore costs energy even if the σ attachment remains."
+    }
+  },
+  "unit_ncert_class_11_chemistry_chapter_4_chemical_bonding_and_molecular_structure_52587b0f4f": {
+    "new_to_it": {
+      "page_id": "chem11_ch4_unit5_page4",
+      "question": "How many hybrid orbitals are obtained from one s and two p orbitals?",
+      "hint": "The number of resulting orbitals equals the number combined.",
+      "answer": "Three sp² hybrid orbitals."
+    },
+    "know_the_basics": {
+      "page_id": "chem11_ch4_unit5_page6",
+      "question": "How many σ directions surround each carbon in ethane?",
+      "hint": "Count three C–H bonds and the C–C bond for one carbon.",
+      "answer": "Each carbon has four σ directions and is described as sp³ hybridised."
+    },
+    "mostly_confident": {
+      "page_id": "chem11_ch4_unit5_page9",
+      "question": "Why do sp carbons tend to hold bonding electrons closer than comparable sp³ carbons?",
+      "hint": "Relate the hybrid’s s character to its radial extent.",
+      "answer": "An sp hybrid is 50% s, whereas sp³ is 25% s. Greater s character generally draws density closer to the carbon nucleus."
+    }
+  },
+  "unit_ncert_class_11_chemistry_chapter_4_chemical_bonding_and_molecular_structure_ab83358e30": {
+    "new_to_it": {
+      "page_id": "chem11_ch4_unit6_page3",
+      "question": "How many electron-domain directions surround S in gaseous SF₆?",
+      "hint": "Count the bonds to fluorine and central lone pairs.",
+      "answer": "Six bonding domains give an octahedral arrangement."
+    },
+    "know_the_basics": {
+      "page_id": "chem11_ch4_unit6_page7",
+      "question": "What happens to energy when two matching atomic orbitals combine in phase versus out of phase?",
+      "hint": "Compare electron density between the nuclei.",
+      "answer": "In-phase combination increases internuclear density and generally lowers energy. Out-of-phase combination introduces a node and raises energy."
+    },
+    "mostly_confident": {
+      "page_id": "chem11_ch4_unit6_page4",
+      "question": "Why is observing an octahedral shape insufficient to prove the central atom uses six literal hybrid orbitals with strong d participation?",
+      "hint": "A geometry describes positions, while orbital participation is an electronic claim.",
+      "answer": "An octahedral shape supports the six-direction geometry. It does not uniquely determine how much atomic d character contributes to the real bonding."
+    }
+  },
+  "unit_ncert_class_11_chemistry_chapter_4_chemical_bonding_and_molecular_structure_bd9a540096": {
+    "new_to_it": {
+      "page_id": "chem11_ch4_unit7_page5",
+      "question": "What bond order does a configuration with four bonding electrons and two antibonding electrons give?",
+      "hint": "Subtract before dividing by two.",
+      "answer": "(4 − 2)/2 = 1."
+    },
+    "know_the_basics": {
+      "page_id": "chem11_ch4_unit7_page8",
+      "question": "Which is paramagnetic: a molecule with two unpaired electrons or one with all electrons paired?",
+      "hint": "Magnetism depends on spin pairing.",
+      "answer": "The one with two unpaired electrons is paramagnetic. The all-paired molecule is diamagnetic."
+    },
+    "mostly_confident": {
+      "page_id": "chem11_ch4_unit7_page9",
+      "question": "Why does putting an electron into an antibonding orbital reduce bond order even if the electron pairs an existing spin?",
+      "hint": "Bond order and magnetism are different tests.",
+      "answer": "Antibonding occupation is subtracted in the bond-order expression. Pairing changes the magnetic response but does not turn the orbital into a bonding one."
+    }
+  },
+  "unit_ncert_class_11_chemistry_chapter_4_chemical_bonding_and_molecular_structure_c4fb6dbc8c": {
+    "new_to_it": {
+      "page_id": "chem11_ch4_unit8_page2",
+      "question": "Which water molecule supplies the H for a hydrogen bond: the donor or the acceptor?",
+      "hint": "The other molecule supplies a lone pair.",
+      "answer": "The donor supplies the H attached to O. The acceptor supplies a lone pair on its O."
+    },
+    "know_the_basics": {
+      "page_id": "chem11_ch4_unit8_page5",
+      "question": "Does an intramolecular hydrogen bond link two separate molecules?",
+      "hint": "The prefix intra- means within.",
+      "answer": "No. It links suitable groups within the same molecule."
+    },
+    "mostly_confident": {
+      "page_id": "chem11_ch4_unit8_page9",
+      "question": "Why can a Lewis structure of O₂ explain its connectivity yet miss a measured magnetic attraction?",
+      "hint": "A drawing of a bond does not show the energies and occupations of molecular orbitals.",
+      "answer": "The Lewis drawing pairs the valence electrons in bonds and lone pairs. MO theory places two electrons singly in π* orbitals and accounts for paramagnetism."
+    }
+  },
+  "unit_ncert_class_11_chemistry_chapter_5_thermodynamics_aefe39ecbd": {
+    "new_to_it": {
+      "page_id": "chem11-ch05-u01-p03",
+      "question": "Steam escapes an uncovered pot. What makes the water and vapour inside the pot an open system?",
+      "hint": "Trace matter across the chosen boundary.",
+      "answer": "Water leaves as steam and energy can cross as heat. The boundary permits both transfers."
+    },
+    "know_the_basics": {
+      "page_id": "chem11-ch05-u01-p08",
+      "question": "Can an adiabatic system exchange energy with its surroundings while q = 0?",
+      "hint": "Distinguish heat transfer from work.",
+      "answer": "Yes. A moving piston can exchange energy as work without transferring heat."
+    },
+    "mostly_confident": {
+      "page_id": "chem11-ch05-u01-p09",
+      "question": "Two samples reach the same final temperature by heating or by stirring. Is temperature alone enough to conclude their changes in U match?",
+      "hint": "A state can depend on more than one measured property.",
+      "answer": "No. The complete initial and final states must match. Heat and work can also differ by path even if ΔU matches."
+    }
+  },
+  "unit_ncert_class_11_chemistry_chapter_5_thermodynamics_9cbe0ae807": {
+    "new_to_it": {
+      "page_id": "chem11-ch05-u02-p03",
+      "question": "A sample loses heat to its surroundings. What sign has q for the sample?",
+      "hint": "Use the system perspective.",
+      "answer": "q is negative because heat leaves the sample."
+    },
+    "know_the_basics": {
+      "page_id": "chem11-ch05-u02-p09",
+      "question": "An expansion increases volume by 3 L against 1 bar. Find w in joules using 1 L bar = 100 J.",
+      "hint": "The surroundings receive the mechanical work.",
+      "answer": "w = −PₑₓₜΔV = −3 L bar = −300 J."
+    },
+    "mostly_confident": {
+      "page_id": "chem11-ch05-u02-p05",
+      "question": "Two routes give the same initial and final states, but one transfers more energy by work. Must the heat be the same?",
+      "hint": "Hold the change in internal energy fixed.",
+      "answer": "No. ΔU is fixed by the states. A difference in w must be offset by a difference in q."
+    }
+  },
+  "unit_ncert_class_11_chemistry_chapter_5_thermodynamics_b0c3239b69": {
+    "new_to_it": {
+      "page_id": "chem11-ch05-u03-p05",
+      "question": "What species count toward Δn₍g₎ in the ideal-gas enthalpy correction?",
+      "hint": "Look at the phase labels.",
+      "answer": "Only gaseous species count, with their stoichiometric coefficients."
+    },
+    "know_the_basics": {
+      "page_id": "chem11-ch05-u03-p05",
+      "question": "For 2CO(g) + O₂(g) → 2CO₂(g), is ΔH larger or smaller than ΔU at a positive temperature in the ideal-gas model?",
+      "hint": "Compare product and reactant gas coefficients.",
+      "answer": "Δn₍g₎ = 2 − 3 = −1, so ΔH = ΔU − RT and is algebraically smaller."
+    },
+    "mostly_confident": {
+      "page_id": "chem11-ch05-u03-p03",
+      "question": "Why can free expansion of an ideal gas have w = 0 even though its volume changes?",
+      "hint": "The work expression uses external pressure.",
+      "answer": "In a vacuum Pₑₓₜ = 0, so the gas does no pressure–volume work on the surroundings."
+    }
+  },
+  "unit_ncert_class_11_chemistry_chapter_5_thermodynamics_82caa0a312": {
+    "new_to_it": {
+      "page_id": "chem11-ch05-u04-p02",
+      "question": "For 2H₂(g) + O₂(g) → 2H₂O(l), what must change to write a molar formation equation for water?",
+      "hint": "Formation refers to one mole of compound.",
+      "answer": "Divide every coefficient by two: H₂(g) + ½O₂(g) → H₂O(l)."
+    },
+    "know_the_basics": {
+      "page_id": "chem11-ch05-u04-p07",
+      "question": "If a reaction has ΔH = −25 kJ as written, what is ΔH for twice the reversed equation?",
+      "hint": "Reverse first and then scale.",
+      "answer": "Reversal changes the sign and doubling multiplies the magnitude by two, giving +50 kJ."
+    },
+    "mostly_confident": {
+      "page_id": "chem11-ch05-u04-p08",
+      "question": "Why can a Hess cycle cancel CO₂(g) from two equations yet not cancel CO₂(g) against a different phase of CO₂?",
+      "hint": "Enthalpy belongs to a defined state.",
+      "answer": "Cancel a species only when both its composition and state match. A phase change carries its own enthalpy."
+    }
+  },
+  "unit_ncert_class_11_chemistry_chapter_5_thermodynamics_9f002a08c1": {
+    "new_to_it": {
+      "page_id": "chem11-ch05-u05-p02",
+      "question": "What sign has ΔH when one mole of gaseous F₂ molecules is split into F atoms?",
+      "hint": "Bond breaking takes energy.",
+      "answer": "It is positive because the process requires energy to break the F–F bond."
+    },
+    "know_the_basics": {
+      "page_id": "chem11-ch05-u05-p05",
+      "question": "If breaking the reactant bonds costs 800 kJ and making product bonds releases 950 kJ, estimate ΔH.",
+      "hint": "Subtract energy released from energy required.",
+      "answer": "ΔH ≈ 800 − 950 = −150 kJ."
+    },
+    "mostly_confident": {
+      "page_id": "chem11-ch05-u05-p06",
+      "question": "A table lists +780 kJ mol⁻¹ for separating an ionic lattice. What sign applies to building the same lattice from those gaseous ions?",
+      "hint": "The states are exchanged, so reverse the sign.",
+      "answer": "The formation change is −780 kJ mol⁻¹."
+    }
+  },
+  "unit_ncert_class_11_chemistry_chapter_5_thermodynamics_7225630c18": {
+    "new_to_it": {
+      "page_id": "chem11-ch05-u06-p02",
+      "question": "Which process releases energy in a dissolution cycle: separating oppositely charged lattice ions or hydrating isolated ions?",
+      "hint": "Water stabilises dissolved ions.",
+      "answer": "Hydration releases energy. Separating the ions requires energy."
+    },
+    "know_the_basics": {
+      "page_id": "chem11-ch05-u06-p06",
+      "question": "If dissolution to concentration A is −20 kJ mol⁻¹ and to B is −25 kJ mol⁻¹, what is the enthalpy of dilution A to B?",
+      "hint": "The two routes have the same start and final states.",
+      "answer": "Subtract the value for A from the value for B: −25 − (−20) = −5 kJ mol⁻¹."
+    },
+    "mostly_confident": {
+      "page_id": "chem11-ch05-u06-p08",
+      "question": "Why can a dissolution with positive ΔH occur spontaneously at fixed temperature and pressure?",
+      "hint": "Consider the entropy term in ΔG.",
+      "answer": "If TΔS is positive and larger than ΔH, then ΔG is negative. Enthalpy alone does not decide."
+    }
+  },
+  "unit_ncert_class_11_chemistry_chapter_5_thermodynamics_4963356ee9": {
+    "new_to_it": {
+      "page_id": "chem11-ch05-u07-p04",
+      "question": "Which entropy change must be positive for a spontaneous process in an isolated system?",
+      "hint": "Consider all parts of the isolated system together.",
+      "answer": "The total entropy change must be positive."
+    },
+    "know_the_basics": {
+      "page_id": "chem11-ch05-u07-p06",
+      "question": "If ΔH is −16 kJ mol⁻¹ and TΔS is −5 kJ mol⁻¹, find ΔG.",
+      "hint": "Use ΔG = ΔH − TΔS and keep the second sign.",
+      "answer": "ΔG = −16 − (−5) = −11 kJ mol⁻¹."
+    },
+    "mostly_confident": {
+      "page_id": "chem11-ch05-u07-p09",
+      "question": "At equilibrium for a reaction with K greater than one, does the mixture have ΔG = 0 or ΔG° = 0?",
+      "hint": "Distinguish the current composition from the standard reference state.",
+      "answer": "ΔG is zero at equilibrium. With K greater than one, ΔG° = −RT ln K is negative."
+    }
+  },
+  "unit_ncert_class_11_chemistry_chapter_5_thermodynamics_5157e65ddf": {
+    "new_to_it": {
+      "page_id": "chem11-ch05-u08-p02",
+      "question": "Find ΔU when q = −70 J and w = +40 J.",
+      "hint": "Add transfers using the system sign convention.",
+      "answer": "ΔU = −70 + 40 = −30 J."
+    },
+    "know_the_basics": {
+      "page_id": "chem11-ch05-u08-p04",
+      "question": "For an ideal-gas reaction with equal gaseous stoichiometric totals on both sides, how do ΔH and ΔU compare?",
+      "hint": "Evaluate Δn₍g₎ first.",
+      "answer": "They are equal in this model because Δn₍g₎ = 0 and the gas-mole correction vanishes."
+    },
+    "mostly_confident": {
+      "page_id": "chem11-ch05-u08-p07",
+      "question": "A process has ΔH > 0 and ΔS < 0. Can raising the temperature alone favour it under the constant-sign approximation?",
+      "hint": "Check the signs of both terms in ΔG.",
+      "answer": "No. Both ΔH and −TΔS contribute positively to ΔG at positive temperatures."
+    }
+  },
+  "unit_ncert_class_11_chemistry_chapter_6_equilibrium_065da76778": {
+    "new_to_it": {
+      "page_id": "chem11-ch06-u01-p02",
+      "question": "At liquid–vapour equilibrium, does condensation continue after the amount of vapour stabilises?",
+      "hint": "Equal rates can remain nonzero.",
+      "answer": "Yes. Condensation and evaporation continue at the same rate."
+    },
+    "know_the_basics": {
+      "page_id": "chem11-ch06-u01-p03",
+      "question": "Why can water boil at a lower temperature when the external pressure is reduced?",
+      "hint": "Boiling begins when vapour pressure reaches the external pressure.",
+      "answer": "Water reaches the lower matching pressure at a lower temperature."
+    },
+    "mostly_confident": {
+      "page_id": "chem11-ch06-u01-p09",
+      "question": "If solid iodine and its vapour are at equilibrium in a sealed vessel, does adding more solid at constant T raise the final vapour pressure?",
+      "hint": "The solid is already present at equilibrium.",
+      "answer": "No. At fixed temperature the saturated vapour pressure is set by equilibrium with the solid, as long as both phases are present."
+    }
+  },
+  "unit_ncert_class_11_chemistry_chapter_6_equilibrium_5be83987b9": {
+    "new_to_it": {
+      "page_id": "chem11-ch06-u02-p02",
+      "question": "In Kc for A ⇌ 2B, what power is applied to [B]?",
+      "hint": "Use the written stoichiometric coefficient.",
+      "answer": "[B] is squared."
+    },
+    "know_the_basics": {
+      "page_id": "chem11-ch06-u02-p05",
+      "question": "At fixed temperature, K = 16 for 2A ⇌ 2B. What is K for A ⇌ B?",
+      "hint": "All coefficients have been halved.",
+      "answer": "The new constant is √16 = 4."
+    },
+    "mostly_confident": {
+      "page_id": "chem11-ch06-u02-p09",
+      "question": "Why do Kp and Kc have the same numerical value for H₂(g) + I₂(g) ⇌ 2HI(g) in the conventional ideal-gas expressions?",
+      "hint": "Evaluate the power of RT in the conversion.",
+      "answer": "The gas coefficients total two on both sides. Δn₍g₎ = 0, so the RT conversion factor is one."
+    }
+  },
+  "unit_ncert_class_11_chemistry_chapter_6_equilibrium_01e9504d65": {
+    "new_to_it": {
+      "page_id": "chem11-ch06-u03-p05",
+      "question": "Which species belongs in Kp for NH₄Cl(s) ⇌ NH₃(g) + HCl(g): the salt, the gases, or all three?",
+      "hint": "Pure solids have unit activity.",
+      "answer": "Only the gases appear explicitly as p(NH₃) and p(HCl) relative to the standard pressure."
+    },
+    "know_the_basics": {
+      "page_id": "chem11-ch06-u03-p07",
+      "question": "An equilibrium has K = 0.50. The current mixture gives Q = 2.0. Which direction restores equilibrium?",
+      "hint": "A larger Q means too much product relative to the equilibrium ratio.",
+      "answer": "The reverse direction initially dominates. It consumes products and decreases Q toward K."
+    },
+    "mostly_confident": {
+      "page_id": "chem11-ch06-u03-p09",
+      "question": "In an equilibrium calculation, why is a root giving negative [A] rejected even if it solves the polynomial?",
+      "hint": "A concentration represents a physical amount per volume.",
+      "answer": "Negative concentration is impossible. Only roots satisfying the initial amounts and nonnegative equilibrium concentrations apply."
+    }
+  },
+  "unit_ncert_class_11_chemistry_chapter_6_equilibrium_bcb5423f24": {
+    "new_to_it": {
+      "page_id": "chem11-ch06-u04-p03",
+      "question": "If K is less than one, what sign has ΔG°?",
+      "hint": "Use the sign of ln K.",
+      "answer": "ln K is negative, so −RT ln K is positive."
+    },
+    "know_the_basics": {
+      "page_id": "chem11-ch06-u04-p05",
+      "question": "At constant temperature, how does removing a product affect Q and K?",
+      "hint": "Only Q responds immediately to composition.",
+      "answer": "Q decreases while K stays the same. The system shifts to make more product when Q < K."
+    },
+    "mostly_confident": {
+      "page_id": "chem11-ch06-u04-p07",
+      "question": "At fixed volume and temperature, why need adding an inert gas not shift an ideal reacting gas mixture even if total pressure rises?",
+      "hint": "Write each reactive partial pressure as nRT/V.",
+      "answer": "The reacting mole amounts, temperature and volume do not change at addition, so their partial pressures and Q stay the same. Total pressure alone is insufficient."
+    }
+  },
+  "unit_ncert_class_11_chemistry_chapter_6_equilibrium_b41a0af67a": {
+    "new_to_it": {
+      "page_id": "chem11-ch06-u05-p05",
+      "question": "Which ion does an Arrhenius base increase in water?",
+      "hint": "Consider an aqueous hydroxide such as NaOH.",
+      "answer": "It increases OH⁻ concentration."
+    },
+    "know_the_basics": {
+      "page_id": "chem11-ch06-u05-p07",
+      "question": "What is the conjugate acid of CO₃²⁻?",
+      "hint": "A conjugate acid has one additional proton.",
+      "answer": "HCO₃⁻."
+    },
+    "mostly_confident": {
+      "page_id": "chem11-ch06-u05-p09",
+      "question": "In H₂PO₄⁻ + H₂O ⇌ HPO₄²⁻ + H₃O⁺, which reactant is the acid? Would having a negative charge prevent that role?",
+      "hint": "Track the proton to H₃O⁺.",
+      "answer": "H₂PO₄⁻ donates H⁺ and acts as the acid. A species can donate a proton even when it starts negatively charged."
+    }
+  },
+  "unit_ncert_class_11_chemistry_chapter_6_equilibrium_3ce2e05aac": {
+    "new_to_it": {
+      "page_id": "chem11-ch06-u06-p03",
+      "question": "Can a strong acid be present in a dilute solution?",
+      "hint": "Distinguish extent of ionisation from amount per litre.",
+      "answer": "Yes. Strong refers to nearly complete ionisation, while dilute refers to low concentration."
+    },
+    "know_the_basics": {
+      "page_id": "chem11-ch06-u06-p07",
+      "question": "At 25 °C, [H₃O⁺] = 1.0 × 10⁻⁵ M. What is [OH⁻] in the dilute approximation?",
+      "hint": "Use the water ion product of 1.0 × 10⁻¹⁴.",
+      "answer": "[OH⁻] = 1.0 × 10⁻⁹ M."
+    },
+    "mostly_confident": {
+      "page_id": "chem11-ch06-u06-p10",
+      "question": "A sample of pure water at a higher temperature has pH 6.5. Why would classifying it as acidic from that value alone be wrong?",
+      "hint": "Neutrality compares hydronium and hydroxide at the actual temperature.",
+      "answer": "In pure water the two ion concentrations are equal. If the water ion product changes with temperature, its neutral pH changes as well."
+    }
+  },
+  "unit_ncert_class_11_chemistry_chapter_6_equilibrium_029c7f7606": {
+    "new_to_it": {
+      "page_id": "chem11-ch06-u07-p03",
+      "question": "Which ion remains after a weak monoprotic acid HA donates H⁺?",
+      "hint": "Subtract a positively charged proton.",
+      "answer": "The conjugate base A⁻ remains."
+    },
+    "know_the_basics": {
+      "page_id": "chem11-ch06-u07-p05",
+      "question": "A weak-acid calculation gives x = 0.0010 M in a 0.100 M solution. Is replacing c − x with c reasonable?",
+      "hint": "Compare the amount ionised with the initial concentration.",
+      "answer": "Yes for this estimate. Only 1% is ionised, so c − x is close to c."
+    },
+    "mostly_confident": {
+      "page_id": "chem11-ch06-u07-p09",
+      "question": "Why is the square-root approximation poor if it predicts that 40% of an acid has ionised?",
+      "hint": "Check the size of x relative to c.",
+      "answer": "A 40% loss makes c − x substantially smaller than c. Solve the complete equilibrium expression rather than dropping x."
+    }
+  },
+  "unit_ncert_class_11_chemistry_chapter_6_equilibrium_78a4940e9f": {
+    "new_to_it": {
+      "page_id": "chem11-ch06-u08-p03",
+      "question": "Which ion is common when sodium acetate is added to aqueous acetic acid?",
+      "hint": "Identify the conjugate base of acetic acid.",
+      "answer": "Acetate, CH₃COO⁻."
+    },
+    "know_the_basics": {
+      "page_id": "chem11-ch06-u08-p05",
+      "question": "How does pH change when a buffer’s [acetate]/[acetic acid] ratio rises from 1 to 10?",
+      "hint": "Use the logarithm of the conjugate-base-to-acid ratio.",
+      "answer": "At the same pKₐ, pH increases by one unit."
+    },
+    "mostly_confident": {
+      "page_id": "chem11-ch06-u08-p09",
+      "question": "Why does sodium acetate solution become basic even though its formula contains no OH⁻?",
+      "hint": "Think about the reaction of acetate with water.",
+      "answer": "Acetate accepts a proton from water and produces acetic acid and OH⁻. The acid–base behaviour depends on hydrolysis, not just the written formula."
+    }
+  },
+  "unit_ncert_class_11_chemistry_chapter_6_equilibrium_b5d42bc694": {
+    "new_to_it": {
+      "page_id": "chem11-ch06-u09-p02",
+      "question": "When one formula unit of PbI₂ dissolves, how many iodide ions does it provide?",
+      "hint": "Read the subscript following I.",
+      "answer": "Two I⁻ ions."
+    },
+    "know_the_basics": {
+      "page_id": "chem11-ch06-u09-p04",
+      "question": "If the molar solubility of CaF₂ in pure water is s, what is Ksp in terms of s?",
+      "hint": "Each dissolved formula unit produces one Ca²⁺ and two F⁻.",
+      "answer": "Ksp = [Ca²⁺][F⁻]² = s(2s)² = 4s³ in the dilute concentration approximation."
+    },
+    "mostly_confident": {
+      "page_id": "chem11-ch06-u09-p07",
+      "question": "After mixing, Qsp is below Ksp. Should adding separate starting-stock concentrations change that prediction?",
+      "hint": "Which concentrations exist in the mixed solution?",
+      "answer": "No. Compare Ksp with the quotient from mixed ion concentrations. If Qsp < Ksp, precipitation is not predicted."
+    }
+  },
+  "unit_ncert_class_11_chemistry_chapter_6_equilibrium_43cf13c488": {
+    "new_to_it": {
+      "page_id": "chem11-ch06-u10-p05",
+      "question": "How does the pH of dilute HCl change when water is added?",
+      "hint": "The H₃O⁺ amount per litre decreases.",
+      "answer": "The pH rises, moving toward neutral as dilution increases."
+    },
+    "know_the_basics": {
+      "page_id": "chem11-ch06-u10-p07",
+      "question": "A buffer contains HA and A⁻. Which component consumes a small amount of added strong acid?",
+      "hint": "Added acid supplies H⁺; look for the proton acceptor.",
+      "answer": "A⁻ accepts H⁺ and forms HA."
+    },
+    "mostly_confident": {
+      "page_id": "chem11-ch06-u10-p09",
+      "question": "A trial mixture gives Qsp of 8 × 10⁻¹¹ and Ksp of 2 × 10⁻¹⁰. Does seeding with solid make continued precipitation favourable?",
+      "hint": "Compare the ion quotient with the saturation threshold.",
+      "answer": "No. The mixture is undersaturated. Any added solid can dissolve until saturation is approached."
+    }
+  },
+  "unit_ncert_class_11_chemistry_chapter_7_redox_reactions_5e91d09a63": {
+    "new_to_it": {
+      "page_id": "chem11-ch07-u01-p03",
+      "question": "In Cu²⁺ + 2e⁻ → Cu, does the copper ion gain or lose electrons?",
+      "hint": "Read the side containing the electrons.",
+      "answer": "It gains two electrons and is reduced."
+    },
+    "know_the_basics": {
+      "page_id": "chem11-ch07-u01-p04",
+      "question": "Why does the complete ionic equation omit the electrons written in the zinc and copper half-reactions?",
+      "hint": "The released and accepted counts agree.",
+      "answer": "Two electrons released by zinc are exactly taken up by copper ions. They cancel when the balanced halves are added."
+    },
+    "mostly_confident": {
+      "page_id": "chem11-ch07-u01-p06",
+      "question": "How does the silver displacement by copper distinguish Ag⁺ from Ag as an oxidising species?",
+      "hint": "Write the direction of electron transfer.",
+      "answer": "Ag⁺ accepts an electron from Cu and is reduced to Ag. Metallic Ag is the reduction product, so it is not the electron acceptor in that reaction."
+    }
+  },
+  "unit_ncert_class_11_chemistry_chapter_7_redox_reactions_96eba327ff": {
+    "new_to_it": {
+      "page_id": "chem11-ch07-u02-p01",
+      "question": "What does the II in iron(II) name in Stock notation?",
+      "hint": "It describes the metal’s oxidation state.",
+      "answer": "It means iron is in the +2 oxidation state."
+    },
+    "know_the_basics": {
+      "page_id": "chem11-ch07-u02-p03",
+      "question": "What changes in K and Cl when potassium metal reacts with Cl₂ to form KCl?",
+      "hint": "Start with oxidation number zero in each element.",
+      "answer": "K changes from 0 to +1 and is oxidised. Cl changes from 0 to −1 and is reduced."
+    },
+    "mostly_confident": {
+      "page_id": "chem11-ch07-u02-p07",
+      "question": "Why does disproportionation require the same starting oxidation state to change in both directions?",
+      "hint": "Track one element into both products.",
+      "answer": "Atoms of that element are oxidised to a higher state and reduced to a lower one. Two different changes alone do not establish disproportionation."
+    }
+  },
+  "unit_ncert_class_11_chemistry_chapter_7_redox_reactions_f6f12e63b0": {
+    "new_to_it": {
+      "page_id": "chem11-ch07-u03-p03",
+      "question": "Which gas forms when Zn displaces H⁺ in dilute non-oxidising acid?",
+      "hint": "Write the hydrogen reduction product.",
+      "answer": "Molecular hydrogen, H₂."
+    },
+    "know_the_basics": {
+      "page_id": "chem11-ch07-u03-p04",
+      "question": "Would iodine displace bromide from solution under the ordinary halogen order Cl₂ > Br₂ > I₂?",
+      "hint": "The halogen would have to accept electrons from bromide.",
+      "answer": "No. I₂ is the weaker oxidant in that comparison. Br₂ can oxidise iodide instead."
+    },
+    "mostly_confident": {
+      "page_id": "chem11-ch07-u03-p09",
+      "question": "Why is an intermediate oxidation number alone insufficient to predict disproportionation?",
+      "hint": "Both accessible states and reaction conditions matter.",
+      "answer": "Possible higher and lower states are a starting point. Actual disproportionation also depends on the stability of products and the reaction conditions."
+    }
+  },
+  "unit_ncert_class_11_chemistry_chapter_7_redox_reactions_7311025523": {
+    "new_to_it": {
+      "page_id": "chem11-ch07-u04-p05",
+      "question": "When oxygen atoms are unbalanced in an acidic half-reaction, what species supplies or removes O in the usual balancing procedure?",
+      "hint": "Use an O source that fits aqueous acidic conditions.",
+      "answer": "Use H₂O. Balance H afterward with H⁺ and charge with electrons."
+    },
+    "know_the_basics": {
+      "page_id": "chem11-ch07-u04-p03",
+      "question": "For one sulfur atom changing from +4 to +6, how many electrons are lost?",
+      "hint": "Take the increase in oxidation number.",
+      "answer": "Two electrons are lost per sulfur atom."
+    },
+    "mostly_confident": {
+      "page_id": "chem11-ch07-u04-p09",
+      "question": "Why should a final ionic equation for a basic medium normally be checked for remaining H⁺?",
+      "hint": "Think about neutralisation during conversion to base.",
+      "answer": "Add OH⁻ to both sides to neutralise H⁺, form H₂O and cancel it where possible. A finished basic-medium equation should reflect the stated medium and conserve charge."
+    }
+  },
+  "unit_ncert_class_11_chemistry_chapter_7_redox_reactions_412d2a7d8e": {
+    "new_to_it": {
+      "page_id": "chem11-ch07-u05-p02",
+      "question": "Which reagent can mark its own endpoint in a typical acidic permanganate titration?",
+      "hint": "Look for the strongly coloured oxidant.",
+      "answer": "Permanganate. The first persistent faint pink colour signals a slight excess of MnO₄⁻."
+    },
+    "know_the_basics": {
+      "page_id": "chem11-ch07-u05-p07",
+      "question": "Do electrons cross the salt bridge in a standard zinc–copper cell?",
+      "hint": "Distinguish the external wire and the electrolyte connection.",
+      "answer": "Electrons travel in the wire. Ions move through the bridge to maintain charge balance in the half-cells."
+    },
+    "mostly_confident": {
+      "page_id": "chem11-ch07-u05-p09",
+      "question": "Does a negative standard reduction potential show that the reduced member of a couple is hard to oxidise?",
+      "hint": "The table tabulates the reduction direction.",
+      "answer": "No. Relative to a more positive comparison couple, the reduced member of a more negative couple tends to be the stronger reducing agent."
+    }
+  },
+  "unit_ncert_class_11_chemistry_chapter_7_redox_reactions_16a9ee8e98": {
+    "new_to_it": {
+      "page_id": "chem11-ch07-u06-p02",
+      "question": "Find oxygen’s oxidation number in ordinary calcium peroxide, CaO₂.",
+      "hint": "Balance the usual +2 calcium state across its two oxygen atoms.",
+      "answer": "Each oxygen is −1 in the peroxide."
+    },
+    "know_the_basics": {
+      "page_id": "chem11-ch07-u06-p03",
+      "question": "Why must two Mn³⁺ ions appear in the simplest disproportionation giving Mn²⁺ and MnO₂?",
+      "hint": "One Mn atom follows each of the two changes.",
+      "answer": "One Mn³⁺ gains one electron and another loses one. A single Mn atom cannot account for both product Mn atoms."
+    },
+    "mostly_confident": {
+      "page_id": "chem11-ch07-u06-p07",
+      "question": "In a zinc–silver galvanic cell, is Ag⁺ oxidised because the silver electrode gains mass?",
+      "hint": "Separate the electrode’s mass change from the ion’s electron change.",
+      "answer": "No. Ag⁺ gains an electron and deposits as Ag(s), so the silver electrode gains mass by reduction."
+    }
+  },
+  "unit_ncert_class_11_chemistry_chapter_8_organic_chemistry_some_basic_principles_and_techniques_51580ba567": {
+    "new_to_it": {
+      "page_id": "teacher-ch8-unit1-page04",
+      "question": "How many conventional covalent bond lines can a neutral methane carbon make?",
+      "hint": "Count the bonds to the four hydrogen atoms.",
+      "answer": "Carbon makes four single bonds in methane."
+    },
+    "know_the_basics": {
+      "page_id": "teacher-ch8-unit1-page06",
+      "question": "How many σ and π components join the two carbons of a triple bond?",
+      "hint": "Count the head-on component before the sideways ones.",
+      "answer": "There is one σ and there are two π components."
+    },
+    "mostly_confident": {
+      "page_id": "teacher-ch8-unit1-page07",
+      "question": "Why does a freely rotating C–C single bond give different conformations while a C=C bond usually preserves its stereochemistry?",
+      "hint": "Consider which overlap must be broken by twisting.",
+      "answer": "A single bond preserves σ overlap during rotation. Twisting C=C disrupts the π overlap, creating a much larger rotational barrier."
+    }
+  },
+  "unit_ncert_class_11_chemistry_chapter_8_organic_chemistry_some_basic_principles_and_techniques_4edb490c10": {
+    "new_to_it": {
+      "page_id": "teacher-ch8-unit2-page03",
+      "question": "Which functional group gives a compound the suffix -ol?",
+      "hint": "Look for OH bonded to a carbon skeleton.",
+      "answer": "An alcohol hydroxyl group, OH, gives -ol when it is the principal group."
+    },
+    "know_the_basics": {
+      "page_id": "teacher-ch8-unit2-page05",
+      "question": "Would numbering 2,3 or 3,4 give the preferred locants for two methyl groups on the same chosen parent?",
+      "hint": "Compare the first point at which the numbers differ.",
+      "answer": "Use 2,3 because its first locant is smaller."
+    },
+    "mostly_confident": {
+      "page_id": "teacher-ch8-unit2-page07",
+      "question": "In HOCH₂CH₂CHO, which functional group supplies the suffix and which is a prefix?",
+      "hint": "Compare aldehyde and alcohol in the principal-group order.",
+      "answer": "The aldehyde supplies -al and its carbon is C1. The OH becomes hydroxy at C3, so the name is 3-hydroxypropanal."
+    }
+  },
+  "unit_ncert_class_11_chemistry_chapter_8_organic_chemistry_some_basic_principles_and_techniques_f5450796d4": {
+    "new_to_it": {
+      "page_id": "teacher-ch8-unit3-page04",
+      "question": "What kind of structural isomerism relates a straight chain and a branched chain of the same compound formula and function?",
+      "hint": "The difference is the carbon framework.",
+      "answer": "Chain isomerism."
+    },
+    "know_the_basics": {
+      "page_id": "teacher-ch8-unit3-page05",
+      "question": "Are butan-1-ol and butan-2-ol functional or position isomers?",
+      "hint": "Compare both the group and its position.",
+      "answer": "They are position isomers. Both are alcohols with the OH on a different carbon."
+    },
+    "mostly_confident": {
+      "page_id": "teacher-ch8-unit3-page09",
+      "question": "Why should the stability of (CH₃)₂CH⁺ relative to CH₃CH₂⁺ be discussed as intermediate stability rather than structural isomerism?",
+      "hint": "First compare their molecular formulas.",
+      "answer": "The cations have different carbon and hydrogen counts, so they are not isomers. Alkyl substitution changes stabilisation of the positive intermediate."
+    }
+  },
+  "unit_ncert_class_11_chemistry_chapter_8_organic_chemistry_some_basic_principles_and_techniques_42ad8d2759": {
+    "new_to_it": {
+      "page_id": "teacher-ch8-unit4-page04",
+      "question": "Is OH⁻ an electron-pair donor or acceptor in a nucleophilic step?",
+      "hint": "Oxygen has lone pairs and a negative charge.",
+      "answer": "OH⁻ can donate a lone pair and acts as a nucleophile."
+    },
+    "know_the_basics": {
+      "page_id": "teacher-ch8-unit4-page05",
+      "question": "Does induction need the adjacent atoms to have parallel p orbitals?",
+      "hint": "Identify which bonds transmit the effect.",
+      "answer": "No. The inductive effect is transmitted through σ bonds due to permanent polarisation."
+    },
+    "mostly_confident": {
+      "page_id": "teacher-ch8-unit4-page07",
+      "question": "Why do the two acetate resonance contributors not correspond to two molecules with permanently different C–O distances?",
+      "hint": "The atom positions do not change between contributors.",
+      "answer": "The electron density is delocalised in one species. Its two C–O bonds are equivalent rather than fixed as one single and one double bond."
+    }
+  },
+  "unit_ncert_class_11_chemistry_chapter_8_organic_chemistry_some_basic_principles_and_techniques_235995632e": {
+    "new_to_it": {
+      "page_id": "teacher-ch8-unit5-page03",
+      "question": "What kind of neighbouring bond can participate in hyperconjugation with a carbocation’s empty p orbital?",
+      "hint": "Look at the bonds on the adjacent carbon.",
+      "answer": "A suitably oriented adjacent C–H σ bond can overlap with the empty p orbital."
+    },
+    "know_the_basics": {
+      "page_id": "teacher-ch8-unit5-page07",
+      "question": "Would simple distillation be a sensible first choice to separate a stable volatile solvent from a nonvolatile dissolved dye?",
+      "hint": "Compare the volatility of the two components.",
+      "answer": "Yes. The solvent can vaporise and condense while the dye remains in the flask."
+    },
+    "mostly_confident": {
+      "page_id": "teacher-ch8-unit5-page09",
+      "question": "Why is a lower-pressure distillation useful for an easily decomposed liquid even when the impurity itself barely evaporates?",
+      "hint": "Consider the sample’s boiling point at lower pressure.",
+      "answer": "Lower pressure makes the sample boil at a lower temperature. This reduces thermal decomposition independently of the impurity’s volatility."
+    }
+  },
+  "unit_ncert_class_11_chemistry_chapter_8_organic_chemistry_some_basic_principles_and_techniques_1e06fb051d": {
+    "new_to_it": {
+      "page_id": "teacher-ch8-unit6-page05",
+      "question": "What line is the starting point for measuring both distances in Rf?",
+      "hint": "Measure from where the sample was applied.",
+      "answer": "Both distances are measured from the origin line where the sample was spotted."
+    },
+    "know_the_basics": {
+      "page_id": "teacher-ch8-unit6-page03",
+      "question": "Why must the two liquid phases in a separating-funnel extraction remain distinct?",
+      "hint": "You need to recover the phase enriched in solute.",
+      "answer": "Immiscible phases can be separated after the solute partitions. Miscible liquids would form one phase."
+    },
+    "mostly_confident": {
+      "page_id": "teacher-ch8-unit6-page05",
+      "question": "Why is an Rf measured on one stationary phase and solvent system unsafe for identifying a spot run under different conditions?",
+      "hint": "Retention depends on both phases.",
+      "answer": "The stationary phase and solvent alter partitioning and therefore migration. Compare unknown and standard under matching conditions."
+    }
+  },
+  "unit_ncert_class_11_chemistry_chapter_8_organic_chemistry_some_basic_principles_and_techniques_e1d56abbfe": {
+    "new_to_it": {
+      "page_id": "teacher-ch8-unit7-page03",
+      "question": "How many moles of carbon atoms are present in 0.025 mol of CO₂?",
+      "hint": "Every molecule has one carbon atom.",
+      "answer": "0.025 mol of C atoms."
+    },
+    "know_the_basics": {
+      "page_id": "teacher-ch8-unit7-page09",
+      "question": "If 0.1165 g of BaSO₄ is recovered, how many moles of sulfur does it represent using 233 g mol⁻¹ for BaSO₄?",
+      "hint": "One formula unit contains one sulfur atom.",
+      "answer": "0.1165/233 = 5.00 × 10⁻⁴ mol BaSO₄, so it represents the same number of moles of S."
+    },
+    "mostly_confident": {
+      "page_id": "teacher-ch8-unit7-page05",
+      "question": "Why would using a total pressure measured for nitrogen collected over water overestimate the amount of N₂?",
+      "hint": "Part of the measured pressure comes from water vapour.",
+      "answer": "Subtract water’s vapour pressure before using the gas law for dry nitrogen. Using total pressure would attribute water vapour to N₂."
+    }
+  },
+  "unit_ncert_class_11_chemistry_chapter_8_organic_chemistry_some_basic_principles_and_techniques_f65169a9cd": {
+    "new_to_it": {
+      "page_id": "teacher-ch8-unit8-page07",
+      "question": "How many π components does C≡C contribute?",
+      "hint": "The triple bond contains one σ component.",
+      "answer": "It contributes two π components."
+    },
+    "know_the_basics": {
+      "page_id": "teacher-ch8-unit8-page05",
+      "question": "In an oxygen-estimation calculation, 0.0200 mol of CO is formed entirely from sample oxygen and carbon supplied by the method. How many moles of oxygen atoms were in the sample?",
+      "hint": "Each CO contains exactly one oxygen atom.",
+      "answer": "0.0200 mol of oxygen atoms."
+    },
+    "mostly_confident": {
+      "page_id": "teacher-ch8-unit8-page04",
+      "question": "An organic sample has an unreported halogen. Why is treating all mass left after measuring only carbon and hydrogen as oxygen unsafe?",
+      "hint": "Check what else could account for the missing mass.",
+      "answer": "The difference includes any unmeasured elements, including the halogen. It cannot be assigned wholly to oxygen without accounting for them."
+    }
+  },
+  "unit_ncert_class_11_chemistry_chapter_8_organic_chemistry_some_basic_principles_and_techniques_4c54425608": {
+    "new_to_it": {
+      "page_id": "teacher-ch8-unit9-page05",
+      "question": "Which ion must be present to form AgCl when Ag⁺ is added?",
+      "hint": "The precipitate is an ionic salt.",
+      "answer": "Cl⁻ is required."
+    },
+    "know_the_basics": {
+      "page_id": "teacher-ch8-unit9-page03",
+      "question": "Why is fractionation preferable to simple distillation for two stable liquids that have very similar boiling points?",
+      "hint": "A single evaporation enriches the vapour only slightly.",
+      "answer": "A fractionating column repeats evaporation and condensation, improving enrichment of the more volatile component."
+    },
+    "mostly_confident": {
+      "page_id": "teacher-ch8-unit9-page09",
+      "question": "Why does a withdrawing group often make the acid form easier to deprotonate even if the neutral structure looks similar to another acid?",
+      "hint": "Compare the stability of the conjugate bases.",
+      "answer": "The withdrawing group stabilises the conjugate base’s negative charge by induction. Deprotonation is then more favourable."
+    }
+  },
+  "unit_ncert_class_11_chemistry_chapter_8_organic_chemistry_some_basic_principles_and_techniques_6e37b8a0f0": {
+    "new_to_it": {
+      "page_id": "teacher-ch8-unit10-page05",
+      "question": "When complete combustion forms CO₂, which atom in each CO₂ came from the sample carbon?",
+      "hint": "Use conservation of carbon.",
+      "answer": "The carbon atom in CO₂ represents one carbon atom from the sample."
+    },
+    "know_the_basics": {
+      "page_id": "teacher-ch8-unit10-page07",
+      "question": "What hybridisation does a carbon with two σ directions and two π components have in a simple alkyne?",
+      "hint": "An sp model leaves two unhybridised p orbitals.",
+      "answer": "It is sp hybridised."
+    },
+    "mostly_confident": {
+      "page_id": "teacher-ch8-unit10-page03",
+      "question": "A precipitate forms with Ag⁺ during a halogen test. Why is it important to exclude cyanide or sulfide before identifying it as a silver halide?",
+      "hint": "Ag⁺ can make insoluble salts with more than one anion.",
+      "answer": "Cyanide and sulfide can produce their own silver precipitates. Without excluding them, the precipitate is not specific evidence for a halide."
+    }
+  },
+  "unit_ncert_class_11_chemistry_chapter_9_hydrocarbons_269ed2ce74": {
+    "new_to_it": {
+      "page_id": "teacher-ch9-unit1-page06",
+      "question": "What distinguishes a saturated acyclic carbon skeleton from an alkene skeleton?",
+      "hint": "Check the carbon–carbon bond multiplicities.",
+      "answer": "A saturated acyclic alkane has only C–C single bonds. An alkene has at least one C=C."
+    },
+    "know_the_basics": {
+      "page_id": "teacher-ch9-unit1-page07",
+      "question": "Why do n-pentane and 2,2-dimethylpropane have the same molecular formula?",
+      "hint": "Both are acyclic saturated hydrocarbons with five carbons.",
+      "answer": "The alkane formula at n = 5 gives C₅H₁₂ for both. Their carbon skeletons differ."
+    },
+    "mostly_confident": {
+      "page_id": "teacher-ch9-unit1-page09",
+      "question": "Why is C₅H₁₀ alone insufficient evidence for a double bond?",
+      "hint": "Closing a ring also reduces H by two compared with an acyclic alkane.",
+      "answer": "The formula can represent a monoalkene or a saturated ring such as cyclopentane. It does not establish connectivity."
+    }
+  },
+  "unit_ncert_class_11_chemistry_chapter_9_hydrocarbons_78624c8196": {
+    "new_to_it": {
+      "page_id": "teacher-ch9-unit2-page03",
+      "question": "Does complete addition of H₂ across a C=C bond change the number of carbons?",
+      "hint": "Only the atoms added by H₂ enter.",
+      "answer": "No. The carbon skeleton is unchanged while the double bond becomes single."
+    },
+    "know_the_basics": {
+      "page_id": "teacher-ch9-unit2-page06",
+      "question": "How many carbon atoms would the alkane from decarboxylating a four-carbon carboxylate have?",
+      "hint": "Distinguish the carboxylate carbon from its attached chain.",
+      "answer": "Three. The carboxylate carbon is lost from the alkane skeleton."
+    },
+    "mostly_confident": {
+      "page_id": "teacher-ch9-unit2-page08",
+      "question": "Why does using one type of alkyl halide give fewer coupling products than using two types in the Wurtz reaction?",
+      "hint": "Count possible pairings of alkyl groups.",
+      "answer": "One type couples only with itself. Two types can each self-couple and can cross-couple, giving more than one possible product."
+    }
+  },
+  "unit_ncert_class_11_chemistry_chapter_9_hydrocarbons_5d388f4543": {
+    "new_to_it": {
+      "page_id": "teacher-ch9-unit3-page03",
+      "question": "Does stronger branching generally raise or lower the boiling point within a series of alkane isomers?",
+      "hint": "Compare effective contact area between molecules.",
+      "answer": "It generally lowers the boiling point by reducing effective intermolecular contact and dispersion attractions."
+    },
+    "know_the_basics": {
+      "page_id": "teacher-ch9-unit3-page08",
+      "question": "What coefficient of O₂ balances C₂H₆ + O₂ → 2CO₂ + 3H₂O?",
+      "hint": "Count oxygen atoms on the right.",
+      "answer": "The products contain seven oxygen atoms, so the coefficient is 7/2. Doubling all coefficients gives integers."
+    },
+    "mostly_confident": {
+      "page_id": "teacher-ch9-unit3-page06",
+      "question": "Why is CH₃· + CH₃· → C₂H₆ classified as termination rather than propagation?",
+      "hint": "Count radicals on each side.",
+      "answer": "Two radicals are consumed and none is produced. The step removes chain carriers."
+    }
+  },
+  "unit_ncert_class_11_chemistry_chapter_9_hydrocarbons_7a6bc9b36c": {
+    "new_to_it": {
+      "page_id": "teacher-ch9-unit4-page07",
+      "question": "In a Newman view of eclipsed ethane, how are the front and back C–H bonds aligned?",
+      "hint": "Look along the C–C axis.",
+      "answer": "Each front bond lines up with a back bond in the projection."
+    },
+    "know_the_basics": {
+      "page_id": "teacher-ch9-unit4-page04",
+      "question": "Why is a balanced cracking equation insufficient to predict every product in practice?",
+      "hint": "Balance constrains atoms, not all reaction pathways.",
+      "answer": "Many sets of smaller alkanes and alkenes can conserve the same atom totals. Conditions influence which pathways and products occur."
+    },
+    "mostly_confident": {
+      "page_id": "teacher-ch9-unit4-page08",
+      "question": "A student tries to get trans-but-2-ene by the same small rotation that changes staggered ethane to an eclipsed view. Why does this argument fail?",
+      "hint": "Compare how rotation affects a σ bond and a π bond.",
+      "answer": "Ethane’s conformation changes while preserving σ overlap. Interchanging the configurations of but-2-ene requires disrupting its π overlap, which has a much larger energy cost."
+    }
+  },
+  "unit_ncert_class_11_chemistry_chapter_9_hydrocarbons_89ff9c631c": {
+    "new_to_it": {
+      "page_id": "teacher-ch9-unit5-page02",
+      "question": "Which chain must supply the parent name of an alkene?",
+      "hint": "The parent must include the double bond.",
+      "answer": "Choose the appropriate longest chain containing C=C and number it to assign the double bond the proper locant."
+    },
+    "know_the_basics": {
+      "page_id": "teacher-ch9-unit5-page03",
+      "question": "Does but-1-ene show E/Z isomerism?",
+      "hint": "Check whether both C=C carbons each have two different substituents.",
+      "answer": "No. One double-bond carbon has two H atoms, so the two distinct arrangements cannot be defined."
+    },
+    "mostly_confident": {
+      "page_id": "teacher-ch9-unit5-page09",
+      "question": "Why does the more stable carbocation affect the major product of an unsymmetrical ionic HX addition?",
+      "hint": "The regioselectivity is set during protonation.",
+      "answer": "Protonation favouring the more stable carbocation creates the main reactive intermediate. Halide attack then forms the product at that carbon."
+    }
+  },
+  "unit_ncert_class_11_chemistry_chapter_9_hydrocarbons_70303b4a86": {
+    "new_to_it": {
+      "page_id": "teacher-ch9-unit6-page03",
+      "question": "Which hydrogen halide shows the usual peroxide effect in this chapter?",
+      "hint": "The competing radical chain must be favourable in both propagation steps.",
+      "answer": "HBr shows the usual peroxide effect."
+    },
+    "know_the_basics": {
+      "page_id": "teacher-ch9-unit6-page07",
+      "question": "What carbonyl product does each carbon of CH₂=CH₂ yield during reductive ozonolysis?",
+      "hint": "Both alkene carbons carry two H atoms.",
+      "answer": "Each group becomes HCHO. One ethene yields two methanal molecules in the ideal cleavage."
+    },
+    "mostly_confident": {
+      "page_id": "teacher-ch9-unit6-page08",
+      "question": "Ozonolysis yields only ethanal from an acyclic monoalkene. Reconstruct the carbon skeleton and explain the symmetry.",
+      "hint": "Join the carbonyl carbons by a double bond.",
+      "answer": "Two CH₃CH= fragments join as CH₃CH=CHCH₃, but-2-ene. Both alkene carbons have identical substituent sets, giving identical fragments."
+    }
+  },
+  "unit_ncert_class_11_chemistry_chapter_9_hydrocarbons_d69d90b2ac": {
+    "new_to_it": {
+      "page_id": "teacher-ch9-unit7-page02",
+      "question": "Which carbon in but-1-yne carries the terminal alkyne H?",
+      "hint": "The triple bond begins at carbon 1.",
+      "answer": "Carbon 1 is bonded to H."
+    },
+    "know_the_basics": {
+      "page_id": "teacher-ch9-unit7-page07",
+      "question": "Why does a terminal alkyne proton behave differently from an ordinary alkane proton?",
+      "hint": "Compare the hybridisation of the carbon holding the negative charge after removal.",
+      "answer": "The charge of an alkynide sits on an sp carbon with relatively high s character. This stabilises it compared with an sp³ alkyl anion."
+    },
+    "mostly_confident": {
+      "page_id": "teacher-ch9-unit7-page09",
+      "question": "Does complete hydrogenation to n-butane distinguish but-1-yne from but-2-yne by itself?",
+      "hint": "Both starting compounds have the same carbon skeleton.",
+      "answer": "No. Both become n-butane. A result sensitive to the terminal hydrogen is needed to tell them apart."
+    }
+  },
+  "unit_ncert_class_11_chemistry_chapter_9_hydrocarbons_01a8f9ca57": {
+    "new_to_it": {
+      "page_id": "teacher-ch9-unit8-page03",
+      "question": "How many Br₂ equivalents can be added across one alkyne triple bond in complete halogen addition?",
+      "hint": "A triple bond has two π components.",
+      "answer": "Two equivalents of Br₂ can add, giving four bromine atoms on the two original triple-bond carbons."
+    },
+    "know_the_basics": {
+      "page_id": "teacher-ch9-unit8-page05",
+      "question": "Which functional group is present in ethanal formed from ethyne hydration?",
+      "hint": "Read CH₃CHO.",
+      "answer": "It contains an aldehyde group, CHO, after enol tautomerisation."
+    },
+    "mostly_confident": {
+      "page_id": "teacher-ch9-unit8-page07",
+      "question": "Does forming benzene from ethyne amount to making one long polyethyne chain and cutting it every three units?",
+      "hint": "Compare the molecular connectivity of the two products.",
+      "answer": "No. The textbook cyclotrimerisation joins three ethyne units into a six-membered aromatic ring. Linear polymerisation builds a chain with repeating unsaturated units."
+    }
+  },
+  "unit_ncert_class_11_chemistry_chapter_9_hydrocarbons_867b774968": {
+    "new_to_it": {
+      "page_id": "teacher-ch9-unit9-page03",
+      "question": "What π-electron count makes benzene fit the 4n + 2 rule?",
+      "hint": "Use n = 1 and check that the ring is conjugated.",
+      "answer": "Benzene has six π electrons in its cyclic conjugated system, satisfying 4(1) + 2."
+    },
+    "know_the_basics": {
+      "page_id": "teacher-ch9-unit9-page05",
+      "question": "What happens to aromaticity during the electrophilic substitution intermediate and after proton loss?",
+      "hint": "Track restoration of the conjugated ring.",
+      "answer": "The σ complex temporarily loses aromaticity. Proton loss regenerates the delocalised aromatic ring."
+    },
+    "mostly_confident": {
+      "page_id": "teacher-ch9-unit9-page08",
+      "question": "Why is the nitro group typically meta-directing during a second electrophilic substitution?",
+      "hint": "Compare resonance destabilisation of the intermediate positional alternatives.",
+      "answer": "The electron-withdrawing group especially destabilises key ortho and para σ-complex contributors near the substituted carbon. Meta substitution avoids that strongest penalty."
+    }
+  }
+}

@@ -152,6 +152,33 @@ def worked_practice(unit_id):
     return entry
 
 
+@lru_cache(maxsize=1)
+def _formative_check_index():
+    path = ROOT / "data/notes/teacher_chemistry/reading_checks.json"
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+@lru_cache(maxsize=256)
+def formative_checks(unit_id):
+    """Validate separately authored, ungraded teaching checks and their anchors."""
+    from services.adaptive_content_compiler import PROFICIENCIES
+
+    checks = _formative_check_index().get(unit_id, {})
+    if not checks:
+        return checks
+    page_ids = {page["id"] for page in _load_lesson(unit_id)["pages"]}
+    if set(checks) != set(PROFICIENCIES):
+        raise ValueError(f"Reading checks need all three modes for {unit_id}")
+    for item in checks.values():
+        if (item["page_id"] not in page_ids
+                or not all(isinstance(item[key], str) and item[key].strip() and "\ufffd" not in item[key]
+                           for key in ("question", "answer", "hint"))):
+            raise ValueError(f"Reading check has an invalid source anchor or explanation for {unit_id}")
+    if len({item["question"].strip().casefold() for item in checks.values()}) != len(PROFICIENCIES):
+        raise ValueError(f"Reading checks must differ by proficiency for {unit_id}")
+    return checks
+
+
 def validate_lesson(lesson, unit):
     if lesson.get("unit_id") != unit["id"]:
         raise ValueError("Teaching lesson does not match its Planning unit")
