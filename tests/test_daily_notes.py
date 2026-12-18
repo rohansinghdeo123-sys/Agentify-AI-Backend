@@ -273,7 +273,10 @@ def test_planning_default_redox_pages_replan_resume_and_open_exact_passage(works
     assert len(taught) > len(short["daily"]["tasks"][0]["pages"]) > 0
     assert task["teaching_mode"] == "new_to_it" and long["proficiency"] == "mostly_confident"
     assert task["content_version"] != long["content_version"]
-    assert taught[0]["objective"] and taught[0]["blocks"][0]["kind"] == "prerequisite"
+    assert taught[0]["objective"] and taught[0]["title"] == "Redox reactions"
+    assert [block["kind"] for block in taught[0]["blocks"]] == [
+        "definition", "explanation", "terms", "prerequisite", "example",
+    ]
     assert any(page.get("flow") for page in taught)
     assert any(len(block.get("worked_steps", [])) >= 4 for page in taught for block in page["blocks"])
 

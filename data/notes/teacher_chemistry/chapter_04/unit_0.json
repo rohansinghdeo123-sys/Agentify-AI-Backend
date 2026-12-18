@@ -3,17 +3,22 @@
   "title": "Lewis Bonding, Electron Pairs and the Octet Rule",
   "pages": [
     {
-      "title": "Why do atoms stay together?",
+      "title": "Chemical bonding",
       "blocks": [
         {
-          "kind": "explanation",
-          "text": "Hydrogen and oxygen combine into water with properties unlike either element. A chemical bond is an interaction that holds atoms or ions together in a stable chemical species.",
-          "level": "essential"
+          "kind": "definition",
+          "level": "essential",
+          "text": "A chemical bond is an attractive interaction that holds atoms or ions together in a molecule or crystal."
         },
         {
           "kind": "explanation",
-          "text": "The key physical question is energy: the bonded arrangement must be favourable compared with the separated pieces. Lewis ideas track valence electrons to explain many common bonding patterns.",
-          "level": "essential"
+          "level": "foundation",
+          "text": "At a suitable distance the bonded particles have less energy together than when separated. Energy must be supplied to pull them apart again."
+        },
+        {
+          "kind": "example",
+          "level": "essential",
+          "text": "Bring two hydrogen atoms close enough to share a pair of electrons. Both nuclei attract the shared electrons. At the stable separation the energy is lower, and a hydrogen molecule, H₂, is formed."
         }
       ],
       "page_number": 1,
@@ -21,7 +26,8 @@
       "source_section_ids": [
         "unit_ncert_class_11_chemistry_chapter_4_chemical_bonding_and_molecular_structure_12ba3b879a"
       ],
-      "transition": "Track the outer electrons before proposing a bonding arrangement."
+      "transition": "Now follow the outer electrons to see how a bond can form.",
+      "objective": "Explain what a chemical bond is and why atoms form bonds."
     },
     {
       "title": "Draw the electrons that participate",

@@ -4,23 +4,29 @@
     {
       "page_number": 1,
       "id": "teacher-ch9-unit4-page01",
-      "title": "One carbon skeleton can follow several routes",
+      "title": "Oxidation of alkanes",
       "source_section_ids": [
         "unit_ncert_class_11_chemistry_chapter_9_hydrocarbons_7a6bc9b36c"
       ],
       "blocks": [
         {
-          "kind": "example",
-          "text": "A hydrocarbon can burn completely, be oxidised selectively, rearrange its skeleton or break into smaller fragments under different conditions. The starting formula alone does not identify the product. We must know the transformation and the conditions that favour it.",
-          "level": "essential"
+          "kind": "definition",
+          "level": "essential",
+          "text": "Oxidation of an alkane increases the oxidation state of carbon. Complete combustion in excess oxygen forms carbon dioxide and water."
         },
         {
           "kind": "explanation",
-          "text": "After comparing these alkane reactions, we examine rotation about a single bond and then the structural change introduced by C=C. This connects chemical change, conformational change and the beginning of alkene chemistry without treating them as the same process.",
-          "level": "essential"
+          "level": "foundation",
+          "text": "In complete combustion the carbon ends up in CO₂. Under suitable controlled conditions oxidation can stop earlier and leave carbon in an organic product."
+        },
+        {
+          "kind": "example",
+          "level": "essential",
+          "text": "Burn methane completely in oxygen. Its carbon forms carbon dioxide and its hydrogen forms water. In controlled oxidation, suitable conditions can instead yield an oxygen-containing compound such as methanol."
         }
       ],
-      "transition": "Controlled oxidation shows why conditions belong with the product prediction."
+      "transition": "Controlled oxidation shows why conditions belong with the product prediction.",
+      "objective": "Distinguish complete combustion from controlled oxidation."
     },
     {
       "page_number": 2,

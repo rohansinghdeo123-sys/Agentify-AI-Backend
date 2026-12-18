@@ -13,8 +13,9 @@ import re
 from copy import deepcopy
 from typing import Any
 
-COMPILER_VERSION = "adaptive_content_v8"
-CHEMISTRY_COMPILER_VERSION = "adaptive_content_v9"
+from services.notes_opening import context_first, definition_sentence
+
+COMPILER_VERSION = "adaptive_content_v10"
 PROFICIENCIES = ("new_to_it", "know_the_basics", "mostly_confident")
 SOURCE_LABELS = {"NCERT": "NCERT"}
 PROFICIENCY_LABELS = {
@@ -55,7 +56,7 @@ def _ordered(values):
 def _sentences(text):
     # A sentence boundary needs whitespace and a following word. Decimal
     # points, scientific powers, symbols and equation lines remain intact.
-    return [part.strip() for part in re.split(r"(?<=[.!?])\s+(?=[A-Z][a-z]|[A-Z][A-Z][a-z]|[A-Z][a-z]?[₀₁₂₃₄₅₆₇₈₉0-9]|[A-Z][A-Z][₀₁₂₃₄₅₆₇₈₉0-9])", text) if part.strip()]
+    return [part.strip() for part in re.split(r"(?<=[.!?])\s+(?=A\s+[a-z]|[A-Z][a-z]|[A-Z][A-Z][a-z]|[A-Z][a-z]?[₀₁₂₃₄₅₆₇₈₉0-9]|[A-Z][A-Z][₀₁₂₃₄₅₆₇₈₉0-9])", text) if part.strip()]
 
 
 def _critical_sentence(text):
@@ -114,7 +115,7 @@ def _source_blocks(section):
             return result
     paragraphs = [p.strip() for p in re.split(r"\n\s*\n", text) if p.strip()]
     result = []
-    for index, paragraph in enumerate(paragraphs):
+    for paragraph in paragraphs:
         sentences = _sentences(paragraph)
         # A PDF paragraph is a container, not a teaching role. In particular,
         # do not label the definition, explanation AND examples as one giant
@@ -127,15 +128,17 @@ def _source_blocks(section):
             if pending:
                 result.append({"kind":"explanation", "text":" ".join(pending), "level":"essential"})
                 pending.clear()
-        for sentence_index, sentence in enumerate(sentences):
+        for sentence in sentences:
             if re.search(r"\b(?:misconception|do not confuse|common mistake)\b", sentence, re.I):
                 kind = "misconception"
             elif re.search(r"[=→⇌]|\b(?:SI unit|units? (?:is|are)|must|only|unless|except|provided)\b", sentence, re.I):
                 kind = "formula" if re.search(r"[=→⇌]",sentence) else "conditions"
             elif re.search(r"\b(?:example|for instance|e\.g\.)", sentence, re.I):
                 kind = "example"
-            elif index == 0 and sentence_index == 0:
+            elif definition_sentence(sentence):
                 kind = "law" if teaching_type == "law" else "definition"
+            elif context_first(sentence):
+                kind = "example"
             else:
                 pending.append(sentence)
                 continue
@@ -143,6 +146,80 @@ def _source_blocks(section):
             result.append({"kind":kind, "text":sentence, "level":"essential"})
         flush()
     return result
+
+
+def _plan_openings(unit, sections):
+    """Plan only the first encounter with each skill. Never pull in a later skill."""
+    titles = {str(s["id"]): s.get("title") for s in unit.get("ncert_subtopics") or unit.get("subtopics") or []}
+    introduced = set()
+    for position, section in enumerate(sections):
+        new = [sid for sid in section["subtopic_ids"] if sid not in introduced]
+        if not new:
+            continue
+        # A standalone observation can precede the definition on another source
+        # page. Keep both citations intact and never cross a mapping boundary.
+        if all(b["kind"] in {"example", "connection", "prerequisite"} or context_first(b["text"])
+               for b in section["blocks"]):
+            for index in range(position + 1, len(sections)):
+                following = sections[index]
+                if following["subtopic_ids"] != section["subtopic_ids"]:
+                    break
+                if any(b["kind"] in {"definition", "principle", "law", "statement"} and not context_first(b["text"])
+                       for b in following["blocks"]):
+                    section = sections.pop(index)
+                    sections.insert(position, section)
+                    break
+        introduced.update(new)
+        section["_opening"] = True
+        blocks = section["blocks"]
+        # Retain the original ordinal for citations, pagination and saved passage identity.
+        for index, block in enumerate(blocks):
+            block["_ordinal"] = index
+        candidates = [b for b in blocks if not context_first(b["text"])]
+        if not section["_native_blocks"]:
+            # In extracted prose, "is" can also describe an observation. Prefer
+            # a statement naming the mapped concept without reordering its details.
+            topic = titles[new[0]] or section["title"]
+            words = set(re.findall(r"\w{4,}", topic.casefold()))
+            candidates.sort(key=lambda b: -len(words.intersection(re.findall(r"\w+", b["text"].casefold()))))
+        lead = next((b for b in candidates if b["kind"] in {"definition", "principle", "law", "statement"}), None)
+        if lead is None:
+            lead = next((b for b in candidates if b["kind"] == "explanation" and definition_sentence(b["text"])), None)
+        if lead is None and blocks[0]["kind"] == "formula" and re.match(
+                r"^[A-Za-z ]{3,}\s*=\s*[A-Za-z]{3,}\b", blocks[0]["text"]):
+            # A word equation such as "Density = mass / volume" defines the quantity.
+            lead = blocks[0]
+        if lead is None:
+            lead = next((b for b in candidates if b["kind"] in {"explanation", "classification", "conditions"}), None)
+        if lead:
+            lead["level"] = "essential"
+            if lead["kind"] == "explanation" and definition_sentence(lead["text"]):
+                lead["kind"] = "definition"
+            support = [b for b in blocks if b is not lead and b["kind"] in {"explanation", "clarification"}
+                       and not context_first(b["text"])]
+            if not section["_native_blocks"] and not support:
+                support = [b for b in blocks if b is not lead and b["kind"] == "conditions"]
+            if not section["_native_blocks"]:
+                for before in blocks[:lead["_ordinal"]]:
+                    if before["kind"] == "definition":
+                        before["kind"] = "example"
+            # Symbol keys belong beside their formula. Only front-load introductory vocabulary.
+            formula_at = next((i for i, b in enumerate(blocks) if b["kind"] == "formula"), len(blocks))
+            terms = [b for i, b in enumerate(blocks) if b["kind"] == "prerequisite"
+                     or (b["kind"] == "terms" and i < formula_at)]
+            prefix = [lead, *support[:1], *terms]
+            section["blocks"] = prefix + [b for b in blocks if b not in prefix]
+        if section.get("derivation") != "reviewed_teacher_explanation":
+            mapped = titles[new[0]] if len(new) == 1 else unit.get("title")
+            section["title"] = mapped or unit.get("title") or section["title"]
+        goal = section.get("objective")
+        if (not isinstance(goal, str) or not 0 < len(goal.strip()) <= 220 or "\ufffd" in goal
+                or (context_first(goal) and section.get("derivation") != "reviewed_teacher_explanation")):
+            goal = None
+        for mode, action in zip(PROFICIENCIES, ("Explain", "Apply", "Recall the key principle behind")):
+            existing = section["objectives"].get(mode)
+            if not existing or context_first(existing):
+                section["objectives"][mode] = goal or f"{action} {section['title']}."
 
 
 def _normalise_material(material):
@@ -191,6 +268,7 @@ def _normalise_material(material):
         sections.append(section)
     if not sections:
         raise ValueError("No verified teaching content was retrieved for this topic")
+    _plan_openings(unit, sections)
     return unit, allowed, sections
 
 
@@ -256,9 +334,11 @@ def _include_block(block, proficiency, style, duration):
 
 def _present_block(block, section, ordinal, proficiency, style):
     result = deepcopy(block)
+    ordinal = result.pop("_ordinal", ordinal)
     text = result["text"]
     protected = result["kind"] in PROTECTED_KINDS
-    if proficiency != "new_to_it" and not protected:
+    opening_example = section.get("_opening") and block["kind"] == "example"
+    if proficiency != "new_to_it" and not protected and not opening_example:
         sentences = _sentences(text)
         critical=[sentence for sentence in sentences if _critical_sentence(sentence)]
         # An authored teaching step keeps its explicit main claim beside its
@@ -284,10 +364,13 @@ def _present_block(block, section, ordinal, proficiency, style):
     derivation = "ai_explanation" if block.get("teacher_explanation") else section.get("derivation")
     if derivation:
         result["derivation"] = derivation
-    if block["kind"] == "worked_example":
+    if block["kind"] == "worked_example" or (opening_example and proficiency == "new_to_it"):
         # Display the actual source steps. The canonical solution stays intact
         # for citations, time allocation, Ask AI and progress anchoring.
-        steps = [sentence for line in text.splitlines() if line.strip() for sentence in _sentences(line)]
+        lines = [line.strip() for line in text.splitlines() if line.strip()]
+        steps = lines if opening_example and len(lines) > 1 else [
+            sentence for line in lines for sentence in _sentences(line)
+        ]
         if len(steps) > 1 and (proficiency == "new_to_it" or len(steps) >= 3):
             result["worked_steps"] = steps
     result.update(id="block_" + _digest([section["id"], ordinal, block["text"]]),
@@ -327,7 +410,8 @@ def _adaptation_plan(sections, proficiency, style):
             key=(section["id"],ordinal)
             if block["kind"] in {"example","connection"}:
                 scope=tuple(section["subtopic_ids"])
-                if scope in seen_examples:
+                if scope in seen_examples or (proficiency == "mostly_confident" and section.get("_opening")
+                                              and section["blocks"][0]["kind"] == "definition"):
                     collapsed.add(key)
                 else:
                     seen_examples.add(scope)
@@ -345,6 +429,8 @@ def _adaptation_plan(sections, proficiency, style):
         for section in sections:
             has_support = False
             for ordinal,block in enumerate(section["blocks"]):
+                if section.get("_opening") and ordinal == 0:
+                    continue
                 if block["kind"] in {"explanation","clarification","connection","takeaway"} and not any(_critical_sentence(s) for s in _sentences(block["text"])):
                     if style == "detailed" and not has_support:
                         has_support = True
@@ -380,17 +466,16 @@ def _phase(block, has_core):
 
 
 def _section_steps(section, blocks, proficiency):
-    if proficiency == "new_to_it":
-        prerequisites = [block for block in blocks if block["kind"] == "prerequisite"]
-        body = [block for block in blocks if block["kind"] != "prerequisite"]
-        if section.get("teaching_format") == "concept" and body and body[0]["kind"] == "definition":
-            intuition = next((block for block in body[1:] if block["kind"] in {"explanation", "connection"}), None)
-            if intuition:
-                body = [intuition, *(block for block in body if block is not intuition)]
-        blocks = [*prerequisites, *body]
     runs, has_core = [], False
+    guided_example = section.get("_opening") and proficiency == "new_to_it"
     for block in blocks:
         phase = _phase(block, has_core)
+        if guided_example and block["kind"] == "example":
+            # Keep the first illustration with its definition, even if a formula follows.
+            if runs and runs[-1]["phase"] == "core":
+                runs[-1]["phase"] = "guided"
+            phase = "guided"
+            guided_example = False
         has_core = has_core or phase == "core"
         if runs and runs[-1]["phase"] == phase and phase != "worked":
             runs[-1]["blocks"].append(block)
@@ -453,7 +538,10 @@ def _paginate_steps(steps, proficiency):
         if not step["blocks"]:
             continue
         merge = False
-        if pages and not step.get("objective") and not step.get("flow") and _subtopics(pages[-1]) == _subtopics(step):
+        if (pages and not step.get("objective") and not step.get("flow")
+                and not (pages[-1].get("objective") and proficiency == "mostly_confident" and
+                         pages[-1]["teaching_format"] == "guided_lesson")
+                and _subtopics(pages[-1]) == _subtopics(step)):
             previous = pages[-1]
             if proficiency == "mostly_confident":
                 # A revision page follows one connected subtopic. Starting a
@@ -735,7 +823,7 @@ def _authored_recap(points, proficiency):
 
 
 def lesson_compiler_version(material):
-    return CHEMISTRY_COMPILER_VERSION if material.get("reviewed_checks_only") else COMPILER_VERSION
+    return COMPILER_VERSION
 
 
 def compile_adaptive_lesson(material, *, proficiency="new_to_it", style="balanced", duration=None, generator=None):

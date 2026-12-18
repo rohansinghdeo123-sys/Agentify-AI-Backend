@@ -3,12 +3,22 @@
   "title": "Expanded Geometries and the Molecular Orbital Idea",
   "pages": [
     {
-      "title": "Why do some central atoms have five or six neighbours?",
+      "title": "Five and six bonding directions",
       "blocks": [
         {
+          "kind": "definition",
+          "level": "essential",
+          "text": "Trigonal bipyramidal and octahedral geometries describe five and six electron regions, respectively, around a central atom in the VSEPR model."
+        },
+        {
           "kind": "explanation",
-          "text": "Methane’s four bonds are familiar, but PCl₅ and SF₆ require descriptions with five and six directions. Their observed geometries extend the simple examples without changing the need for consistent electron accounting.",
-          "level": "essential"
+          "level": "foundation",
+          "text": "In a trigonal bipyramid three directions lie in one plane and two point above and below it. An octahedron has four directions in a square plane and two perpendicular to it."
+        },
+        {
+          "kind": "example",
+          "level": "essential",
+          "text": "Count five P–Cl bonds and no lone pair on phosphorus in gaseous PCl₅. The five regions form a trigonal bipyramid. Six S–F bonds and no lone pair on sulfur in SF₆ give an octahedron."
         },
         {
           "kind": "explanation",
@@ -21,7 +31,8 @@
       "source_section_ids": [
         "unit_ncert_class_11_chemistry_chapter_4_chemical_bonding_and_molecular_structure_ab83358e30"
       ],
-      "transition": "Describe the five-direction geometry using axial and equatorial sites."
+      "transition": "Describe the five-direction geometry using axial and equatorial sites.",
+      "objective": "Distinguish trigonal bipyramidal and octahedral arrangements."
     },
     {
       "title": "Describe five directions in PCl₅",

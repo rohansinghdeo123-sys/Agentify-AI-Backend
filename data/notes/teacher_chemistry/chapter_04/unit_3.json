@@ -3,17 +3,22 @@
   "title": "Predict Molecular Shape with VSEPR",
   "pages": [
     {
-      "title": "Why is water bent but carbon dioxide straight?",
+      "title": "VSEPR theory and molecular shape",
       "blocks": [
         {
-          "kind": "explanation",
-          "text": "A Lewis diagram gives connectivity and electron pairs, but does not by itself determine a molecule’s three-dimensional shape. Electron regions around the central atom repel and favour arrangements that keep them apart.",
-          "level": "essential"
+          "kind": "definition",
+          "level": "essential",
+          "text": "Valence shell electron pair repulsion (VSEPR) theory predicts shape by arranging regions of electron density around a central atom to minimise repulsion."
         },
         {
           "kind": "explanation",
-          "text": "Valence Shell Electron Pair Repulsion, abbreviated VSEPR, turns that simple idea into a shape-prediction method. Begin by counting regions around the central atom.",
-          "level": "essential"
+          "level": "foundation",
+          "text": "A bond counts as one region, even if it is a double bond. A lone pair is a pair of electrons on one atom that does not form a bond and also takes up space."
+        },
+        {
+          "kind": "example",
+          "level": "essential",
+          "text": "The central carbon in CO₂ has two bonding regions and no lone pairs. The regions are farthest apart on opposite sides. This gives a straight molecule with a bond angle of 180°."
         }
       ],
       "page_number": 1,
@@ -21,7 +26,8 @@
       "source_section_ids": [
         "unit_ncert_class_11_chemistry_chapter_4_chemical_bonding_and_molecular_structure_bdbc324725"
       ],
-      "transition": "Count regions rather than bond lines in a checked Lewis structure."
+      "transition": "Count regions rather than bond lines in a checked Lewis structure.",
+      "objective": "Predict a molecule’s shape from the electron pairs around its central atom."
     },
     {
       "title": "Count electron domains correctly",

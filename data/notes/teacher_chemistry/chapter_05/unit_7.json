@@ -2,12 +2,22 @@
   "unit_id": "unit_ncert_class_11_chemistry_chapter_5_thermodynamics_5157e65ddf",
   "pages": [
     {
-      "title": "A thermodynamics problem begins with its boundary",
+      "title": "First law of thermodynamics",
       "blocks": [
         {
-          "kind": "explanation",
+          "kind": "definition",
           "level": "essential",
-          "text": " A warm calorimeter, an expanding gas and a dissolving salt may all involve energy changes, but they do not use the same shortcut. This application sequence starts by deciding what is measured and which constraints apply."
+          "text": "The first law of thermodynamics expresses conservation of energy. For a closed system, the change in internal energy equals the heat supplied to it plus the work done on it."
+        },
+        {
+          "kind": "explanation",
+          "level": "foundation",
+          "text": "A closed system can exchange energy but not matter. Count energy entering the system as positive and energy leaving as negative."
+        },
+        {
+          "kind": "example",
+          "level": "essential",
+          "text": "Take the gas in a sealed piston as the system. Heating the gas transfers energy in. As it expands and lifts the piston, it transfers energy out as work."
         },
         {
           "kind": "practice",
@@ -20,7 +30,8 @@
       ],
       "transition": "Translate the description into signed energy quantities.",
       "id": "chem11-ch05-u08-p01",
-      "page_number": 1
+      "page_number": 1,
+      "objective": "Track heat and work across the boundary of a system."
     },
     {
       "title": "Case one: combine heat and piston work",

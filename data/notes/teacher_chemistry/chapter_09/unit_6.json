@@ -4,23 +4,29 @@
     {
       "page_number": 1,
       "id": "teacher-ch9-unit7-page01",
-      "title": "A triple bond is a local structural feature",
+      "title": "Alkynes and the triple bond",
       "source_section_ids": [
         "unit_ncert_class_11_chemistry_chapter_9_hydrocarbons_d69d90b2ac"
       ],
       "blocks": [
         {
-          "kind": "example",
-          "text": "Ethyne is a small hydrocarbon with a C≡C bond. Compared with ethene, it has fewer hydrogens and a different geometry. The triple bond influences both addition reactions and the unusual acidity of a hydrogen directly attached to its carbon.",
-          "level": "essential"
+          "kind": "definition",
+          "level": "essential",
+          "text": "Alkynes are hydrocarbons containing a carbon–carbon triple bond. An open chain with one triple bond and no other unsaturation has formula CₙH₂ₙ₋₂."
         },
         {
-          "kind": "definition",
-          "text": "Alkynes contain a carbon–carbon triple bond. An open-chain hydrocarbon with one triple bond and no other unsaturation has formula CₙH₂ₙ₋₂. This formula is not sufficient to identify every unknown structure, because other combinations of rings or multiple bonds can have the same hydrogen count.",
-          "level": "essential"
+          "kind": "explanation",
+          "level": "foundation",
+          "text": "A triple bond contains three shared pairs of electrons. A molecular formula gives only the numbers of atoms, so we need the structure to confirm where the bonds are."
+        },
+        {
+          "kind": "example",
+          "level": "essential",
+          "text": "Read the structure H–C≡C–H. The two carbon atoms share three pairs, so this is an alkyne. Counting the hydrogens gives C₂H₂, the formula of ethyne."
         }
       ],
-      "transition": "Naming tells us where the triple bond lies in the carbon chain."
+      "transition": "Naming tells us where the triple bond lies in the carbon chain.",
+      "objective": "Identify an alkyne from its bonding and explain the limits of a molecular formula."
     },
     {
       "page_number": 2,

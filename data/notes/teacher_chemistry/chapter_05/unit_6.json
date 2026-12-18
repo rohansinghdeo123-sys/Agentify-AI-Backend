@@ -2,17 +2,22 @@
   "unit_id": "unit_ncert_class_11_chemistry_chapter_5_thermodynamics_4963356ee9",
   "pages": [
     {
-      "title": "Why does a gas spread out?",
+      "title": "Entropy and spontaneous change",
       "blocks": [
-        {
-          "kind": "explanation",
-          "level": "essential",
-          "text": " Release a gas into an available container and it spreads rather than collecting into one corner. Energy conservation alone cannot select this direction. We also need to consider the possible distributions of energy and particles."
-        },
         {
           "kind": "definition",
           "level": "essential",
-          "text": " Entropy S is a thermodynamic state function associated with the dispersal of energy and the number of microscopic arrangements compatible with a state. NCERT introduces it through disorder; that word is a useful guide, not a complete visual test."
+          "text": "Entropy is a state function related to the number of microscopic arrangements compatible with an observed state."
+        },
+        {
+          "kind": "explanation",
+          "level": "foundation",
+          "text": "A microscopic arrangement specifies how the particles and energy are distributed. More possible arrangements for the same visible conditions mean higher entropy."
+        },
+        {
+          "kind": "example",
+          "level": "essential",
+          "text": "Let an ideal gas expand into an empty space at the same temperature. Each particle has more positions available. The number of possible arrangements grows, so the entropy of the gas increases."
         }
       ],
       "source_section_ids": [
@@ -20,7 +25,8 @@
       ],
       "transition": "Compare familiar changes to develop the entropy idea.",
       "id": "chem11-ch05-u07-p01",
-      "page_number": 1
+      "page_number": 1,
+      "objective": "Explain how the ways particles can be arranged relate to entropy."
     },
     {
       "title": "Follow the accessible arrangements",
@@ -159,12 +165,22 @@
       "page_number": 7
     },
     {
-      "title": "The third-law reference for entropy",
+      "title": "Third law of thermodynamics",
       "blocks": [
         {
           "kind": "definition",
           "level": "essential",
           "text": " The third law assigns zero entropy to a perfectly crystalline pure substance at absolute zero, 0 K. As temperature rises, more microscopic arrangements become accessible, enabling evaluation of absolute entropies from thermal data."
+        },
+        {
+          "kind": "explanation",
+          "level": "foundation",
+          "text": "At absolute zero a perfect crystal with a unique ground state has one ordered arrangement. This gives an absolute starting point for entropy."
+        },
+        {
+          "kind": "example",
+          "level": "essential",
+          "text": "Consider a pure, perfectly ordered crystal with a unique ground state at 0 K. The third law assigns it zero entropy. Heating makes other arrangements accessible, so this zero does not generally apply at room temperature."
         },
         {
           "kind": "misconception",
@@ -182,7 +198,8 @@
       ],
       "transition": "Gibbs energy also connects to the equilibrium composition of a reaction.",
       "id": "chem11-ch05-u07-p08",
-      "page_number": 8
+      "page_number": 8,
+      "objective": "Identify the reference state for zero entropy."
     },
     {
       "title": "Standard Gibbs energy and equilibrium",

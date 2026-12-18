@@ -4,33 +4,29 @@
     {
       "page_number": 1,
       "id": "u04-page-01",
-      "title": "How can we count particles we cannot see?",
+      "title": "The mole and particle counting",
       "source_section_ids": [
         "1.8"
       ],
       "blocks": [
         {
+          "kind": "definition",
+          "level": "essential",
+          "text": "The mole (mol) is the SI unit of amount of substance. One mole contains exactly 6.02214076 × 10²³ specified entities."
+        },
+        {
           "kind": "explanation",
-          "text": "Imagine buying eggs one by one when you need thousands of them. Counting in dozens makes the job easier: one dozen always means 12 eggs, whatever their size. Chemists face a much bigger counting problem because even a small sample contains an enormous number of atoms or molecules.",
-          "level": "essential"
+          "level": "foundation",
+          "text": "An entity is the thing being counted, such as an atom or a molecule. Always name it when you use the mole."
         },
         {
           "kind": "example",
-          "text": "A spoonful of water contains water molecules that are far too small and numerous to count individually. We can weigh the water, however. We therefore need a bridge between a measurable mass and the number of particles in it.",
-          "level": "essential"
-        },
-        {
-          "kind": "explanation",
-          "text": "The mole provides that bridge. Think of it first as a counting unit, just as a dozen is a counting unit. Its group size is much larger because atoms and molecules are extremely small. Equal numbers of different particles need not have equal masses.",
-          "level": "essential"
-        },
-        {
-          "kind": "connection",
-          "text": "You already learned that one water molecule and one carbon dioxide molecule have different masses. A counting unit tells us how many particles there are; it does not make those particles equally heavy.",
-          "level": "foundation"
+          "level": "essential",
+          "text": "Compare one mole of water molecules with one mole of carbon dioxide molecules. Both contain the same number of molecules. Each CO₂ molecule is heavier than an H₂O molecule, so the carbon dioxide sample has greater mass."
         }
       ],
-      "transition": "Let us now attach a precise scientific meaning to this very large counting unit."
+      "transition": "Next, use the exact count in a mole to connect particle numbers with measurable masses.",
+      "objective": "Explain what one mole counts and why equal counts can have different masses."
     },
     {
       "page_number": 2,
@@ -149,20 +145,25 @@
     {
       "page_number": 5,
       "id": "u04-page-05",
-      "title": "Why percentage composition matters",
+      "title": "Percentage composition",
       "source_section_ids": [
         "1.9"
       ],
       "blocks": [
         {
-          "kind": "explanation",
-          "text": "Suppose two samples are both labelled as the same pure compound. Their sizes may be different, so comparing the grams of one element alone is not useful. Comparing the fraction of the total mass supplied by that element is more informative.",
-          "level": "essential"
-        },
-        {
           "kind": "definition",
           "text": "Percentage composition gives the mass percentage of each element in a compound. A mass percentage tells us how many grams of that element are present in 100 g of the compound; it does not tell us the percentage of atoms.",
           "level": "essential"
+        },
+        {
+          "kind": "explanation",
+          "level": "foundation",
+          "text": "For each element, we compare its mass with the mass of the whole sample. Writing this share as a percentage lets us compare samples of different sizes."
+        },
+        {
+          "kind": "example",
+          "level": "essential",
+          "text": "Compare two samples of the same pure compound, one twice as massive as the other. The larger sample also contains twice the mass of each element. Dividing by the total mass gives the same percentage in both samples."
         },
         {
           "kind": "formula",
@@ -180,7 +181,8 @@
           "level": "extension"
         }
       ],
-      "transition": "Let us calculate all three percentages for ethanol using one consistent set of atomic masses."
+      "transition": "Let us calculate all three percentages for ethanol using one consistent set of atomic masses.",
+      "objective": "Express each element’s contribution to a compound’s mass as a percentage."
     },
     {
       "page_number": 6,
@@ -219,20 +221,30 @@
     {
       "page_number": 7,
       "id": "u04-page-07",
-      "title": "Mass percentages are not atom ratios",
+      "title": "Empirical and molecular formulas",
       "source_section_ids": [
         "1.9.1"
       ],
       "blocks": [
         {
-          "kind": "explanation",
-          "text": "Imagine being told how much carbon, hydrogen and chlorine a compound contains, but not its formula. A formula counts atoms, so comparing their masses directly will not answer the question. Different kinds of atoms have different masses.",
-          "level": "essential"
-        },
-        {
           "kind": "definition",
           "text": "An empirical formula gives the simplest whole-number ratio of the atoms of the elements in a compound. A molecular formula gives the actual number of each kind of atom in one molecule. The empirical ratio may therefore describe several possible molecular formulas.",
           "level": "essential"
+        },
+        {
+          "kind": "explanation",
+          "level": "foundation",
+          "text": "An empirical formula reduces the atom counts to their smallest ratio. A molecular formula tells how many of each atom are actually joined in one molecule."
+        },
+        {
+          "kind": "example",
+          "level": "essential",
+          "text": "A molecule of hydrogen peroxide, H₂O₂, contains two hydrogen atoms and two oxygen atoms. Divide both counts by two to get the ratio 1 to 1. Its empirical formula is HO, while its molecular formula remains H₂O₂."
+        },
+        {
+          "kind": "explanation",
+          "level": "essential",
+          "text": "Masses cannot be compared directly to find an atom ratio because atoms of different elements have different masses."
         },
         {
           "kind": "explanation",
@@ -255,7 +267,8 @@
           "level": "foundation"
         }
       ],
-      "transition": "Now follow that mass → moles → ratio route using NCERT’s carbon–hydrogen–chlorine data."
+      "transition": "Now follow that mass → moles → ratio route using NCERT’s carbon–hydrogen–chlorine data.",
+      "objective": "Distinguish the simplest atom ratio from the actual number of atoms in a molecule."
     },
     {
       "page_number": 8,

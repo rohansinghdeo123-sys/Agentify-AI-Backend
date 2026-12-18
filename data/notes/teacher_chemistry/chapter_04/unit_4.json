@@ -3,17 +3,22 @@
   "title": "Orbital Overlap, Sigma and Pi Bonds",
   "pages": [
     {
-      "title": "What holds two hydrogen atoms at one distance?",
+      "title": "Valence bond theory and orbital overlap",
       "blocks": [
         {
-          "kind": "explanation",
-          "text": "As two hydrogen atoms approach, attractive interactions can lower the system’s energy. But pushing nuclei very close increases repulsion. A bond forms where the total energy reaches a minimum.",
-          "level": "essential"
+          "kind": "definition",
+          "level": "essential",
+          "text": "In valence bond theory, a covalent bond can form when two half-filled atomic orbitals overlap and their electrons pair with opposite spins."
         },
         {
           "kind": "explanation",
-          "text": "Valence bond theory describes covalent bonding using atomic orbitals and their overlap. The energy minimum explains both a stable distance and the energy needed to separate the atoms.",
-          "level": "essential"
+          "level": "foundation",
+          "text": "An orbital describes an electron state. Overlap means both orbitals extend into the same region of space. Spin is an intrinsic property of the electron with two possible projections along a chosen axis."
+        },
+        {
+          "kind": "example",
+          "level": "essential",
+          "text": "Each hydrogen atom brings one electron in a 1s orbital. The orbitals overlap and the electrons pair. Both nuclei attract the shared pair, lowering the energy at the bonding distance."
         }
       ],
       "page_number": 1,
@@ -21,7 +26,8 @@
       "source_section_ids": [
         "unit_ncert_class_11_chemistry_chapter_4_chemical_bonding_and_molecular_structure_6b828afade"
       ],
-      "transition": "Balance all the attractions and repulsions during approach."
+      "transition": "Balance all the attractions and repulsions during approach.",
+      "objective": "Explain how two atoms form a covalent bond by sharing electrons."
     },
     {
       "title": "Balance attractions and repulsions",

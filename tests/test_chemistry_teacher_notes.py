@@ -72,6 +72,19 @@ def test_redox_views_teach_intuition_application_and_precise_recall(db):
     unit = chapter["units"][0]
     views = {mode: compiled_lesson(db, chapter, unit, proficiency=mode)[0] for mode in PROFICIENCIES}
     base, apply, recall = (views[mode]["pages"] for mode in PROFICIENCIES)
+    for opening in (base[0], apply[0], recall[0]):
+        assert opening["title"] == "Redox reactions"
+        assert "redox reaction" in opening["objective"].lower()
+        assert opening["text"].startswith("A redox reaction is a chemical reaction in which oxidation and reduction occur together.")
+        assert "copper" not in opening["objective"].lower()
+    assert [b["kind"] for b in base[0]["blocks"]] == ["definition", "explanation", "terms", "prerequisite", "example"]
+    zinc, copper, coating = base[0]["blocks"][-1]["worked_steps"]
+    assert "loses two electrons" in zinc and "oxidation" in zinc
+    assert "gains those two electrons" in copper and "reduction" in copper
+    assert "coating" in coating and "rust" not in coating
+    assert [b["kind"] for b in apply[0]["blocks"]] == ["definition", "terms", "example"]
+    assert [b["kind"] for b in recall[0]["blocks"]] == ["definition", "terms"]
+    assert "Cu²⁺" in recall[0]["blocks"][0]["expanded_text"]
 
     def blocks(pages):
         return [block for page in pages for block in page["blocks"]]

@@ -2,12 +2,22 @@
   "unit_id": "unit_ncert_class_11_chemistry_chapter_6_equilibrium_01e9504d65",
   "pages": [
     {
-      "title": "Two ways to express gas composition",
+      "title": "Gas equilibria in terms of pressure and concentration",
       "blocks": [
         {
-          "kind": "explanation",
+          "kind": "definition",
           "level": "essential",
-          "text": " A gas mixture can be measured through concentrations or partial pressures. The two textbook equilibrium forms are related through the ideal-gas equation, provided the unit convention and approximation are explicit."
+          "text": "K(p) is an equilibrium constant expressed using partial pressures of gases. K(c) uses their molar concentrations."
+        },
+        {
+          "kind": "explanation",
+          "level": "foundation",
+          "text": "Partial pressure is the contribution of one gas to the mixture’s total pressure. Molar concentration counts moles per unit volume."
+        },
+        {
+          "kind": "example",
+          "level": "essential",
+          "text": "Consider one gas in an ideal mixture at fixed temperature. Double its concentration and its partial pressure doubles. This proportionality lets us convert between the two equilibrium expressions."
         },
         {
           "kind": "formula",
@@ -20,7 +30,8 @@
       ],
       "transition": "Collect the factors of RT from numerator and denominator.",
       "id": "chem11-ch06-u03-p01",
-      "page_number": 1
+      "page_number": 1,
+      "objective": "Relate the pressure and concentration descriptions of a gas equilibrium."
     },
     {
       "title": "Derive the gas-coefficient exponent",

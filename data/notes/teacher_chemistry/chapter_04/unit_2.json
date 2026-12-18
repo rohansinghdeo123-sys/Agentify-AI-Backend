@@ -3,17 +3,22 @@
   "title": "Dipole Moments, Molecular Polarity and Polarisation",
   "pages": [
     {
-      "title": "Can a molecule have polar bonds but no overall polarity?",
+      "title": "Dipole moment and molecular polarity",
       "blocks": [
         {
-          "kind": "explanation",
-          "text": "CO₂ contains polar C–O bonds, yet its overall dipole moment is zero. Water also has polar bonds, but its dipole is non-zero. The missing ingredient is molecular geometry.",
-          "level": "essential"
+          "kind": "definition",
+          "level": "essential",
+          "text": "A dipole moment measures the separation of positive and negative charge. A molecule is polar if its net dipole moment is nonzero."
         },
         {
           "kind": "explanation",
-          "text": "A dipole is a separation of positive and negative charge. To combine several bond dipoles, we must consider their directions as well as their magnitudes.",
-          "level": "essential"
+          "level": "foundation",
+          "text": "Unequal sharing of electrons makes one end of a bond slightly negative and the other slightly positive. The effects of different bonds can reinforce or cancel one another depending on direction."
+        },
+        {
+          "kind": "example",
+          "level": "essential",
+          "text": "In CO₂ each oxygen attracts the shared electrons more strongly than carbon. The two equal bond dipoles point in opposite directions along a straight line. They cancel, so the molecule is nonpolar."
         }
       ],
       "page_number": 1,
@@ -21,7 +26,8 @@
       "source_section_ids": [
         "unit_ncert_class_11_chemistry_chapter_4_chemical_bonding_and_molecular_structure_03f4c45196"
       ],
-      "transition": "Define the magnitude and direction of a charge separation."
+      "transition": "Define the magnitude and direction of a charge separation.",
+      "objective": "Explain when polar bonds make a whole molecule polar."
     },
     {
       "title": "Define a dipole moment",

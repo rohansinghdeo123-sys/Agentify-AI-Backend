@@ -3,17 +3,22 @@
   "title": "Hydrogen Bonding and Choosing a Bonding Model",
   "pages": [
     {
-      "title": "Why is water unusually hard to boil?",
+      "title": "Hydrogen bonding",
       "blocks": [
         {
-          "kind": "explanation",
-          "text": "Water molecules are small, yet separating them into vapour requires more energy than their size alone might suggest. Strong attractions between molecules contribute to this behaviour.",
-          "level": "essential"
+          "kind": "definition",
+          "level": "essential",
+          "text": "A hydrogen bond is an attraction between hydrogen bonded to a strongly electronegative atom and an electron-rich site on the same or another molecule."
         },
         {
           "kind": "explanation",
-          "text": "Hydrogen bonding is an additional attraction involving H attached to a strongly electronegative atom. It must be distinguished from the covalent O–H bonds inside a water molecule.",
-          "level": "essential"
+          "level": "foundation",
+          "text": "An electronegative atom pulls shared electrons towards itself. This leaves the bonded hydrogen partially positive, so it can attract an unshared pair of electrons nearby."
+        },
+        {
+          "kind": "example",
+          "level": "essential",
+          "text": "In water, oxygen pulls electrons away from its bonded hydrogens. A hydrogen on one molecule attracts the oxygen of another. Separating the molecules during boiling requires energy to overcome these attractions."
         }
       ],
       "page_number": 1,
@@ -21,7 +26,8 @@
       "source_section_ids": [
         "unit_ncert_class_11_chemistry_chapter_4_chemical_bonding_and_molecular_structure_c4fb6dbc8c"
       ],
-      "transition": "Identify the chemical groups that can supply and accept the interaction."
+      "transition": "Identify the chemical groups that can supply and accept the interaction.",
+      "objective": "Explain how hydrogen bonds affect the properties of water."
     },
     {
       "title": "Identify the donor and accepting site",

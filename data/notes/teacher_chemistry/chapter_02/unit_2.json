@@ -3,17 +3,22 @@
   "title": "Radiation, Quanta, and Atomic Spectra",
   "pages": [
     {
-      "title": "Why do excited gases select colours?",
+      "title": "Electromagnetic radiation and spectra",
       "blocks": [
         {
-          "kind": "explanation",
-          "text": "A hot filament glows with many colours, while excited gases can emit a few sharply defined colours. If atoms could exchange any amount of energy, why select particular colours?",
-          "level": "essential"
+          "kind": "definition",
+          "level": "essential",
+          "text": "Electromagnetic radiation is energy that travels as waves of electric and magnetic fields. Visible light is one part of this radiation."
         },
         {
           "kind": "explanation",
-          "text": "We first need a language for radiation, then evidence that energy exchange occurs in packets. Colour becomes a measurable clue about atomic energy.",
-          "level": "essential"
+          "level": "foundation",
+          "text": "A wavelength is the distance between successive wave crests. Different wavelengths of visible light correspond to different colours. A spectrum separates the light by wavelength."
+        },
+        {
+          "kind": "example",
+          "level": "essential",
+          "text": "Pass the light from excited hydrogen gas through a spectroscope, an instrument that separates wavelengths. Only certain bright lines appear. Each line marks a wavelength that the gas emits."
         }
       ],
       "page_number": 1,
@@ -21,14 +26,30 @@
       "source_section_ids": [
         "2.3"
       ],
-      "transition": "Translate the colour question into measurable wave properties."
+      "transition": "Translate the colour question into measurable wave properties.",
+      "objective": "Relate the colours of emitted light to the wavelengths present."
     },
     {
-      "title": "Describe light as a wave",
+      "title": "Electromagnetic waves",
       "blocks": [
         {
+          "kind": "definition",
+          "level": "essential",
+          "text": "Electromagnetic waves consist of oscillating electric and magnetic fields perpendicular to one another and to the direction of travel."
+        },
+        {
           "kind": "explanation",
-          "text": "Electromagnetic radiation consists of oscillating electric and magnetic fields, perpendicular to one another and to the travel direction. It does not require a material medium.",
+          "level": "foundation",
+          "text": "Wavelength measures the spacing between successive crests. Frequency counts how many crests pass a point each second."
+        },
+        {
+          "kind": "example",
+          "level": "essential",
+          "text": "Compare two light waves travelling in a vacuum. Both travel at the same speed. The wave with the shorter spacing between crests passes more crests each second, so it has higher frequency."
+        },
+        {
+          "kind": "explanation",
+          "text": "An electromagnetic wave can travel through a vacuum. It does not require a material medium.",
           "level": "essential"
         },
         {
@@ -47,7 +68,8 @@
       "source_section_ids": [
         "2.3.1"
       ],
-      "transition": "Relate the spacing and rate descriptions through the speed of light."
+      "transition": "Relate the spacing and rate descriptions through the speed of light.",
+      "objective": "Connect the wavelength and frequency of light."
     },
     {
       "title": "Connect wavelength and frequency",
@@ -102,8 +124,23 @@
       "transition": "Wave measurements alone do not explain how matter exchanges radiation energy."
     },
     {
-      "title": "Exchange energy in packets",
+      "title": "Quanta and photons",
       "blocks": [
+        {
+          "kind": "definition",
+          "level": "essential",
+          "text": "A quantum is a discrete amount of energy. A photon is a quantum of electromagnetic radiation."
+        },
+        {
+          "kind": "explanation",
+          "level": "foundation",
+          "text": "At a particular frequency, each photon carries the same energy. A larger number of these photons carries more total energy."
+        },
+        {
+          "kind": "example",
+          "level": "essential",
+          "text": "Compare one photon with two photons of the same frequency. Each photon carries the same energy. Two together therefore transfer twice as much energy as one."
+        },
         {
           "kind": "explanation",
           "text": "A heated ideal black body emits radiation with a temperature-dependent distribution. Classical descriptions could not explain the observed distribution satisfactorily. Planck proposed that matter exchanges radiation energy in discrete packets, called quanta.",
@@ -125,7 +162,8 @@
       "source_section_ids": [
         "2.3.2"
       ],
-      "transition": "Use the quantum relation to put an energy value on a photon."
+      "transition": "Use the quantum relation to put an energy value on a photon.",
+      "objective": "Explain what it means for radiation to exchange energy in packets."
     },
     {
       "title": "Calculate photon energy",
@@ -206,8 +244,23 @@
       "transition": "Spectral lines reveal selective energies in atoms, not just escape from a metal."
     },
     {
-      "title": "Read spectral lines as an energy fingerprint",
+      "title": "Atomic spectra and energy levels",
       "blocks": [
+        {
+          "kind": "definition",
+          "level": "essential",
+          "text": "An atomic line spectrum is a set of separate wavelengths emitted or absorbed by atoms of an element."
+        },
+        {
+          "kind": "explanation",
+          "level": "foundation",
+          "text": "A line represents a particular photon energy. Only certain energy differences are available, so we see separate lines."
+        },
+        {
+          "kind": "example",
+          "level": "essential",
+          "text": "Separate light from excited hydrogen into its wavelengths. Each line corresponds to one photon energy. The gaps between lines tell us that only certain energy changes occur."
+        },
         {
           "kind": "explanation",
           "text": "An emission spectrum shows selected wavelengths released by excited atoms. An absorption spectrum shows selected wavelengths removed from a continuous beam. Discrete lines imply discrete allowed atomic energy differences.",
@@ -234,7 +287,8 @@
       "source_section_ids": [
         "2.3.3"
       ],
-      "transition": "Bring together the wave relations and the evidence for discrete energy exchange."
+      "transition": "Bring together the wave relations and the evidence for discrete energy exchange.",
+      "objective": "Use separate spectral lines as evidence of distinct energy levels."
     },
     {
       "title": "Connect waves, photons and atomic evidence",

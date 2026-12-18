@@ -2,17 +2,22 @@
   "unit_id": "unit_ncert_class_11_chemistry_chapter_7_redox_reactions_16a9ee8e98",
   "pages": [
     {
-      "title": "A mixed redox problem needs a bookkeeping plan",
+      "title": "Balancing redox reactions",
       "blocks": [
         {
-          "kind": "explanation",
+          "kind": "definition",
           "level": "essential",
-          "text": " A reaction may be presented as a salt formula, an unbalanced ionic equation or a cell diagram. Before choosing a method, identify what is being asked: oxidation state, agent, balance, stoichiometric amount or electron-flow direction."
+          "text": "Balancing a redox reaction means choosing coefficients that conserve every element and total charge while matching electrons lost and gained."
         },
         {
-          "kind": "practice",
+          "kind": "explanation",
+          "level": "foundation",
+          "text": "A coefficient multiplies an entire formula. An increase in oxidation number represents oxidation and a decrease represents reduction. The total increase and decrease must match."
+        },
+        {
+          "kind": "example",
           "level": "essential",
-          "text": " In the following teacher-created practice cases, first assign states, then identify the changes. Atom and charge checks connect the symbolic chemistry to a physically possible transfer."
+          "text": "A zinc atom loses two electrons to form Zn²⁺. A Cu²⁺ ion needs two electrons to form copper. The counts match, so one zinc atom reacts with one copper ion."
         }
       ],
       "source_section_ids": [
@@ -21,11 +26,7 @@
       "transition": "Begin by using charge balance to find an unknown state.",
       "id": "chem11-ch07-u06-p01",
       "page_number": 1,
-      "objectives": {
-        "new_to_it": "Decide what a redox question asks for before choosing a method.",
-        "know_the_basics": "Use oxidation states and conservation to work through the practice cases.",
-        "mostly_confident": "Solve mixed redox cases and check that each result respects the reaction conditions."
-      }
+      "objective": "Use changes in oxidation state to balance electron loss and gain."
     },
     {
       "title": "Case one: oxidation numbers with an exception",

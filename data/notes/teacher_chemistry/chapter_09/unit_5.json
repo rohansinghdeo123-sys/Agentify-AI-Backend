@@ -4,23 +4,29 @@
     {
       "page_number": 1,
       "id": "teacher-ch9-unit6-page01",
-      "title": "Change the conditions, change the product",
+      "title": "The peroxide effect in HBr addition",
       "source_section_ids": [
         "unit_ncert_class_11_chemistry_chapter_9_hydrocarbons_70303b4a86"
       ],
       "blocks": [
         {
-          "kind": "example",
-          "text": "Ordinary HBr addition to propene mainly gives 2-bromopropane, but HBr with suitable peroxide conditions mainly gives 1-bromopropane. The substrate is unchanged; a different reaction mechanism changes the preferred orientation.",
-          "level": "essential"
+          "kind": "definition",
+          "level": "essential",
+          "text": "The peroxide effect is the reversal of the usual orientation of HBr addition to an unsymmetrical alkene in the presence of peroxides."
         },
         {
           "kind": "explanation",
-          "text": "We use that contrast to understand the peroxide effect, then connect alkene addition with hydration, oxidation, ozonolysis and polymerisation. Each transformation uses the π bond differently, so identify reagents and work-up before predicting products.",
-          "level": "essential"
+          "level": "foundation",
+          "text": "The two carbons of the double bond have different neighbours. The reaction pathway determines which carbon receives bromine and which receives hydrogen."
+        },
+        {
+          "kind": "example",
+          "level": "essential",
+          "text": "Start with propene. Ordinary addition of HBr mainly puts bromine on the middle carbon, giving 2-bromopropane. With peroxides the main product is 1-bromopropane because bromine attaches to the end carbon."
         }
       ],
-      "transition": "The change in orientation begins with a different radical chain."
+      "transition": "The change in orientation begins with a different radical chain.",
+      "objective": "Predict where bromine attaches when HBr adds to an unsymmetrical alkene."
     },
     {
       "page_number": 2,

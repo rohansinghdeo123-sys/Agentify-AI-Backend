@@ -3,17 +3,22 @@
   "title": "Ionisation Enthalpy and Electron Gain Enthalpy",
   "pages": [
     {
-      "title": "How difficult is it to remove an electron?",
+      "title": "Ionisation enthalpy",
       "blocks": [
         {
-          "kind": "explanation",
-          "text": "Sodium readily forms positive ions, whereas noble gases resist electron removal. The useful question is not simply how many electrons an atom has, but how strongly its outer electron is held.",
-          "level": "essential"
+          "kind": "definition",
+          "level": "essential",
+          "text": "First ionisation enthalpy is the enthalpy change when one mole of isolated gaseous atoms in their ground states each lose one electron."
         },
         {
           "kind": "explanation",
-          "text": "Ionisation enthalpy gives a measurable energy requirement. Electron gain enthalpy answers the complementary question of what happens when a gaseous atom accepts an electron.",
-          "level": "essential"
+          "level": "foundation",
+          "text": "Ground state means lowest energy. Removing a negatively charged electron takes energy because the positive nucleus attracts it."
+        },
+        {
+          "kind": "example",
+          "level": "essential",
+          "text": "Start with an isolated gaseous sodium atom. Supply enough energy to remove its outer electron. What remains is a gaseous Na⁺ ion, so this is the first ionisation step."
         }
       ],
       "page_number": 1,
@@ -21,7 +26,8 @@
       "source_section_ids": [
         "unit_ncert_class_11_chemistry_chapter_3_classification_of_elements_and_periodicity_in_properties_0a885fe998"
       ],
-      "transition": "Define the removal process precisely before comparing elements."
+      "transition": "Define the removal process precisely before comparing elements.",
+      "objective": "Identify the energy needed to remove an electron from an isolated atom."
     },
     {
       "title": "Define first ionisation enthalpy",

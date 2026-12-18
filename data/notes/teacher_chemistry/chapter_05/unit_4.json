@@ -2,17 +2,22 @@
   "unit_id": "unit_ncert_class_11_chemistry_chapter_5_thermodynamics_9f002a08c1",
   "pages": [
     {
-      "title": "Breaking bonds costs energy",
+      "title": "Bond dissociation enthalpy",
       "blocks": [
-        {
-          "kind": "explanation",
-          "level": "essential",
-          "text": " A fuel releases energy when it burns, but breaking its original bonds is not what releases that energy. Separating bonded atoms requires energy. Energy is released when new bonds form in the products; the net balance can be negative."
-        },
         {
           "kind": "definition",
           "level": "essential",
-          "text": " Bond dissociation enthalpy is the enthalpy needed to break one mole of a specified bond in gaseous molecules into gaseous fragments. Both the bond and the molecular environment matter."
+          "text": "Bond dissociation enthalpy is the enthalpy needed to break one mole of a specified bond in gaseous molecules into gaseous fragments."
+        },
+        {
+          "kind": "explanation",
+          "level": "foundation",
+          "text": "Bonded atoms attract each other. Pulling them apart costs energy, while forming bonds releases energy. The overall change depends on both contributions."
+        },
+        {
+          "kind": "example",
+          "level": "essential",
+          "text": "Consider one mole of gaseous H₂. Each molecule contains one H–H bond. Separating the molecules into two moles of gaseous hydrogen atoms requires energy to break one mole of bonds."
         }
       ],
       "source_section_ids": [
@@ -20,7 +25,8 @@
       ],
       "transition": "Start with a molecule containing just one bond.",
       "id": "chem11-ch05-u05-p01",
-      "page_number": 1
+      "page_number": 1,
+      "objective": "Explain why breaking a bond requires energy even in a reaction that releases heat."
     },
     {
       "title": "A diatomic molecule makes the meaning visible",

@@ -2,17 +2,22 @@
   "unit_id": "unit_ncert_class_11_chemistry_chapter_5_thermodynamics_82caa0a312",
   "pages": [
     {
-      "title": "Measure an inaccessible reaction indirectly",
+      "title": "Reaction enthalpy and Hess’s law",
       "blocks": [
         {
-          "kind": "explanation",
+          "kind": "definition",
           "level": "essential",
-          "text": " Some reactions do not occur cleanly enough to measure their heat directly. Carbon burning, for example, can give a mixture of oxides. Can we still find the energy change for producing one selected compound?"
+          "text": "Reaction enthalpy is the enthalpy of the products minus that of the reactants for a reaction as written. Hess’s law states that this change is independent of the path."
         },
         {
           "kind": "explanation",
+          "level": "foundation",
+          "text": "Enthalpy is an energy-related property of the system. At constant pressure with only pressure–volume work, its change equals the heat transferred to the system."
+        },
+        {
+          "kind": "example",
           "level": "essential",
-          "text": " Because enthalpy depends on the initial and final states, we can combine known reactions whose intermediate substances cancel. The energy account does not require the imagined route to be the actual laboratory mechanism."
+          "text": "Consider converting carbon to carbon dioxide through carbon monoxide. Add the enthalpy changes for forming carbon monoxide and then oxidising it to carbon dioxide. Carbon monoxide cancels, leaving the change for the overall reaction."
         }
       ],
       "source_section_ids": [
@@ -20,7 +25,8 @@
       ],
       "transition": "A common reference makes energy values for different substances comparable.",
       "id": "chem11-ch05-u04-p01",
-      "page_number": 1
+      "page_number": 1,
+      "objective": "Explain how to obtain the enthalpy change of a reaction from several steps."
     },
     {
       "title": "Formation means one mole from elements",

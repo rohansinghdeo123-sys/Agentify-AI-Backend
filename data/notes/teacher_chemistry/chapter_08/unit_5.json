@@ -4,23 +4,29 @@
     {
       "page_number": 1,
       "id": "teacher-ch8-unit6-page01",
-      "title": "A separation method is a choice of contrast",
+      "title": "Steam distillation",
       "source_section_ids": [
         "unit_ncert_class_11_chemistry_chapter_8_organic_chemistry_some_basic_principles_and_techniques_1e06fb051d"
       ],
       "blocks": [
         {
-          "kind": "example",
-          "text": "Suppose an organic substance is mixed with water. If it is steam volatile, distillation may help; if it dissolves much better in another immiscible solvent, extraction may help. Neither choice depends simply on whether the substance is “organic”.",
-          "level": "essential"
+          "kind": "definition",
+          "level": "essential",
+          "text": "Steam distillation separates a substance that is volatile in steam and essentially immiscible with water by distilling it with water."
         },
         {
           "kind": "explanation",
-          "text": "We continue from purification to chemical identification. Chromatography compares how strongly components interact with two phases, while qualitative analysis detects particular elements. A test’s colour or precipitate becomes meaningful only when its chemical cause is understood.",
-          "level": "essential"
+          "level": "foundation",
+          "text": "Volatile means able to enter the vapour. Immiscible liquids form separate layers. Each liquid contributes to the pressure of the vapour above them."
+        },
+        {
+          "kind": "example",
+          "level": "essential",
+          "text": "Pass steam through a mixture containing a suitable organic oil. The two vapour pressures together can reach atmospheric pressure below the oil’s normal boiling point. Cooling the vapour then gives separate oil and water layers."
         }
       ],
-      "transition": "Let us first use the combined vapour pressures of two immiscible liquids."
+      "transition": "Let us first use the combined vapour pressures of two immiscible liquids.",
+      "objective": "Explain how steam can separate a heat-sensitive organic liquid from a mixture."
     },
     {
       "page_number": 2,

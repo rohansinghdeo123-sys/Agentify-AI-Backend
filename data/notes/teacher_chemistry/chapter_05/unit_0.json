@@ -2,22 +2,27 @@
   "unit_id": "unit_ncert_class_11_chemistry_chapter_5_thermodynamics_aefe39ecbd",
   "pages": [
     {
-      "title": "Follow the energy, not just the flame",
+      "title": "Thermodynamics",
       "blocks": [
-        {
-          "kind": "explanation",
-          "level": "essential",
-          "text": " A cup of tea cools, a fuel burns and a battery powers a lamp. In each case energy passes between things. Chemistry needs a way to account for that energy even when we cannot watch individual molecules."
-        },
         {
           "kind": "definition",
           "level": "essential",
-          "text": " Thermodynamics studies energy changes in macroscopic systems: samples containing very large numbers of particles. It compares initial and final states. It tells us about energy requirements and possible directions of change, rather than how quickly a reaction happens."
+          "text": "Thermodynamics studies energy changes in physical and chemical processes and how energy is transferred as heat or work."
         },
         {
           "kind": "explanation",
           "level": "foundation",
-          "text": " Macroscopic means large enough to describe through bulk measurements such as temperature and pressure. You need not track the motion of every molecule."
+          "text": "We choose the part we want to study, called the system. Everything outside it is the surroundings. We can track energy crossing this boundary without following each particle."
+        },
+        {
+          "kind": "example",
+          "level": "essential",
+          "text": "Take hot tea as the system and the cooler room as its surroundings. Energy flows from the tea to the room as heat because their temperatures differ. As the tea loses energy, it cools."
+        },
+        {
+          "kind": "explanation",
+          "level": "foundation",
+          "text": "A macroscopic description uses measurements such as temperature and pressure to describe the whole sample."
         }
       ],
       "source_section_ids": [
@@ -25,7 +30,8 @@
       ],
       "transition": "First choose which part of an experiment belongs in our energy account.",
       "id": "chem11-ch05-u01-p01",
-      "page_number": 1
+      "page_number": 1,
+      "objective": "Explain what thermodynamics studies and identify where energy goes during a change."
     },
     {
       "title": "Draw an imaginary boundary",

@@ -3,22 +3,22 @@
   "title": "Apply Periodic Trends to Unfamiliar Elements",
   "pages": [
     {
-      "title": "Solve a periodic-table puzzle",
+      "title": "Predicting periodic properties",
       "blocks": [
         {
-          "kind": "explanation",
-          "text": "An unfamiliar symbol need not stop you. Atomic number, electron configuration and a stated property often contain enough information to predict a location or compare behaviour.",
-          "level": "essential"
+          "kind": "definition",
+          "level": "essential",
+          "text": "Periodicity is the recurrence of similar properties as atomic number increases, arising from repeated patterns of outer electrons."
         },
         {
           "kind": "explanation",
-          "text": "This application unit combines configuration, size and energy trends already studied. Each problem begins by identifying which comparison is valid, rather than guessing an arrow.",
-          "level": "essential"
+          "level": "foundation",
+          "text": "A period is a row of the table and a group is a column. For a main-group atom, the outer shell helps identify both its row and its chemical family."
         },
         {
           "kind": "example",
-          "level": "foundation",
-          "text": "When an unfamiliar element is given as Z, use that number to count electrons in the neutral atom. When an ion is given, adjust the count for its charge before comparing sizes. These two starting conditions lead to different first steps."
+          "level": "essential",
+          "text": "An atom with the shell distribution 2, 8, 1 has three occupied shells. It lies in period 3. The single outer electron places it in group 1 and suggests it can form a +1 ion."
         }
       ],
       "page_number": 1,
@@ -26,7 +26,8 @@
       "source_section_ids": [
         "unit_ncert_class_11_chemistry_chapter_3_classification_of_elements_and_periodicity_in_properties_0f7bfe2fbe"
       ],
-      "transition": "Start by extracting a table position from a configuration."
+      "transition": "Start by extracting a table position from a configuration.",
+      "objective": "Use an electron configuration to locate an element and predict its behaviour."
     },
     {
       "title": "Locate an unknown main-group element",

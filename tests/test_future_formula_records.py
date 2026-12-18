@@ -21,14 +21,37 @@ def test_publish_and_render_structured_formula_without_losing_terms_conditions(s
         chapter=ContentChapter(slug='future_formula',class_level='11',subject=subject,chapter_number=1,
             chapter_name='Source relationships',source_hash='reviewed',concept_count=1,status='validated')
         db.add(chapter);db.flush()
-        db.add(ContentPage(chapter_id=chapter.id,page_number=1,text=expression,char_count=100,extraction_quality=1))
-        db.add(ContentConcept(chapter_id=chapter.id,concept_id='source_relationship',title='Source relationship',formulas=[record],source_pages=[1]))
+        if subject == 'Physics':
+            title = "Newton's second law"
+            principle = "For constant mass, net force equals mass times acceleration."
+            explanation = "For the same mass, doubling the net force doubles the acceleration."
+        elif 'expression' in record:
+            title = 'Discriminant of a quadratic equation'
+            principle = 'The discriminant determines the nature of the roots of a real quadratic equation.'
+            explanation = 'Its sign tells us how many distinct real solutions the equation has.'
+        else:
+            title = 'Quadratic formula'
+            principle = 'The quadratic formula gives the roots of ax² + bx + c = 0 when a ≠ 0.'
+            explanation = 'Substitute the coefficients to find the values of x that satisfy the equation.'
+        source = ' '.join([principle, explanation, expression])
+        db.add(ContentPage(chapter_id=chapter.id,page_number=1,text=source,char_count=len(source),extraction_quality=1))
+        concept = ContentConcept(chapter_id=chapter.id,concept_id='source_relationship',title=title,formulas=[record],source_pages=[1])
+        db.add(concept)
+        db.flush()
+        with pytest.raises(ValueError, match='not ready for approval'):
+            publish_chapter(db,chapter.id)
+        assert chapter.validation_report['missing_teaching_concept_ids'] == [concept.concept_id]
+        concept.definition = principle
+        concept.core_explanation = explanation
         db.flush();publish_chapter(db,chapter.id);db.commit()
         curriculum=resolve_notes_curriculum(db,chapter.slug,subject=subject,class_level='Class 11')
         unit=curriculum['units'][0];material=retrieve_material(db,curriculum,unit)
         assert not material['missing_subtopics']
         for level in ['new_to_it','know_the_basics','mostly_confident']:
             lesson,_=compiled_lesson(db,curriculum,unit,proficiency=level,material=material)
+            assert lesson['pages'][0]['blocks'][0]['text'] == principle
+            if level == 'new_to_it':
+                assert lesson['pages'][0]['blocks'][1]['text'] == explanation
             text='\n'.join(b['text'] for p in lesson['pages'] for b in p['blocks'])
             assert expression in text and record['conditions'] in text
             assert all(value in text for value in record.get('symbols',{}).values())

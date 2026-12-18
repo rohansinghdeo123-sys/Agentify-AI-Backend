@@ -3,17 +3,22 @@
   "title": "Discovering Sub-atomic Particles",
   "pages": [
     {
-      "title": "Can an atom have smaller pieces?",
+      "title": "Subatomic particles",
       "blocks": [
         {
-          "kind": "explanation",
-          "text": "Rub a plastic comb through dry hair and it can attract tiny paper pieces. Electrical behaviour asks a question that an indivisible, featureless atom cannot answer: what inside matter carries electric charge?",
-          "level": "essential"
+          "kind": "definition",
+          "level": "essential",
+          "text": "Subatomic particles are particles smaller than an atom. The principal constituents of atoms are electrons, protons and neutrons."
         },
         {
           "kind": "explanation",
-          "text": "Scientists investigated this through controlled experiments. Our task is to connect each observation to the particle it reveals, rather than memorising discovery names.",
-          "level": "essential"
+          "level": "foundation",
+          "text": "Electrons carry negative charge, protons carry an equal positive charge and neutrons carry no net charge. A neutral atom has equal numbers of protons and electrons."
+        },
+        {
+          "kind": "example",
+          "level": "essential",
+          "text": "Start with a neutral atom and remove one electron. One positive charge is now unmatched. The atom has become a positively charged ion."
         }
       ],
       "page_number": 1,
@@ -21,11 +26,27 @@
       "source_section_ids": [
         "2.1"
       ],
-      "transition": "Electrical discharge gives us a controlled way to investigate charge inside matter."
+      "transition": "Electrical discharge gives us a controlled way to investigate charge inside matter.",
+      "objective": "Explain what lies inside an atom and how its parts account for electric charge."
     },
     {
-      "title": "Follow a beam through a discharge tube",
+      "title": "Electrons and cathode rays",
       "blocks": [
+        {
+          "kind": "definition",
+          "level": "essential",
+          "text": "An electron is a negatively charged subatomic particle. Cathode rays are streams of electrons."
+        },
+        {
+          "kind": "explanation",
+          "level": "foundation",
+          "text": "A cathode is the negative electrode in a discharge tube. The direction in which the beam bends in an electric field reveals the sign of its charge."
+        },
+        {
+          "kind": "example",
+          "level": "essential",
+          "text": "Send a beam of cathode rays between charged plates. It bends towards the positive plate. Opposite charges attract, so the beam carries negative charge."
+        },
         {
           "kind": "explanation",
           "text": "In a discharge tube, a high voltage is applied between electrodes in gas at very low pressure. The negative electrode is the cathode; the positive electrode is the anode. A beam travels from cathode towards anode.",
@@ -47,7 +68,8 @@
       "source_section_ids": [
         "2.1.1"
       ],
-      "transition": "Now use the beam’s response to electric fields to identify its charge."
+      "transition": "Now use the beam’s response to electric fields to identify its charge.",
+      "objective": "Explain how a beam in a discharge tube provided evidence for electrons."
     },
     {
       "title": "Why cathode rays mean electrons",
@@ -81,8 +103,23 @@
       "transition": "Knowing the charge sign is the first step; the next experiment compares charge with mass."
     },
     {
-      "title": "Measure charge relative to mass",
+      "title": "Charge-to-mass ratio of the electron",
       "blocks": [
+        {
+          "kind": "definition",
+          "level": "essential",
+          "text": "The magnitude of the electron’s charge-to-mass ratio is its charge magnitude divided by its mass."
+        },
+        {
+          "kind": "explanation",
+          "level": "foundation",
+          "text": "For a given electric field, more charge means a stronger force and less mass means a greater acceleration. The deflection therefore depends on both together."
+        },
+        {
+          "kind": "example",
+          "level": "essential",
+          "text": "Compare two particles with the same charge in the same electric field. Both feel the same electric force. The lighter particle accelerates more because its charge-to-mass ratio is larger."
+        },
         {
           "kind": "formula",
           "text": "Thomson studied electron-beam deflection by electric and magnetic fields. His measurement gave the magnitude of the electron charge-to-mass ratio: e/mₑ = 1.758820 × 10¹¹ C kg⁻¹.",
@@ -104,11 +141,27 @@
       "source_section_ids": [
         "2.1.2"
       ],
-      "transition": "A separate charge measurement will let us disentangle the ratio."
+      "transition": "A separate charge measurement will let us disentangle the ratio.",
+      "objective": "Explain what can be inferred from the deflection of electrons in fields."
     },
     {
-      "title": "Oil drops reveal charge magnitude",
+      "title": "Charge on the electron",
       "blocks": [
+        {
+          "kind": "definition",
+          "level": "essential",
+          "text": "The elementary charge e is the positive magnitude of the charge of one electron. An electron carries charge −e."
+        },
+        {
+          "kind": "explanation",
+          "level": "foundation",
+          "text": "An object that gains electrons gains negative charge in whole steps. Comparing many measured charges can reveal the size of a single step."
+        },
+        {
+          "kind": "example",
+          "level": "essential",
+          "text": "Consider an oil drop with two extra electrons. Each adds one negative elementary charge. The drop’s charge is therefore −2e."
+        },
         {
           "kind": "explanation",
           "text": "Millikan measured charged oil drops moving in an electric field. Their charge magnitudes were whole-number multiples of one small charge: |q| = ne, where n is an integer and e ≈ 1.602 × 10⁻¹⁹ C.",
@@ -130,7 +183,8 @@
       "source_section_ids": [
         "2.1.3"
       ],
-      "transition": "With both measurements available, we can calculate the electron mass."
+      "transition": "With both measurements available, we can calculate the electron mass.",
+      "objective": "Explain how measured charges reveal the size of the elementary charge."
     },
     {
       "title": "Calculate an electron mass",
@@ -160,8 +214,23 @@
       "transition": "The negatively charged beam leaves a complementary question: what carries positive charge?"
     },
     {
-      "title": "Positive rays tell a different story",
+      "title": "Protons and neutrons",
       "blocks": [
+        {
+          "kind": "definition",
+          "level": "essential",
+          "text": "A proton is a positively charged particle in an atomic nucleus. A neutron is a nuclear particle with no net electric charge."
+        },
+        {
+          "kind": "explanation",
+          "level": "foundation",
+          "text": "A proton’s charge balances the charge of one electron. Neutrons contribute to the mass of a nucleus without increasing its positive charge."
+        },
+        {
+          "kind": "example",
+          "level": "essential",
+          "text": "Compare a proton with a neutron in a uniform electric field. The positive proton experiences an electric force. The neutron has no net charge, so it does not experience the same deflection."
+        },
         {
           "kind": "explanation",
           "text": "In a modified discharge tube, a perforated cathode lets positive particles pass through its holes. These canal rays bend oppositely to electrons in an electric field. They are positive ions of the gas.",
@@ -183,7 +252,8 @@
       "source_section_ids": [
         "2.1.4"
       ],
-      "transition": "Positive ions do not account for every nuclear particle; neutrality needs its own investigation."
+      "transition": "Positive ions do not account for every nuclear particle; neutrality needs its own investigation.",
+      "objective": "Distinguish the two main particles of the nucleus by their charge."
     },
     {
       "title": "Find an electrically neutral particle",

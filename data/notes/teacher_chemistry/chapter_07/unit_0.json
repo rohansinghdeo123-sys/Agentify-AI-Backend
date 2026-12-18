@@ -2,44 +2,54 @@
   "unit_id": "unit_ncert_class_11_chemistry_chapter_7_redox_reactions_5e91d09a63",
   "pages": [
     {
-      "title": "The copper coating tells a transfer story",
+      "title": "Redox reactions",
       "blocks": [
         {
-          "kind": "explanation",
+          "kind": "definition",
           "level": "essential",
-          "text": " Put zinc into a suitable copper(II) salt solution and copper deposits while zinc enters solution. No oxygen gas is required. We need an idea of oxidation and reduction broader than simply adding or removing oxygen."
+          "text": "A redox reaction is a chemical reaction in which oxidation and reduction occur together."
         },
         {
           "kind": "explanation",
+          "level": "foundation",
+          "text": "The word redox combines reduction and oxidation. An electron is a tiny particle with negative charge, written e⁻. When one particle gives up electrons, another must take them in."
+        },
+        {
+          "kind": "terms",
           "level": "essential",
-          "text": " Redox reactions couple oxidation with reduction. One species supplies electrons while another accepts them, so the changes must occur together."
+          "text": "In an electron transfer, oxidation means losing electrons and reduction means gaining electrons."
         },
         {
           "kind": "prerequisite",
           "level": "foundation",
-          "text": "An ion is an atom or group of atoms with a net charge. The superscript 2+ in Cu²⁺ means the copper ion has two units of positive charge. The symbol e⁻ means one electron, with one unit of negative charge."
+          "text": "An ion is an atom or group of atoms with a net charge. The superscript 2+ in Cu²⁺ means that the copper ion has two units of positive charge."
+        },
+        {
+          "kind": "example",
+          "level": "essential",
+          "text": "In a copper(II) salt solution, a zinc atom loses two electrons and enters the solution as Zn²⁺. This is oxidation.\nOne Cu²⁺ ion gains those two electrons and becomes a copper atom. This is reduction.\nThe copper atoms form a coating on the zinc. Both changes occur together without oxygen gas."
         }
       ],
       "source_section_ids": [
         "unit_ncert_class_11_chemistry_chapter_7_redox_reactions_2f5781f864"
       ],
-      "transition": "Start with the older oxygen and hydrogen descriptions before broadening them.",
+      "transition": "Next, see how adding or removing oxygen helped chemists recognise some redox reactions.",
       "id": "chem11-ch07-u01-p01",
       "page_number": 1,
-      "objectives": {
-        "new_to_it": "Follow an electron from zinc to a copper ion and connect the transfer to the copper coating.",
-        "know_the_basics": "Use the zinc–copper reaction to relate the two half-reactions to each substance’s role.",
-        "mostly_confident": "Predict the favourable transfer direction and justify the agents using the half-reactions."
-      },
       "practice": [
         {
           "question": "Zinc enters solution and copper deposits. What does that observation show about the need for oxygen gas?",
           "difficulty": "foundation",
           "evidence": [
-            0
+            4
           ]
         }
-      ]
+      ],
+      "objectives": {
+        "new_to_it": "Explain why oxidation and reduction happen together in a redox reaction.",
+        "know_the_basics": "Relate electron loss and gain to the two parts of a redox reaction.",
+        "mostly_confident": "Check a redox reaction by matching the electrons lost and gained."
+      }
     },
     {
       "title": "The classical definitions describe familiar reactions",
@@ -216,22 +226,27 @@
       ]
     },
     {
-      "title": "Shared electrons can be assigned for bookkeeping",
+      "title": "Oxidation numbers in covalent compounds",
       "blocks": [
-        {
-          "kind": "explanation",
-          "level": "essential",
-          "text": " In water, electrons are shared unequally rather than hydrogen atoms literally becoming isolated H⁺ ions inside the molecule. To track redox changes, we formally assign bonding electrons to the more electronegative atom."
-        },
         {
           "kind": "definition",
           "level": "essential",
-          "text": " Oxidation number is the resulting formal oxidation-state assignment. It helps recognise electron redistribution in covalent compounds, but it is not automatically the real charge on an atom."
+          "text": "An oxidation number is the formal charge assigned to an atom when electrons in each bond are assigned to the more electronegative partner or shared equally between identical atoms."
+        },
+        {
+          "kind": "explanation",
+          "level": "foundation",
+          "text": "It is a counting rule. It lets us compare atoms before and after a reaction even when the electrons have not been completely transferred."
         },
         {
           "kind": "prerequisite",
           "level": "foundation",
           "text": "A covalent bond involves shared electrons. Electronegativity describes how strongly an atom attracts those shared electrons. Assigning them for oxidation-number bookkeeping does not change how the bond actually behaves."
+        },
+        {
+          "kind": "example",
+          "level": "essential",
+          "text": "In H₂O, oxygen attracts the shared electrons more strongly than hydrogen. Assign the bonding electrons to oxygen for counting. Each hydrogen is assigned +1 and oxygen −2, although the water molecule contains shared bonds."
         }
       ],
       "source_section_ids": [
@@ -239,7 +254,8 @@
       ],
       "transition": "Use consistent rules before solving a charge-balance equation.",
       "id": "chem11-ch07-u01-p07",
-      "page_number": 7
+      "page_number": 7,
+      "objective": "Explain how to keep track of electrons in a shared bond."
     },
     {
       "title": "Rules and important exceptions",

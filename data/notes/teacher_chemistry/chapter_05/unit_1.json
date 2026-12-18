@@ -2,12 +2,22 @@
   "unit_id": "unit_ncert_class_11_chemistry_chapter_5_thermodynamics_9cbe0ae807",
   "pages": [
     {
-      "title": "One warming effect, two routes",
+      "title": "Internal energy, heat and work",
       "blocks": [
         {
-          "kind": "explanation",
+          "kind": "definition",
           "level": "essential",
-          "text": " Water can warm when placed on a hot plate or when stirred by a paddle in an insulated vessel. The same temperature rise can be reached through different transfers. We need a rule that counts both without treating either as a substance stored in water."
+          "text": "Internal energy is the total microscopic kinetic and potential energy of a system. It is a state function, so its change depends only on the initial and final states."
+        },
+        {
+          "kind": "explanation",
+          "level": "foundation",
+          "text": "Particles have energy because they move and interact. Heat is energy transferred because of a temperature difference. Work transfers energy by other means, such as a moving paddle."
+        },
+        {
+          "kind": "example",
+          "level": "essential",
+          "text": "Heat a sample of water on a hot plate. Now consider stirring water in an insulated container. Both can raise the internal energy, but the first transfers energy by heating and the second by doing work."
         },
         {
           "kind": "definition",
@@ -20,7 +30,8 @@
       ],
       "transition": "The energy account becomes a conservation equation.",
       "id": "chem11-ch05-u02-p01",
-      "page_number": 1
+      "page_number": 1,
+      "objective": "Distinguish the energy a system has from the ways it can exchange energy."
     },
     {
       "title": "The first law is an energy balance",

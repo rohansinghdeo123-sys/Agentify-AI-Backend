@@ -4,23 +4,29 @@
     {
       "page_number": 1,
       "id": "teacher-ch8-unit8-page01",
-      "title": "Complete the composition, then read the structure",
+      "title": "Estimating phosphorus and oxygen",
       "source_section_ids": [
         "unit_ncert_class_11_chemistry_chapter_8_organic_chemistry_some_basic_principles_and_techniques_f65169a9cd"
       ],
       "blocks": [
         {
-          "kind": "example",
-          "text": "Knowing carbon, hydrogen and nitrogen percentages may still leave phosphorus or oxygen unaccounted for. Elemental analysis completes the composition; bonding then explains the arrangement. This mapped final section links those tasks with a focused review of carbon geometry and electron movement.",
-          "level": "essential"
+          "kind": "definition",
+          "level": "essential",
+          "text": "Gravimetric estimation determines the amount of an element from the mass of a compound of known composition containing that element."
         },
         {
           "kind": "explanation",
-          "text": "Keep measurement evidence distinct from structural interpretation. A phosphorus precipitate gives an elemental mass through stoichiometry. Hybridisation and reaction mechanisms describe how atoms bond and how electrons move; they cannot replace an actual composition measurement.",
-          "level": "essential"
+          "level": "foundation",
+          "text": "A precipitate is a solid that separates from a solution. If all the element enters a known solid, weighing it lets us calculate how much of the element was present."
+        },
+        {
+          "kind": "example",
+          "level": "essential",
+          "text": "Convert the phosphorus in the sample to phosphate and obtain a solid of known composition. Measure the mass of the final solid. Multiply by its phosphorus mass fraction to recover the mass of phosphorus."
         }
       ],
-      "transition": "Phosphorus is measured by converting it into a precipitate of known composition."
+      "transition": "Phosphorus is measured by converting it into a precipitate of known composition.",
+      "objective": "Explain how a measured compound can reveal the phosphorus content of a sample."
     },
     {
       "page_number": 2,

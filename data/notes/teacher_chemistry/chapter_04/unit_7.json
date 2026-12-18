@@ -3,17 +3,22 @@
   "title": "Molecular Orbitals, Bond Order and Magnetism",
   "pages": [
     {
-      "title": "Why is oxygen attracted to a magnet?",
+      "title": "Molecular orbitals and bond order",
       "blocks": [
         {
-          "kind": "explanation",
-          "text": "A simple Lewis picture pairs all electrons in O₂, yet oxygen is paramagnetic: it is attracted by a magnetic field. Molecular orbital occupation explains the unpaired electrons behind this observation.",
-          "level": "essential"
+          "kind": "definition",
+          "level": "essential",
+          "text": "A molecular orbital is a one-electron state extending over a molecule. Bonding orbitals stabilise a bond, while antibonding orbitals oppose bonding."
         },
         {
           "kind": "explanation",
-          "text": "We will fill allowed molecular states, count bonding and antibonding electrons, then predict both bond order and magnetic behaviour. Counting alone is not enough; orbital energy order matters.",
-          "level": "essential"
+          "level": "foundation",
+          "text": "Bond order counts half the difference between the numbers of bonding and antibonding electrons. An unpaired electron occupies an orbital alone and contributes to attraction by a magnetic field."
+        },
+        {
+          "kind": "example",
+          "level": "essential",
+          "text": "In H₂ the two electrons occupy a bonding orbital and the antibonding orbital is empty. Subtract zero from two and divide by two. The bond order is one."
         }
       ],
       "page_number": 1,
@@ -21,7 +26,8 @@
       "source_section_ids": [
         "unit_ncert_class_11_chemistry_chapter_4_chemical_bonding_and_molecular_structure_bd9a540096"
       ],
-      "transition": "Identify the molecular states before placing any electrons."
+      "transition": "Identify the molecular states before placing any electrons.",
+      "objective": "Explain how electron occupancy affects bond strength and magnetism."
     },
     {
       "title": "Distinguish sigma and pi molecular orbitals",

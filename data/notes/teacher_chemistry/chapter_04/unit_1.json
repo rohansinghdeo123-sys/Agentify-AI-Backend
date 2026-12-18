@@ -3,17 +3,22 @@
   "title": "Ionic Stability, Bond Parameters and Resonance",
   "pages": [
     {
-      "title": "Why does making ions produce a stable salt?",
+      "title": "Ionic bonding and lattice stability",
       "blocks": [
         {
-          "kind": "explanation",
-          "text": "Removing an electron from a gaseous metal costs energy. If ion formation alone were the story, some familiar salts would seem unfavourable. The missing contribution is the stability of the whole ionic crystal.",
-          "level": "essential"
+          "kind": "definition",
+          "level": "essential",
+          "text": "An ionic bond is the electrostatic attraction between oppositely charged ions."
         },
         {
           "kind": "explanation",
-          "text": "We then need bond parameters to describe covalent structures quantitatively: how far apart atoms sit, how strongly they are held and how their electrons are shared.",
-          "level": "essential"
+          "level": "foundation",
+          "text": "An ion is a particle with a net electric charge. Positive and negative ions attract one another. In a solid they can form a repeating arrangement called a lattice."
+        },
+        {
+          "kind": "example",
+          "level": "essential",
+          "text": "Sodium can lose an electron to form Na⁺ and chlorine can gain it to form Cl⁻. The oppositely charged ions attract one another. Forming the crystal lattice releases energy."
         }
       ],
       "page_number": 1,
@@ -21,7 +26,8 @@
       "source_section_ids": [
         "unit_ncert_class_11_chemistry_chapter_4_chemical_bonding_and_molecular_structure_93c366cd39"
       ],
-      "transition": "Write the gas-phase ion steps before considering the crystal."
+      "transition": "Write the gas-phase ion steps before considering the crystal.",
+      "objective": "Explain what holds an ionic solid together."
     },
     {
       "title": "Separate the ion-formation steps",
@@ -71,17 +77,22 @@
       "transition": "Describe measurable distances and angles as well as energies."
     },
     {
-      "title": "Measure bond length and angle",
+      "title": "Bond length and bond angle",
       "blocks": [
         {
-          "kind": "explanation",
+          "kind": "definition",
           "text": "Bond length is the equilibrium distance between bonded nuclei. In a homonuclear single bond, the covalent radius is half this distance. In a polyatomic molecule, bond angle describes the angle between bond directions at an atom.",
           "level": "essential"
         },
         {
           "kind": "explanation",
-          "text": "A 198 pm Cl–Cl distance gives 99 pm per covalent radius. Angles such as those in a water molecule carry shape information that a two-dimensional connectivity diagram cannot supply.",
-          "level": "essential"
+          "level": "foundation",
+          "text": "Length tells us how far apart two bonded nuclei are. Angle tells us how two bonds spread out from a shared atom."
+        },
+        {
+          "kind": "example",
+          "level": "essential",
+          "text": "Two identical chlorine atoms have equal shares of their Cl–Cl bond length. Divide 198 pm by two. Each covalent radius is 99 pm, where pm means picometre."
         }
       ],
       "page_number": 4,
@@ -90,7 +101,8 @@
         "unit_ncert_class_11_chemistry_chapter_4_chemical_bonding_and_molecular_structure_93c366cd39",
         "unit_ncert_class_11_chemistry_chapter_4_chemical_bonding_and_molecular_structure_d7fc888c32"
       ],
-      "transition": "Breaking a gaseous bond gives a quantitative measure of its strength."
+      "transition": "Breaking a gaseous bond gives a quantitative measure of its strength.",
+      "objective": "Distinguish the distance between nuclei from the angle between bonds."
     },
     {
       "title": "Interpret bond enthalpy",

@@ -2,17 +2,27 @@
   "unit_id": "unit_ncert_class_11_chemistry_chapter_6_equilibrium_bcb5423f24",
   "pages": [
     {
-      "title": "A disturbed mixture gains a direction",
+      "title": "Le Chatelier’s principle",
       "blocks": [
-        {
-          "kind": "explanation",
-          "level": "essential",
-          "text": " Removing ammonia from its equilibrium mixture can encourage more ammonia to form. The composition ratio has changed, creating a temporary driving force even though the equilibrium rule at that temperature is unchanged."
-        },
         {
           "kind": "definition",
           "level": "essential",
-          "text": " Le Chatelier’s principle says an equilibrium disturbed by changed conditions shifts in a direction tending to reduce the disturbance. Comparing Q with K explains the direction more precisely."
+          "text": "Le Chatelier’s principle states that when a system at equilibrium is disturbed, its composition shifts in a direction that tends to counteract the disturbance."
+        },
+        {
+          "kind": "explanation",
+          "level": "foundation",
+          "text": "A reversible reaction can proceed in both directions. A disturbance can make one direction temporarily faster until the two rates become equal again."
+        },
+        {
+          "kind": "example",
+          "level": "essential",
+          "text": "Remove some ammonia from an equilibrium mixture of nitrogen, hydrogen and ammonia at fixed temperature and volume. The rate of ammonia decomposition falls. More ammonia then forms than decomposes until equilibrium is restored."
+        },
+        {
+          "kind": "explanation",
+          "level": "essential",
+          "text": "Compare the reaction quotient Q, the ratio for the current mixture, with its equilibrium value K to predict the direction of change."
         }
       ],
       "source_section_ids": [
@@ -20,7 +30,8 @@
       ],
       "transition": "Connect that ratio to the thermodynamic driving force.",
       "id": "chem11-ch06-u04-p01",
-      "page_number": 1
+      "page_number": 1,
+      "objective": "Predict the direction a reversible reaction shifts after a disturbance."
     },
     {
       "title": "Gibbs energy connects composition and equilibrium",

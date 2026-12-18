@@ -4,26 +4,26 @@
     {
       "page_number": 1,
       "id": "laws-01",
-      "title": "What can measurements tell us about a reaction?",
+      "title": "Laws of chemical combination",
       "source_section_ids": [
         "1.5",
         "1.5.1"
       ],
       "blocks": [
         {
+          "kind": "definition",
+          "level": "essential",
+          "text": "The laws of chemical combination describe regular patterns in the masses or gas volumes of substances involved in chemical reactions."
+        },
+        {
+          "kind": "explanation",
+          "level": "foundation",
+          "text": "Reactants are the starting substances and products are the substances formed. Comparing their measured amounts reveals patterns even when their appearance changes."
+        },
+        {
           "kind": "example",
-          "text": "Imagine mixing two substances inside a sealed flask and weighing the whole flask before and after they react. The colour may change, or a gas may appear. But what should happen to the total mass?",
-          "level": "essential"
-        },
-        {
-          "kind": "explanation",
-          "text": "To answer that question, chemists compared measurements rather than relying only on appearances. A reactant is a starting substance; a product is a substance formed. Measuring both reveals patterns that repeated experiments can test.",
-          "level": "essential"
-        },
-        {
-          "kind": "explanation",
-          "text": "The laws of chemical combination describe five such patterns. Some compare masses; others compare gas volumes. First ask what quantity is being measured. That one decision prevents many mix-ups.",
-          "level": "essential"
+          "level": "essential",
+          "text": "Weigh a sealed flask before and after a reaction that produces gas. The gas stays inside, so the total mass stays the same. This is conservation of mass."
         },
         {
           "kind": "connection",
@@ -31,7 +31,8 @@
           "level": "foundation"
         }
       ],
-      "transition": "Start with the simplest question: can a reaction change the total mass?"
+      "transition": "Start with the simplest question: can a reaction change the total mass?",
+      "objective": "Recognise what chemists measure to discover how substances combine."
     },
     {
       "page_number": 2,
@@ -67,20 +68,25 @@
     {
       "page_number": 3,
       "id": "laws-03",
-      "title": "A pure compound has a fixed recipe",
+      "title": "Law of definite proportions",
       "source_section_ids": [
         "1.5.2"
       ],
       "blocks": [
         {
-          "kind": "example",
-          "text": "Would a natural sample of a pure compound and a laboratory-made sample have different proportions of elements? Proust compared natural and synthetic cupric carbonate to investigate exactly this question.",
-          "level": "essential"
-        },
-        {
           "kind": "definition",
           "text": "The law of definite proportions, also called the law of definite composition, states that a given compound always contains exactly the same proportion of elements by mass, irrespective of its source.",
           "level": "essential"
+        },
+        {
+          "kind": "explanation",
+          "level": "foundation",
+          "text": "In a pure compound, changing the sample size changes the mass of each element in the same proportion. Doubling the sample doubles the mass of each element, so the mass ratio stays the same."
+        },
+        {
+          "kind": "example",
+          "level": "essential",
+          "text": "Compare natural and laboratory samples of pure copper(II) carbonate, as in Proust’s comparison. Measure the mass fraction of copper in each. The fractions agree because both samples are the same pure compound."
         },
         {
           "kind": "example",
@@ -98,25 +104,31 @@
           "level": "essential"
         }
       ],
-      "transition": "Fixed composition describes one compound. Two elements can also form more than one compound."
+      "transition": "Fixed composition describes one compound. Two elements can also form more than one compound.",
+      "objective": "Recognise the fixed ratio of elements by mass in a pure compound."
     },
     {
       "page_number": 4,
       "id": "laws-04",
-      "title": "Same elements, different compounds",
+      "title": "Law of multiple proportions",
       "source_section_ids": [
         "1.5.3"
       ],
       "blocks": [
         {
-          "kind": "example",
-          "text": "Water and hydrogen peroxide both contain hydrogen and oxygen. Their existence raises a new question: how do their compositions differ while each compound still has a fixed composition?",
-          "level": "essential"
-        },
-        {
           "kind": "definition",
           "text": "The law of multiple proportions states that when two elements form more than one compound, the masses of one element that combine with a fixed mass of the other are in the ratio of small whole numbers.",
           "level": "essential"
+        },
+        {
+          "kind": "explanation",
+          "level": "foundation",
+          "text": "Keep the amount of one element the same in both compounds. Then compare the masses of the other element as a ratio."
+        },
+        {
+          "kind": "example",
+          "level": "essential",
+          "text": "Compare water and hydrogen peroxide using the same mass of hydrogen. Hydrogen peroxide contains twice as much oxygen for that mass of hydrogen. The oxygen masses are therefore in the simple ratio 1 to 2."
         },
         {
           "kind": "worked_example",
@@ -134,7 +146,8 @@
           "level": "essential"
         }
       ],
-      "transition": "Let’s check that the three mass-based laws answer different questions."
+      "transition": "Let’s check that the three mass-based laws answer different questions.",
+      "objective": "Compare the masses of one element that combine with a fixed mass of another."
     },
     {
       "page_number": 5,
@@ -177,20 +190,25 @@
     {
       "page_number": 6,
       "id": "laws-06",
-      "title": "Gas volumes combine in simple ratios",
+      "title": "Gay Lussac’s law of gaseous volumes",
       "source_section_ids": [
         "1.5.4"
       ],
       "blocks": [
         {
-          "kind": "example",
-          "text": "Suppose measured hydrogen and oxygen gases react to form water vapour. NCERT gives 100 mL hydrogen, 50 mL oxygen and 100 mL water vapour. Why are these volumes useful only under matching conditions?",
-          "level": "essential"
-        },
-        {
           "kind": "definition",
           "text": "Gay Lussac’s law of gaseous volumes states that gases combine, and gaseous products are formed, in simple whole-number ratios by volume, provided all gas volumes are measured at the same temperature and pressure.",
           "level": "essential"
+        },
+        {
+          "kind": "explanation",
+          "level": "foundation",
+          "text": "Measure all gas volumes under matching conditions. Dividing by a common factor reveals the small whole numbers."
+        },
+        {
+          "kind": "example",
+          "level": "essential",
+          "text": "Take 100 mL of hydrogen and 50 mL of oxygen reacting to give 100 mL of water vapour, all measured at the same temperature and pressure. Divide all three volumes by 50 mL. The ratio is 2 to 1 to 2."
         },
         {
           "kind": "worked_example",
@@ -208,25 +226,31 @@
           "level": "essential"
         }
       ],
-      "transition": "Avogadro supplied the particle-level idea needed to understand this volume pattern."
+      "transition": "Avogadro supplied the particle-level idea needed to understand this volume pattern.",
+      "objective": "Find the simplest volume ratio for gases reacting at the same temperature and pressure."
     },
     {
       "page_number": 7,
       "id": "laws-07",
-      "title": "Equal gas volumes: count molecules, not atoms",
+      "title": "Avogadro’s law",
       "source_section_ids": [
         "1.5.5"
       ],
       "blocks": [
         {
-          "kind": "example",
-          "text": "Imagine equal-sized boxes containing different gases at the same temperature and pressure. Could one box contain more molecules simply because its gas is a different substance?",
-          "level": "essential"
-        },
-        {
           "kind": "definition",
           "text": "Avogadro’s law states that equal volumes of all gases at the same temperature and pressure contain equal numbers of molecules. Molecules are groups of chemically bonded atoms that act as separate units.",
           "level": "essential"
+        },
+        {
+          "kind": "explanation",
+          "level": "foundation",
+          "text": "At the same temperature and pressure, equal volumes of ideal gases contain equal numbers of particles, even if individual particles have different masses."
+        },
+        {
+          "kind": "example",
+          "level": "essential",
+          "text": "Compare equal volumes of hydrogen and oxygen treated as ideal gases at the same temperature and pressure. They contain equal numbers of molecules. Their masses differ because each oxygen molecule is heavier than each hydrogen molecule."
         },
         {
           "kind": "explanation",
@@ -244,16 +268,32 @@
           "level": "essential"
         }
       ],
-      "transition": "These experimental laws encouraged Dalton to propose a model of matter made of atoms."
+      "transition": "These experimental laws encouraged Dalton to propose a model of matter made of atoms.",
+      "objective": "Connect gas volume to molecule count at fixed temperature and pressure."
     },
     {
       "page_number": 8,
       "id": "laws-08",
-      "title": "Dalton’s atomic model: four connected ideas",
+      "title": "Dalton’s atomic theory",
       "source_section_ids": [
         "1.6"
       ],
       "blocks": [
+        {
+          "kind": "definition",
+          "level": "essential",
+          "text": "Dalton’s atomic theory is a historical model in which matter consists of atoms that combine in simple whole-number ratios and rearrange in chemical reactions."
+        },
+        {
+          "kind": "explanation",
+          "level": "foundation",
+          "text": "The model treats each atom as a whole unit in a reaction. Changing the way these units combine explains how new substances can form."
+        },
+        {
+          "kind": "example",
+          "level": "essential",
+          "text": "A water molecule contains two hydrogen atoms and one oxygen atom. A second water molecule has the same counts. Doubling the number of molecules therefore preserves the ratio of the elements."
+        },
         {
           "kind": "explanation",
           "text": "A law summarises a repeated observation. A theory tries to explain observations through a connected model. Dalton’s historical atomic theory offered a particle picture behind the combination laws.",
@@ -285,7 +325,8 @@
           "level": "foundation"
         }
       ],
-      "transition": "Now test what this model explains—and what it leaves unanswered."
+      "transition": "Now test what this model explains—and what it leaves unanswered.",
+      "objective": "Explain how Dalton used atoms to account for patterns in chemical combination."
     },
     {
       "page_number": 9,

@@ -57,16 +57,35 @@ def test_fixing_source_content_clears_only_the_current_notes_blocker(db):
 
 @pytest.mark.parametrize('teaching',[
     {'definition':'A source definition.'},
-    {'core_explanation':'A verified source explanation.'},
-    {'key_points':['A verified key idea.']},
+    {'core_explanation':'A root is a value that makes the equation true.'},
+    {'key_points':['A quadratic equation has degree two.']},
+])
+def test_source_fields_can_supply_a_concept_opening(db,teaching):
+    chapter,_=chapter_with_topic(db,'Mathematics',**teaching)
+    approved=approve_chapter(db,chapter.id)
+    assert approved.validation_report['notes_ready'] is True
+    assert approved.validation_report['ready_for_approval'] is True
+
+
+@pytest.mark.parametrize('teaching',[
+    {'definition':'Imagine throwing a ball across the field.'},
+    {'definition':'F = ma'},
+    {'definition':'Zn + Cu²⁺ → Zn²⁺ + Cu'},
+    {'core_explanation':'In 1900 a new observation was made.'},
     {'formulas':['F = ma']},
     {'examples':['Given m = 2 kg and a = 3 m s⁻², F = 6 N.']},
     {'properties':['The leading coefficient is nonzero.']},
     {'applications':['Quadratic equations can model rectangular area.']},
     {'common_mistakes':[{'mistake':'Using zero as the leading coefficient.','correction':'The leading coefficient must be nonzero.'}]},
 ])
-def test_every_existing_reader_teaching_field_can_supply_a_future_topic(db,teaching):
-    chapter,_=chapter_with_topic(db,'Mathematics',**teaching)
+def test_supporting_content_needs_a_concept_before_publication(db,teaching):
+    chapter,topic=chapter_with_topic(db,'Mathematics',**teaching)
+    with pytest.raises(ValueError, match='not ready for approval'):
+        approve_chapter(db,chapter.id)
+    assert chapter.validation_report['notes_ready'] is False
+    assert any('missing_concept_opening' in issue.get('issues', []) for issue in chapter.validation_report['issues'])
+    topic.definition='A quadratic equation is a polynomial equation of degree two.'
+    db.flush()
     approved=approve_chapter(db,chapter.id)
     assert approved.validation_report['notes_ready'] is True
     assert approved.validation_report['ready_for_approval'] is True

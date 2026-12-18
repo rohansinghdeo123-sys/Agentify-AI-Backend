@@ -2,17 +2,22 @@
   "unit_id": "unit_ncert_class_11_chemistry_chapter_5_thermodynamics_7225630c18",
   "pages": [
     {
-      "title": "Dissolving need not warm the water",
+      "title": "Enthalpy of solution",
       "blocks": [
-        {
-          "kind": "explanation",
-          "level": "essential",
-          "text": " Some substances cool water when they dissolve; others warm it. Both outcomes require an energy account that includes separating particles and forming new interactions with the solvent. Dissolving is not simply breaking the solid apart."
-        },
         {
           "kind": "definition",
           "level": "essential",
-          "text": " Enthalpy of solution is the enthalpy change when one mole of solute dissolves in a specified amount of solvent under stated conditions. The amount of solvent matters because interactions change with concentration."
+          "text": "Enthalpy of solution is the enthalpy change when one mole of a solute dissolves in a specified amount of solvent under stated conditions."
+        },
+        {
+          "kind": "explanation",
+          "level": "foundation",
+          "text": "The solute is what dissolves and the solvent is the liquid it dissolves in. Separating particles requires energy, while attractions between solute and solvent release energy."
+        },
+        {
+          "kind": "example",
+          "level": "essential",
+          "text": "Consider an ionic salt dissolving in water. Separating the ions costs energy and surrounding them with water releases energy. If the energy cost is greater, dissolution absorbs heat and the mixture can cool."
         }
       ],
       "source_section_ids": [
@@ -20,7 +25,8 @@
       ],
       "transition": "For an ionic solute, imagine two stages leading to the same solution.",
       "id": "chem11-ch05-u06-p01",
-      "page_number": 1
+      "page_number": 1,
+      "objective": "Explain why dissolving a substance can warm or cool a solution."
     },
     {
       "title": "Separate the lattice, then hydrate the ions",

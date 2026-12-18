@@ -2,17 +2,22 @@
   "unit_id": "unit_ncert_class_11_chemistry_chapter_7_redox_reactions_7311025523",
   "pages": [
     {
-      "title": "Fractions can describe an average, not a fractional electron",
+      "title": "Average oxidation numbers",
       "blocks": [
         {
-          "kind": "explanation",
+          "kind": "definition",
           "level": "essential",
-          "text": " Charge-balance arithmetic sometimes gives an oxidation number such as +8/3. Does that mean an atom loses a fraction of one electron? No. The result can be an average over atoms in different environments or oxidation states."
+          "text": "An average oxidation number is the sum of the oxidation states of atoms of one element divided by the number of those atoms."
+        },
+        {
+          "kind": "explanation",
+          "level": "foundation",
+          "text": "An average can combine different whole-number states. A fraction in the result does not mean that one atom has lost part of an electron."
         },
         {
           "kind": "example",
           "level": "essential",
-          "text": " In Fe₃O₄, oxygen totals −8, so the three Fe total +8 and average +8/3. Its mixed Fe(II)/Fe(III) description contains one Fe at +2 and two at +3 per formula unit."
+          "text": "In Fe₃O₄ the four oxygen atoms contribute a total of −8. The three iron atoms must therefore contribute +8, giving an average of +8/3. One Fe(II) and two Fe(III) per formula unit account for that total."
         }
       ],
       "source_section_ids": [
@@ -21,21 +26,16 @@
       "transition": "A structural example makes the average clearer.",
       "id": "chem11-ch07-u04-p01",
       "page_number": 1,
-      "objectives": {
-        "new_to_it": "Explain why an oxidation number can be an average, then balance atoms and charge.",
-        "know_the_basics": "Choose a balancing method and justify how the reaction medium changes the steps.",
-        "mostly_confident": "Check an ionic equation for charge, matter and electron conservation in the stated medium."
-      },
       "practice": [
         {
           "question": "In Fe₃O₄, how does the total charge assigned to oxygen give an average Fe oxidation number of +8/3?",
           "difficulty": "foundation",
           "evidence": [
-            0,
-            1
+            2
           ]
         }
-      ]
+      ],
+      "objective": "Explain why a calculated oxidation number can be a fraction."
     },
     {
       "title": "Use structure to interpret formal averages",

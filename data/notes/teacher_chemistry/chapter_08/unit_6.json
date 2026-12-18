@@ -4,23 +4,29 @@
     {
       "page_number": 1,
       "id": "teacher-ch8-unit7-page01",
-      "title": "Turn a product mass into an element mass",
+      "title": "Estimating carbon and hydrogen by combustion",
       "source_section_ids": [
         "unit_ncert_class_11_chemistry_chapter_8_organic_chemistry_some_basic_principles_and_techniques_e1d56abbfe"
       ],
       "blocks": [
         {
-          "kind": "example",
-          "text": "A combustion experiment does not weigh the carbon atoms directly. It collects CO2 and H2O, products whose known formulas tell us what fraction of each mass came from carbon or hydrogen. Quantitative analysis is therefore a stoichiometric measurement.",
-          "level": "essential"
+          "kind": "definition",
+          "level": "essential",
+          "text": "Combustion analysis determines the amounts of carbon and hydrogen in a sample by measuring the carbon dioxide and water formed on complete burning."
         },
         {
           "kind": "explanation",
-          "text": "We need the original sample mass, a measured product amount and a balanced chemical relationship. The central calculation is percentage of element = mass of that element / sample mass × 100. The method chosen must convert the element completely into the measured form.",
-          "level": "essential"
+          "level": "foundation",
+          "text": "Each product contains a known share of the element being measured. Its mass lets us work backwards to the mass of that element in the original sample."
+        },
+        {
+          "kind": "example",
+          "level": "essential",
+          "text": "Burn a known mass of an organic compound completely. Each CO₂ molecule contains one carbon atom and each H₂O molecule contains two hydrogen atoms. The amounts of these products therefore reveal the amounts of carbon and hydrogen."
         }
       ],
-      "transition": "The formulas of carbon dioxide and water provide our first conversion factors."
+      "transition": "The formulas of carbon dioxide and water provide our first conversion factors.",
+      "objective": "Trace carbon and hydrogen from an organic sample into measurable products."
     },
     {
       "page_number": 2,

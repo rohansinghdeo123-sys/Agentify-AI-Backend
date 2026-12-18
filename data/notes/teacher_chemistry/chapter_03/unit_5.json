@@ -3,17 +3,22 @@
   "title": "Valence, Anomalous Behaviour and Chemical Reactivity",
   "pages": [
     {
-      "title": "Use a table position to predict chemistry",
+      "title": "Periodicity of valence",
       "blocks": [
         {
-          "kind": "explanation",
-          "text": "Sodium and chlorine sit in the same period but behave very differently. Their outer-shell electron patterns suggest different ways to reach stable arrangements: electron loss, gain or sharing.",
-          "level": "essential"
+          "kind": "definition",
+          "level": "essential",
+          "text": "Valence is the combining capacity of an element. Similar valences recur as the arrangement of outer electrons repeats in the periodic table."
         },
         {
           "kind": "explanation",
-          "text": "Valence and reactivity connect periodic structure with chemical change. The aim is a reasoned prediction, not a claim that all members of a group behave identically.",
-          "level": "essential"
+          "level": "foundation",
+          "text": "Outer electrons are the electrons in the outermost occupied shell. Their number helps predict how an atom can combine with other atoms."
+        },
+        {
+          "kind": "example",
+          "level": "essential",
+          "text": "Sodium has one outer electron and chlorine has seven. Sodium can lose one and chlorine can gain one. Their ions then combine in a one-to-one ratio in NaCl."
         }
       ],
       "page_number": 1,
@@ -21,7 +26,8 @@
       "source_section_ids": [
         "unit_ncert_class_11_chemistry_chapter_3_classification_of_elements_and_periodicity_in_properties_9fa373be9c"
       ],
-      "transition": "Relate common combining capacities to the number of outer electrons."
+      "transition": "Relate common combining capacities to the number of outer electrons.",
+      "objective": "Relate an element’s combining capacity to its outer electrons."
     },
     {
       "title": "Connect main-group valence with outer electrons",

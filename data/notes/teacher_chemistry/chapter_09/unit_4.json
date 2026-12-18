@@ -4,23 +4,29 @@
     {
       "page_number": 1,
       "id": "teacher-ch9-unit5-page01",
-      "title": "A double bond changes the possibilities",
+      "title": "Alkenes and the position of the double bond",
       "source_section_ids": [
         "unit_ncert_class_11_chemistry_chapter_9_hydrocarbons_89ff9c631c"
       ],
       "blocks": [
         {
-          "kind": "example",
-          "text": "But-1-ene and but-2-ene share C4H8 but differ in double-bond position. But-2-ene has an additional spatial distinction because its double bond cannot rotate freely. To name, prepare and react with an alkene correctly, first establish exactly which structure is present.",
-          "level": "essential"
+          "kind": "definition",
+          "level": "essential",
+          "text": "An alkene is a hydrocarbon with a carbon–carbon double bond. In an open chain with just one double bond the general formula is CₙH₂ₙ."
         },
         {
           "kind": "explanation",
-          "text": "This unit develops alkene naming and isomerism, compares preparation routes and then explains elementary additions. Track the C=C location and the groups on each of its carbons rather than treating every compound with formula CₙH₂ₙ as the same molecule.",
-          "level": "essential"
+          "level": "foundation",
+          "text": "Choose the longest chain containing the double bond. Number it from the end that gives the double bond the lower number."
+        },
+        {
+          "kind": "example",
+          "level": "essential",
+          "text": "Take a chain of four carbon atoms. A double bond starting at carbon 1 gives but-1-ene, while one starting at carbon 2 gives but-2-ene. Both have formula C₄H₈ but the double bond is in a different place."
         }
       ],
-      "transition": "A precise alkene name must first locate the double bond."
+      "transition": "A precise alkene name must first locate the double bond.",
+      "objective": "Use the position of a carbon–carbon double bond to name an alkene."
     },
     {
       "page_number": 2,

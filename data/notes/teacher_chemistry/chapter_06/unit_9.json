@@ -2,12 +2,22 @@
   "unit_id": "unit_ncert_class_11_chemistry_chapter_6_equilibrium_43cf13c488",
   "pages": [
     {
-      "title": "Choose the reaction before choosing a formula",
+      "title": "Calculating equilibrium composition",
       "blocks": [
         {
-          "kind": "explanation",
+          "kind": "definition",
           "level": "essential",
-          "text": " A mixed equilibrium question can mention pH, a gas pressure or an insoluble salt. The useful first step is always the same: identify the reaction and the composition it changes. This application sequence practises selecting the method independently."
+          "text": "Equilibrium composition is the amount of each substance present when the forward and reverse reaction rates are equal."
+        },
+        {
+          "kind": "explanation",
+          "level": "foundation",
+          "text": "Start with the amounts you know. The coefficients in the balanced equation tell you how much of each substance appears or disappears as the reaction proceeds."
+        },
+        {
+          "kind": "example",
+          "level": "essential",
+          "text": "For A ⇌ B, each mole of A consumed produces one mole of B. Subtract the amount converted from A and add it to B. The final concentrations must also satisfy the equilibrium constant."
         },
         {
           "kind": "practice",
@@ -20,7 +30,8 @@
       ],
       "transition": "Solve the molecular equilibrium and check its ratio.",
       "id": "chem11-ch06-u10-p01",
-      "page_number": 1
+      "page_number": 1,
+      "objective": "Use the balanced reaction and equilibrium constant to find the amounts present at equilibrium."
     },
     {
       "title": "Case one: equilibrium composition",

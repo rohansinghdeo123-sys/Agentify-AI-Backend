@@ -118,7 +118,7 @@ def _reviewed_sections(db, curriculum, unit, missing):
             'questions':_page_practice(page, blocks) + ([q for q in lesson.get('questions', [])
                 if set(q['source_section_ids']) <= set(ids)] if page['page_number'] == len(lesson['pages']) else []),
             'transition':page.get('transition'),
-            **{k: page[k] for k in ('objectives', 'flow') if k in page},
+            **{k: page[k] for k in ('objective', 'objectives', 'flow') if k in page},
             "mode_practice": practice_by_page.get(page["id"], {}),
             "formative_checks": formative_by_page.get(page["id"], {}),
             "recap_points": practice.get("recap") if page["id"] == lesson["pages"][-1]["id"] else None,
@@ -191,16 +191,27 @@ def ncert_sections(db, curriculum, unit, missing):
         add('definition',concept.definition)
         for text in (concept.core_explanation or '').split('\n\n'):
             add('explanation',text)
+        # Prerequisites can also be internal concept IDs. Only teach actual prose.
+        for text in concept.prerequisites or []:
+            if isinstance(text, str) and len(text.split()) >= 4 and text.strip().endswith('.'):
+                add('prerequisite', text, 'foundation')
+        # Start with the source's simple illustration. A calculation must wait
+        # for the relationship, symbols and conditions used to solve it.
+        examples = concept.examples or []
+        if examples and isinstance(examples[0], str) and not _is_worked_solution(examples[0]) and not concept.formulas:
+            add('example', examples[0])
+            examples = examples[1:]
         for text in concept.key_points or []: add('explanation',text)
         for text in concept.properties or []: add('classification',text)
-        for text in concept.applications or []: add('example',text)
         for supplied in concept.formulas or []:
             for part in formula_blocks(supplied): add(part['kind'],part['text'])
-        for text in concept.examples or []: add('example',text)
+        for text in examples: add('example',text)
+        for text in concept.applications or []: add('example',text)
         for text in concept.common_mistakes or []:
             add('misconception',text if isinstance(text,str) else ' '.join(str(v) for v in text.values() if isinstance(v,str)))
         if blocks:
             sections.append({'id':'ncert-concept:'+concept.concept_id,'title':concept.title,'text':'\n\n'.join(b['text'] for b in blocks),
+                'objective':next(iter(concept.learning_objectives or []), None),
                 'blocks':blocks,'source_type':'NCERT','subtopic_ids':[gap],
                 'daily_checks':[q for q in daily_checks if isinstance(q,dict)] if isinstance(daily_checks,list) else [],
                 'source_pages':concept.source_pages or [],

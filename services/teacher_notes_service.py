@@ -12,11 +12,13 @@ from copy import deepcopy
 from functools import lru_cache
 from pathlib import Path
 
+from services.notes_opening import context_first
+
 ROOT = Path(__file__).resolve().parents[1]
 VERSION = "ncert_teacher_v1"
 SOURCE = "NCERT · teacher explanation"
 LEVELS = {"essential", "foundation", "extension"}
-KINDS = {"explanation", "definition", "example", "formula", "worked_example", "misconception",
+KINDS = {"explanation", "definition", "terms", "example", "formula", "worked_example", "misconception",
          "connection", "practice", "takeaway", "clarification", "prerequisite", "comparison"}
 
 
@@ -193,11 +195,24 @@ def validate_lesson(lesson, unit):
         sections = set(page.get("source_section_ids", []))
         if not sections or not sections <= allowed:
             raise ValueError("Teaching page crosses the assigned NCERT topic")
+        opens_topic = bool(sections - covered)
         covered.update(sections)
         if not page.get("title", "").strip() or "\ufffd" in page["title"] or not page.get("id") or page["id"] in identities:
             raise ValueError("Teaching pages need unique identities and meaningful headings")
         identities.add(page["id"])
         blocks = page.get("blocks", [])
+        if opens_topic:
+            goals = page.get("objectives") or {}
+            if not page.get("objective") and not all(goals.get(mode) for mode in (
+                    "new_to_it", "know_the_basics", "mostly_confident")):
+                raise ValueError("A new topic needs a learning objective")
+            if ([b.get("kind") for b in blocks[:2]] != ["definition", "explanation"]
+                    or blocks[0].get("level") != "essential" or blocks[1].get("level") == "extension"
+                    or context_first(blocks[0].get("text", ""))):
+                raise ValueError("Introduce the mapped concept and its meaning before examples")
+            example = next((b for b in blocks if b.get("kind") == "example"), None)
+            if not example or example.get("level") != "essential":
+                raise ValueError("A new concept needs a guided example in every beginner view")
         if not any(b.get("level") == "essential" for b in blocks):
             raise ValueError("Each page must remain meaningful for all proficiency levels")
         for block in blocks:
@@ -249,6 +264,8 @@ def compile_lesson(curriculum, unit, *, proficiency="new_to_it", style="balanced
     pages = []
     for authored in lesson["pages"]:
         page = deepcopy(authored)
+        page["objective"] = page.get("objectives", {}).get(
+            "new_to_it" if proficiency == "know_a_little" else proficiency, page.get("objective"))
         page["blocks"] = [b for b in page["blocks"] if b["level"] in levels]
         page["source"] = SOURCE
         page["source_pages"] = _source_pages(unit, page["source_section_ids"])

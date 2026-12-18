@@ -179,6 +179,12 @@ def test_future_subject_every_topic_subtopic_and_all_nine_views_are_scoped(futur
                 assert all(p['blocks'] and p['text'].strip() for p in payload['pages'])
                 assert [p['page_number'] for p in payload['pages']]==list(range(1,len(payload['pages'])+1))
                 assert payload['proficiency']==proficiency and payload['explanation_style']==style
+                for sid in allowed:
+                    page = next(p for p in payload['pages'] if sid in p['source_section_ids'])
+                    assert page['objective'] and page['title'] == concepts[sid].title
+                    assert page['blocks'][0]['text'] == concepts[sid].definition
+                    if proficiency == 'new_to_it':
+                        assert page['blocks'][1]['text'] == concepts[sid].core_explanation
         notes=_get(client,chapter,unit)
         assert notes['resolution']=='lesson' and notes['chapter']['subject']==chapter.subject
         assert notes['source_types']==['NCERT']
@@ -191,6 +197,27 @@ def test_future_subject_every_topic_subtopic_and_all_nine_views_are_scoped(futur
     db.commit()
     assert db.query(AdaptiveNoteLesson).count()==9*len(curriculum['units'])
 
+
+
+def test_imported_topic_teaches_its_example_before_more_advanced_details(future):
+    db, _, _, curriculum, concepts = future
+    unit = curriculum['units'][0]
+    source = concepts[unit['ncert_subtopics'][0]['id']]
+    source.formulas = []
+    if curriculum['subject'] == 'Physics':
+        steps = ['A walker moves 12 m east in 3 s.', 'Divide the displacement by the time to get an average velocity of 4 m/s east.']
+        detail = 'The direction of instantaneous velocity is tangent to the path of motion.'
+    else:
+        steps = ['In x² − 5x + 6 = 0 the highest power of x is two.', 'This makes the equation quadratic.']
+        detail = 'The discriminant determines the nature of the roots.'
+    source.examples = ['\n'.join(steps)]
+    source.key_points = [detail]
+    db.commit()
+    lesson, _ = compiled_lesson(db, curriculum, unit, proficiency='new_to_it')
+    blocks = [b for page in lesson['pages'] for b in page['blocks']]
+    assert [b['kind'] for b in blocks[:3]] == ['definition', 'explanation', 'example']
+    assert blocks[2]['worked_steps'] == steps
+    assert blocks[3]['text'] == detail
 
 
 def test_future_planning_notes_progress_exact_ask_ai_and_manual_durations(future):

@@ -3,17 +3,22 @@
   "title": "Metals, Non-metals and Atomic Size",
   "pages": [
     {
-      "title": "Why do neighbouring elements behave differently?",
+      "title": "Metals, non-metals and metalloids",
       "blocks": [
         {
-          "kind": "explanation",
-          "text": "A metal wire conducts electricity and bends; many non-metals behave very differently. Moving across the periodic table gradually changes electronic attraction and the tendency to lose or gain electrons.",
-          "level": "essential"
+          "kind": "definition",
+          "level": "essential",
+          "text": "Metals generally conduct heat and electricity well and can be shaped. Non-metals generally conduct poorly. Metalloids show a mixture of metallic and non-metallic properties."
         },
         {
           "kind": "explanation",
-          "text": "We can organise these broad categories, then use atomic and ionic size to explain some of the differences. Categories are trends, not lists without exceptions.",
-          "level": "essential"
+          "level": "foundation",
+          "text": "We identify these groups by comparing several properties together. Conductivity describes how readily heat or electric charge passes through a material. Malleability means it can be beaten into sheets."
+        },
+        {
+          "kind": "example",
+          "level": "essential",
+          "text": "Copper carries electric current and can be drawn into wires. Both properties fit its classification as a metal. A single property can mislead because some non-metals also conduct electricity."
         }
       ],
       "page_number": 1,
@@ -21,7 +26,8 @@
       "source_section_ids": [
         "unit_ncert_class_11_chemistry_chapter_3_classification_of_elements_and_periodicity_in_properties_5cf5ab3a1e"
       ],
-      "transition": "Describe the broad physical categories before explaining their trends."
+      "transition": "Describe the broad physical categories before explaining their trends.",
+      "objective": "Use physical properties to distinguish the three broad classes of elements."
     },
     {
       "title": "Recognise metallic and non-metallic character",

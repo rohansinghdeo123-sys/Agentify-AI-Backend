@@ -12,6 +12,10 @@ The reader uses the verified NCERT lesson assets and the approved NCERT catalog.
 
 ## Teaching and pagination
 
+The first mapped page for each new concept states a learning objective and teaches the definition or governing principle before any observation, analogy or application. The reviewed lessons give beginners a plain-language explanation, relevant vocabulary and a guided example. The intermediate view uses a reminder and application. The confident view keeps the principle visible and makes the opening example expandable. A new subtopic starts its own page even when the surrounding material would otherwise be combined. This applies to both Today’s Notes and Full Notes. A saved position still resumes at the student's page.
+
+The import prompt asks for source-backed definitions, plain explanations and reasoned examples. A supporting example or formula alone cannot qualify a future topic for publication. Source checks enforce structure and provenance. A subject reviewer must still check factual accuracy against the cited NCERT pages.
+
 `adaptive_content_compiler` uses retrieved structured content or source paragraphs, separates definitions/explanations/examples, preserves scientific expressions, and keeps worked solutions atomic. The three Planning proficiencies vary scaffolding, visible explanation detail, conceptual grouping and difficulty of source-backed activities. Concise views retain complete source reasoning in expandable blocks. Explicit detailed preferences restore support. Definitions, laws, formulas, units, conditions and worked solutions are retained. The compiler does not invent examples or numerical answers to fill a page or time quota.
 
 Pages follow meaningful concept/application/solution boundaries. They may be fewer or more than ten. Pattern interrupts are separate typed cards with source-scoped questions, optional hints and revealed explanations. Revision questions use existing source outcomes and proficiency, attached to a meaningful final page.

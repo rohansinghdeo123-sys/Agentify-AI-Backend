@@ -3,17 +3,22 @@
   "title": "Atomic Models and Nuclear Identity",
   "pages": [
     {
-      "title": "What should an atomic model explain?",
+      "title": "Atomic models",
       "blocks": [
         {
-          "kind": "explanation",
-          "text": "A neutral atom contains negative electrons. Something positive must balance their charge. But where is that positive charge, and how are the particles arranged? A model offers a testable answer.",
-          "level": "essential"
+          "kind": "definition",
+          "level": "essential",
+          "text": "An atomic model describes how the particles and electric charges in an atom are arranged."
         },
         {
           "kind": "explanation",
-          "text": "A useful model explains observations and predicts new ones. When predictions fail, scientists revise the arrangement rather than ignore experimental evidence.",
-          "level": "essential"
+          "level": "foundation",
+          "text": "A model helps us predict observations. If an experiment disagrees with a prediction, we need to reconsider the arrangement."
+        },
+        {
+          "kind": "example",
+          "level": "essential",
+          "text": "A neutral atom contains negatively charged electrons. Their total charge must be balanced by positive charge. A model must therefore account for both kinds of charge and where they are located."
         }
       ],
       "page_number": 1,
@@ -21,15 +26,26 @@
       "source_section_ids": [
         "2.2"
       ],
-      "transition": "Start with the arrangement proposed immediately after electrons were discovered."
+      "transition": "Start with the arrangement proposed immediately after electrons were discovered.",
+      "objective": "Explain what a model of the atom has to account for."
     },
     {
-      "title": "Thomson spreads out positive charge",
+      "title": "Thomson’s atomic model",
       "blocks": [
         {
+          "kind": "definition",
+          "level": "essential",
+          "text": "Thomson’s model describes an atom as a sphere of positive charge with negatively charged electrons embedded in it."
+        },
+        {
           "kind": "explanation",
-          "text": "Thomson pictured an atom as a sphere of uniformly distributed positive charge with electrons embedded in it. Total positive and negative charges balance, explaining a neutral atom.",
-          "level": "essential"
+          "level": "foundation",
+          "text": "The positive charge is spread throughout the sphere. The total negative charge of the electrons balances it."
+        },
+        {
+          "kind": "example",
+          "level": "essential",
+          "text": "Consider an atom with two electrons in this model. Together they carry two negative charge units. The positive sphere must carry two positive charge units to balance them."
         },
         {
           "kind": "explanation",
@@ -47,11 +63,27 @@
       "source_section_ids": [
         "2.2.1"
       ],
-      "transition": "A scattering experiment can distinguish diffuse charge from concentrated charge."
+      "transition": "A scattering experiment can distinguish diffuse charge from concentrated charge.",
+      "objective": "Explain how Thomson’s model accounts for a neutral atom."
     },
     {
-      "title": "Test the arrangement with alpha particles",
+      "title": "Rutherford’s nuclear model",
       "blocks": [
+        {
+          "kind": "definition",
+          "level": "essential",
+          "text": "Rutherford’s nuclear model places nearly all the mass and all the positive charge of an atom in a tiny central nucleus."
+        },
+        {
+          "kind": "explanation",
+          "level": "foundation",
+          "text": "Most of the atom is empty space. A positively charged alpha particle passing close to a positive nucleus experiences strong repulsion."
+        },
+        {
+          "kind": "example",
+          "level": "essential",
+          "text": "Consider a positive alpha particle passing well away from a gold nucleus. It changes direction very little. A much closer approach produces stronger repulsion and can turn the particle back."
+        },
         {
           "kind": "explanation",
           "text": "Rutherford and colleagues directed fast, positive α-particles at thin gold foil. Most passed through without noticeable deflection; some changed direction; a tiny fraction suffered very large deflections or returned.",
@@ -73,7 +105,8 @@
       "source_section_ids": [
         "2.2.2"
       ],
-      "transition": "Match each type of deflection with the part of the atom it reveals."
+      "transition": "Match each type of deflection with the part of the atom it reveals.",
+      "objective": "Relate the scattering of alpha particles to the structure of the atom."
     },
     {
       "title": "Read each observation as evidence",
@@ -107,11 +140,26 @@
       "transition": "The nucleus also gives us a reliable way to identify an element."
     },
     {
-      "title": "Atomic number fixes the element",
+      "title": "Atomic number and mass number",
       "blocks": [
         {
           "kind": "definition",
-          "text": "Atomic number Z is the number of protons in a nucleus. A neutral atom has Z electrons because positive and negative charges balance. Changing the proton number changes the element.",
+          "level": "essential",
+          "text": "Atomic number Z counts protons. Mass number A counts the total number of protons and neutrons in a nucleus."
+        },
+        {
+          "kind": "explanation",
+          "level": "foundation",
+          "text": "Protons identify the element. Subtract their number from the total number of nuclear particles to find the number of neutrons."
+        },
+        {
+          "kind": "example",
+          "level": "essential",
+          "text": "A nucleus containing six protons and six neutrons has atomic number 6. Add both counts to obtain mass number 12. The six protons identify the element as carbon."
+        },
+        {
+          "kind": "explanation",
+          "text": "A neutral atom has Z electrons because positive and negative charges balance. Changing the proton number changes the element.",
           "level": "essential"
         },
         {
@@ -130,7 +178,8 @@
       "source_section_ids": [
         "2.2.3"
       ],
-      "transition": "Apply the nuclear definitions before adjusting an ion’s electron count."
+      "transition": "Apply the nuclear definitions before adjusting an ion’s electron count.",
+      "objective": "Count protons and neutrons from the two numbers used to describe a nucleus."
     },
     {
       "title": "Count particles in an ion",
@@ -159,12 +208,22 @@
       "transition": "Now keep proton number fixed and vary neutron number."
     },
     {
-      "title": "Same element, different neutron counts",
+      "title": "Isotopes and isobars",
       "blocks": [
         {
+          "kind": "definition",
+          "level": "essential",
+          "text": "Isotopes have the same atomic number but different mass numbers. Isobars have the same mass number but different atomic numbers."
+        },
+        {
           "kind": "explanation",
-          "text": "Isotopes have equal atomic number but different mass numbers. Protium, deuterium and tritium all have Z=1 and mass numbers 1, 2, 3, so they contain 0, 1, 2 neutrons respectively.",
-          "level": "essential"
+          "level": "foundation",
+          "text": "Compare protons first, then compare the total of protons and neutrons. Matching one count does not require the other to match."
+        },
+        {
+          "kind": "example",
+          "level": "essential",
+          "text": "Protium, deuterium and tritium all have one proton. Their mass numbers are 1, 2 and 3 because they contain zero, one and two neutrons respectively. They are isotopes of hydrogen."
         },
         {
           "kind": "explanation",
@@ -182,7 +241,8 @@
       "source_section_ids": [
         "2.2.4"
       ],
-      "transition": "A different comparison fixes the total nucleons instead of the proton number."
+      "transition": "A different comparison fixes the total nucleons instead of the proton number.",
+      "objective": "Distinguish atoms with the same proton count from atoms with the same mass number."
     },
     {
       "title": "Same mass number, different elements",
@@ -211,12 +271,22 @@
       "transition": "Correct nuclear identity does not yet solve the electron’s stability problem."
     },
     {
-      "title": "Why Rutherford’s model was incomplete",
+      "title": "Limits of Rutherford’s model",
       "blocks": [
         {
+          "kind": "definition",
+          "level": "essential",
+          "text": "Atomic stability means that an atom can persist without its electrons continuously losing energy and collapsing into the nucleus."
+        },
+        {
           "kind": "explanation",
-          "text": "An electron moving in a circular path accelerates because its direction changes. Classical electromagnetic theory predicts that an accelerating charge emits radiation, losing energy.",
-          "level": "essential"
+          "level": "foundation",
+          "text": "A classical orbit constantly changes the electron’s direction. Classical physics predicts that such a charged particle should radiate energy, which creates a problem for the model."
+        },
+        {
+          "kind": "example",
+          "level": "essential",
+          "text": "Imagine a classical electron moving in a circular orbit. Its changing direction makes it an accelerating charge, so classical theory predicts energy loss by radiation. The shrinking orbit contradicts the observed stability of atoms."
         },
         {
           "kind": "explanation",
@@ -234,7 +304,8 @@
       "source_section_ids": [
         "2.2.5"
       ],
-      "transition": "Separate the model’s lasting experimental conclusions from its failed orbit assumption."
+      "transition": "Separate the model’s lasting experimental conclusions from its failed orbit assumption.",
+      "objective": "Explain why a classical orbit cannot account for atomic stability."
     },
     {
       "title": "Combine evidence with nuclear identity",

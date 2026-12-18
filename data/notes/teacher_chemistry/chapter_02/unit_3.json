@@ -3,17 +3,22 @@
   "title": "Bohr’s Hydrogen Atom",
   "pages": [
     {
-      "title": "Explain why hydrogen selects colours",
+      "title": "Bohr’s model of the hydrogen atom",
       "blocks": [
         {
-          "kind": "explanation",
-          "text": "Hydrogen emits discrete lines, so its electron cannot have every possible energy. Bohr introduced selected allowed electron orbits to explain this evidence for one-electron atoms.",
-          "level": "essential"
+          "kind": "definition",
+          "level": "essential",
+          "text": "Bohr’s model allows the electron in a hydrogen atom to occupy only certain orbits, each with a definite energy."
         },
         {
           "kind": "explanation",
-          "text": "Labelled stair steps give a limited analogy: you may stand on a step, unlike a ramp that permits any height. The analogy concerns allowed energies, not a literal electron climbing stairs.",
-          "level": "essential"
+          "level": "foundation",
+          "text": "These allowed energies are called energy levels. The electron can move between levels by exchanging a definite amount of energy."
+        },
+        {
+          "kind": "example",
+          "level": "essential",
+          "text": "Consider an electron dropping from a higher level to a lower one. The atom emits a packet of light called a photon. Its energy equals the gap between the two levels, giving a particular spectral line."
         }
       ],
       "page_number": 1,
@@ -21,7 +26,8 @@
       "source_section_ids": [
         "2.4"
       ],
-      "transition": "Give each allowed energy state an unambiguous label."
+      "transition": "Give each allowed energy state an unambiguous label.",
+      "objective": "Explain why hydrogen emits light at particular wavelengths."
     },
     {
       "title": "Label stationary states",
@@ -128,8 +134,23 @@
       "transition": "A spectral photon corresponds to a difference between two states."
     },
     {
-      "title": "Use an energy difference for a photon",
+      "title": "Hydrogen line spectrum",
       "blocks": [
+        {
+          "kind": "definition",
+          "level": "essential",
+          "text": "The hydrogen line spectrum consists of wavelengths associated with transitions between allowed electron energy levels in hydrogen."
+        },
+        {
+          "kind": "explanation",
+          "level": "foundation",
+          "text": "A transition is a change from one level to another. Moving up requires energy and moving down releases it as a photon."
+        },
+        {
+          "kind": "example",
+          "level": "essential",
+          "text": "Consider hydrogen dropping from level 3 to level 2. The difference in energy leaves the atom as one photon. That fixed energy difference gives one particular line of the spectrum."
+        },
         {
           "kind": "formula",
           "text": "ΔE_atom=E_final−E_initial is positive for absorption and negative for emission. Photon energy is always positive: E_photon=|ΔE_atom|=hν.",
@@ -151,7 +172,8 @@
       "source_section_ids": [
         "2.4.1"
       ],
-      "transition": "Calculate an actual transition and identify its spectral series."
+      "transition": "Calculate an actual transition and identify its spectral series.",
+      "objective": "Connect a change of energy level with the light emitted or absorbed by hydrogen."
     },
     {
       "title": "Solve the red hydrogen line",
@@ -206,8 +228,23 @@
       "transition": "Successful hydrogen predictions must still be tested against other observations."
     },
     {
-      "title": "Know where the model stops working",
+      "title": "Scope of Bohr’s model",
       "blocks": [
+        {
+          "kind": "definition",
+          "level": "essential",
+          "text": "Bohr’s model gives the principal energy levels of a system with one electron moving around a nucleus."
+        },
+        {
+          "kind": "explanation",
+          "level": "foundation",
+          "text": "With several electrons, each electron feels repulsion from others as well as attraction to the nucleus. The simple one-electron model leaves out that repulsion."
+        },
+        {
+          "kind": "example",
+          "level": "essential",
+          "text": "Count the electrons in a helium ion He⁺. It has one, so the basic model applies. Neutral helium has two interacting electrons, outside this model’s scope."
+        },
         {
           "kind": "explanation",
           "text": "Bohr’s model explains the main hydrogen spectrum and one-electron ions such as He⁺. It does not satisfactorily explain multi-electron spectra, fine spectral structure, or line splitting in electric and magnetic fields.",
@@ -229,7 +266,8 @@
       "source_section_ids": [
         "2.4.2"
       ],
-      "transition": "Review both the model’s useful formulas and its restricted domain."
+      "transition": "Review both the model’s useful formulas and its restricted domain.",
+      "objective": "Decide which atomic spectra Bohr’s energy levels can explain."
     },
     {
       "title": "Keep the useful predictions consistent",

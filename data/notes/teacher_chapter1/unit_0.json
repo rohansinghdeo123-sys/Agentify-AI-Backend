@@ -4,38 +4,34 @@
     {
       "page_number": 1,
       "id": "teacher-ch1-opening-01",
-      "title": "What is changing around you?",
+      "title": "Chemistry and the nature of matter",
       "source_section_ids": [
         "intro.development_of_chemistry"
       ],
       "blocks": [
         {
-          "kind": "example",
-          "text": "Think about milk turning into curd or an iron object developing rust. Something about the material changes. Simply noticing the change is a beginning; chemistry asks what the material contains, what has changed and how we can explain it.",
-          "level": "essential"
-        },
-        {
-          "kind": "explanation",
-          "text": "We need a way to study substances systematically instead of treating each observation as a separate mystery. We compare how substances are prepared, how they behave and how they react with other substances.",
-          "level": "essential"
-        },
-        {
           "kind": "definition",
-          "text": "Chemistry is the branch of science that studies the preparation, properties, structure and reactions of material substances. Composition means what a substance contains; structure means how its constituents are arranged; properties describe its characteristics.",
-          "level": "essential"
-        },
-        {
-          "kind": "connection",
-          "text": "The curd and rust examples matter because chemistry connects familiar observations with explanations about substances. You do not need to know the detailed reactions yet to ask a useful chemical question.",
-          "level": "essential"
+          "level": "essential",
+          "text": "Chemistry studies the composition, structure, properties and reactions of matter."
         },
         {
           "kind": "explanation",
-          "text": "A substance is a kind of material. A reaction is a change in which substances form new substances. These words will become more precise as you study the chapter.",
-          "level": "foundation"
+          "level": "foundation",
+          "text": "Matter has mass and takes up space. Chemistry asks what it contains, how its parts fit together and what happens when they change."
+        },
+        {
+          "kind": "explanation",
+          "level": "foundation",
+          "text": "Composition means what a substance contains, structure means how its parts are arranged and properties are its characteristics. In a chemical reaction, substances change into new substances."
+        },
+        {
+          "kind": "example",
+          "level": "essential",
+          "text": "Iron exposed to moist air can form rust. Rust has different properties from iron because new substances have formed. That makes rusting a chemical change."
         }
       ],
-      "transition": "Before modern explanations developed, people were already learning how to work with materials."
+      "transition": "Before modern explanations developed, people were already learning how to work with materials.",
+      "objective": "Explain what chemistry studies and how to recognise a chemical change."
     },
     {
       "page_number": 2,
@@ -81,11 +77,21 @@
     {
       "page_number": 3,
       "id": "teacher-ch1-opening-03",
-      "title": "Why chemistry matters in everyday life",
+      "title": "Applications of chemistry",
       "source_section_ids": [
         "1.1"
       ],
       "blocks": [
+        {
+          "kind": "definition",
+          "level": "essential",
+          "text": "Applied chemistry uses knowledge of substances and their reactions to solve practical problems."
+        },
+        {
+          "kind": "explanation",
+          "level": "foundation",
+          "text": "First decide what a material needs to do. Its composition and structure help determine whether it has the required properties."
+        },
         {
           "kind": "example",
           "text": "A farmer needs suitable fertilisers, a patient needs a medicine, and an engineer needs a material with useful properties. These situations look different, but each involves choosing or making substances for a purpose.",
@@ -117,25 +123,31 @@
           "level": "foundation"
         }
       ],
-      "transition": "To make those connections, we first need a clear meaning for matter."
+      "transition": "To make those connections, we first need a clear meaning for matter.",
+      "objective": "Connect a substance’s properties to a practical use."
     },
     {
       "page_number": 4,
       "id": "teacher-ch1-opening-04",
-      "title": "What counts as matter?",
+      "title": "Matter",
       "source_section_ids": [
         "1.2"
       ],
       "blocks": [
         {
-          "kind": "example",
-          "text": "A book is easy to point to, but what about the air around it? Air is less easy to see, yet it occupies space. Being visible is not the test for whether something is matter.",
-          "level": "essential"
+          "kind": "definition",
+          "level": "essential",
+          "text": "Matter is anything that has mass and occupies space."
         },
         {
-          "kind": "definition",
-          "text": "Matter is anything that has mass and occupies space. Both conditions matter. Books, water, air and living things are examples because they have mass and take up space.",
-          "level": "essential"
+          "kind": "explanation",
+          "level": "foundation",
+          "text": "Both tests apply even when you cannot see the material. Mass tells us how much matter there is and volume tells us how much space it occupies."
+        },
+        {
+          "kind": "example",
+          "level": "essential",
+          "text": "Air fills an inflated balloon, so it occupies space. The air also adds mass to the balloon. Air therefore satisfies both tests for matter."
         },
         {
           "kind": "explanation",
@@ -158,20 +170,31 @@
           "level": "essential"
         }
       ],
-      "transition": "Now compare how the particles are arranged in the three familiar physical states."
+      "transition": "Now compare how the particles are arranged in the three familiar physical states.",
+      "objective": "Decide whether something counts as matter."
     },
     {
       "page_number": 5,
       "id": "teacher-ch1-opening-05",
-      "title": "Why solids, liquids and gases behave differently",
+      "title": "States of matter",
       "source_section_ids": [
         "1.2.1"
       ],
       "blocks": [
         {
+          "kind": "definition",
+          "level": "essential",
+          "text": "A state of matter is a physical form of a substance. Three common states are solid, liquid and gas."
+        },
+        {
+          "kind": "explanation",
+          "level": "foundation",
+          "text": "The particles can be close together or far apart. How freely they can move helps explain whether the substance keeps its shape and volume."
+        },
+        {
           "kind": "example",
-          "text": "Place a solid in a container and it keeps its own shape. Pour a liquid into a differently shaped container and its outline changes. A gas spreads to occupy the available container space. What could explain these differences?",
-          "level": "essential"
+          "level": "essential",
+          "text": "Pour liquid water into a wider container without spilling any. Its shape changes as the particles move past one another. At the same temperature and pressure the volume stays the same because the particles remain close together."
         },
         {
           "kind": "explanation",
@@ -199,7 +222,8 @@
           "level": "extension"
         }
       ],
-      "transition": "A substance can change its physical state when its conditions change."
+      "transition": "A substance can change its physical state when its conditions change.",
+      "objective": "Explain how particle movement affects shape and volume."
     },
     {
       "page_number": 6,
@@ -245,11 +269,21 @@
     {
       "page_number": 7,
       "id": "teacher-ch1-opening-07",
-      "title": "Pure substance or mixture: ask what is present",
+      "title": "Pure substances and mixtures",
       "source_section_ids": [
         "1.2.2"
       ],
       "blocks": [
+        {
+          "kind": "definition",
+          "level": "essential",
+          "text": "Classification by composition separates matter into pure substances of fixed composition and mixtures of variable composition."
+        },
+        {
+          "kind": "explanation",
+          "level": "foundation",
+          "text": "Composition tells us what is present and in what proportions. Ask whether those proportions can change while the material remains the same kind of mixture."
+        },
         {
           "kind": "example",
           "text": "Water can dissolve different amounts of sugar. Each preparation is a sugar solution, but the amount of sugar need not be the same. This is a clue that a solution is a mixture rather than a pure substance.",
@@ -281,7 +315,8 @@
           "level": "essential"
         }
       ],
-      "transition": "Mixtures themselves can be uniform or non-uniform throughout the sample."
+      "transition": "Mixtures themselves can be uniform or non-uniform throughout the sample.",
+      "objective": "Use composition to distinguish a pure substance from a mixture."
     },
     {
       "page_number": 8,

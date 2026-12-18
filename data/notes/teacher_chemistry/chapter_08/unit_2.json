@@ -4,23 +4,29 @@
     {
       "page_number": 1,
       "id": "teacher-ch8-unit3-page01",
-      "title": "Same ingredients, different arrangements",
+      "title": "Substituted benzene and positional isomerism",
       "source_section_ids": [
         "unit_ncert_class_11_chemistry_chapter_8_organic_chemistry_some_basic_principles_and_techniques_f5450796d4"
       ],
       "blocks": [
         {
-          "kind": "example",
-          "text": "Two houses can use the same number of bricks yet have different plans. Similarly, a molecular formula fixes atom counts but may allow several arrangements. We need both naming rules and the idea of isomerism to tell these compounds apart.",
-          "level": "essential"
+          "kind": "definition",
+          "level": "essential",
+          "text": "Positional isomers have the same molecular formula and basic skeleton but differ in the positions of a group or multiple bond."
         },
         {
-          "kind": "connection",
-          "text": "This unit connects substituted benzene names with structural alternatives and then asks what happens when a bond breaks. Keep these questions separate: naming identifies a structure, isomerism compares structures, and bond fission describes a chemical event.",
-          "level": "essential"
+          "kind": "explanation",
+          "level": "foundation",
+          "text": "A substituent is an atom or group that replaces a hydrogen. On a benzene ring we number the carbon atoms to show where these replacements occur."
+        },
+        {
+          "kind": "example",
+          "level": "essential",
+          "text": "Replace two hydrogens of benzene with methyl groups, each written –CH₃. Place them next to each other at positions 1 and 2, then compare with positions 1 and 4. The formulas match but the positions differ, so the structures are positional isomers."
         }
       ],
-      "transition": "Benzene substitution gives a clear first example of why positions matter."
+      "transition": "Benzene substitution gives a clear first example of why positions matter.",
+      "objective": "Explain why the positions of groups on a benzene ring matter."
     },
     {
       "page_number": 2,

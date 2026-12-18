@@ -101,6 +101,14 @@ def _assert_view(curriculum,unit,material,payload):
     assert [p['page_number'] for p in pages]==list(range(1,len(pages)+1)),'Nonsequential pages'
     assert len({p['id'] for p in pages})==len(pages),'Duplicate page identities'
     assert {s for p in pages for s in p['source_section_ids']}==allowed,'Page subtopic coverage differs'
+    for skill in allowed:
+        opening = next(p for p in pages if skill in p['source_section_ids'])
+        assert opening.get('objective'), 'A mapped topic has no learning goal'
+        assert opening['blocks'][0]['kind'] == 'definition', 'A topic opens on context instead of its concept'
+        if payload['proficiency'] == 'new_to_it':
+            assert opening['blocks'][1]['kind'] == 'explanation', 'Missing plain-language meaning'
+            example = next((b for b in opening['blocks'] if b['kind'] == 'example'), {})
+            assert len(example.get('worked_steps', [])) >= 2, f"Missing guided steps for {opening['title']}"
     source_ids={s['id'] for s in material['sections']}
     source_pages={s['id']:set(s['source_pages']) for s in material['sections']}
     for page in pages:

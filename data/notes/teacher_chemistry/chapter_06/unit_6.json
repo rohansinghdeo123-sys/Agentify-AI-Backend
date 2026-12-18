@@ -2,12 +2,22 @@
   "unit_id": "unit_ncert_class_11_chemistry_chapter_6_equilibrium_029c7f7606",
   "pages": [
     {
-      "title": "pH changes on a logarithmic scale",
+      "title": "The pH scale",
       "blocks": [
         {
-          "kind": "explanation",
+          "kind": "definition",
           "level": "essential",
-          "text": " A pH difference of one unit is not a tiny linear change in acid concentration. It represents a factor of ten in hydrogen-ion activity. This scale makes a very wide concentration range manageable."
+          "text": "pH is a logarithmic measure of acidity. In a dilute aqueous solution it is approximately the negative base-ten logarithm of the hydronium concentration relative to 1 mol L⁻¹."
+        },
+        {
+          "kind": "explanation",
+          "level": "foundation",
+          "text": "Hydronium, H₃O⁺, forms when water accepts a proton. A logarithmic scale counts factors of ten. More hydronium means a lower pH."
+        },
+        {
+          "kind": "example",
+          "level": "essential",
+          "text": "Compare dilute solutions at pH 4 and pH 3. The second is one pH unit lower. Its hydronium concentration is approximately ten times as high."
         },
         {
           "kind": "formula",
@@ -20,7 +30,8 @@
       ],
       "transition": "The ion product links pH and pOH at a specified temperature.",
       "id": "chem11-ch06-u07-p01",
-      "page_number": 1
+      "page_number": 1,
+      "objective": "Relate a change in pH to a change in hydronium concentration."
     },
     {
       "title": "pH plus pOH equals pK(w)",

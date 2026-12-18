@@ -2,17 +2,22 @@
   "unit_id": "unit_ncert_class_11_chemistry_chapter_7_redox_reactions_96eba327ff",
   "pages": [
     {
-      "title": "One element can have more than one oxidation state",
+      "title": "Stock notation and oxidation states",
       "blocks": [
-        {
-          "kind": "explanation",
-          "level": "essential",
-          "text": " Iron forms both FeCl₂ and FeCl₃. Saying iron chloride alone leaves the oxidation state unclear. Stock notation makes the distinction visible and also helps identify which state changes during reaction."
-        },
         {
           "kind": "definition",
           "level": "essential",
-          "text": " Stock notation uses a Roman numeral for oxidation state, as in iron(II) chloride and iron(III) chloride. It refers to the metal state, not the number of atoms in a formula."
+          "text": "Stock notation uses a Roman numeral in parentheses after an element’s name to show its oxidation state."
+        },
+        {
+          "kind": "explanation",
+          "level": "foundation",
+          "text": "An oxidation state is the charge assigned to an atom by electron-counting rules. The numeral identifies that state, even when the same element can have several states."
+        },
+        {
+          "kind": "example",
+          "level": "essential",
+          "text": "In FeCl₂ two chloride ions contribute a total charge of −2, so iron is in the +2 state. In FeCl₃ three chloride ions require iron to be +3. The names are iron(II) chloride and iron(III) chloride."
         }
       ],
       "source_section_ids": [
@@ -27,15 +32,11 @@
           "difficulty": "foundation",
           "evidence": [
             0,
-            1
+            2
           ]
         }
       ],
-      "objectives": {
-        "new_to_it": "Read a Stock numeral, then follow how oxidation states change during a reaction.",
-        "know_the_basics": "Compare reaction patterns using oxidation states before and after the reaction.",
-        "mostly_confident": "Identify when an apparent reaction pattern is misleading and verify electron balance."
-      }
+      "objective": "Read an element’s oxidation state from a compound’s name."
     },
     {
       "title": "Increasing oxidation number means oxidation",

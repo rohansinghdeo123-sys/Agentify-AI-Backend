@@ -3,22 +3,22 @@
   "title": "Quantum Numbers and Atomic Orbitals",
   "pages": [
     {
-      "title": "Replace a track with a probability map",
+      "title": "Atomic orbitals",
       "blocks": [
         {
-          "kind": "explanation",
-          "text": "Repeatedly prepare an electron in the same atomic state and measure its position. A pattern of possible outcomes emerges. Quantum mechanics describes that pattern rather than a tiny planet-like path.",
-          "level": "essential"
-        },
-        {
-          "kind": "explanation",
-          "text": "An atomic orbital is a one-electron wave function for an atom. It identifies an allowed state and supports predictions of where an electron may be found.",
-          "level": "essential"
+          "kind": "definition",
+          "level": "essential",
+          "text": "An atomic orbital is a one-electron wave function in an atom. Its squared magnitude gives the probability density for finding the electron."
         },
         {
           "kind": "explanation",
           "level": "foundation",
-          "text": "Each position measurement records one outcome. The orbital description predicts a pattern across many identically prepared measurements, not a tiny cloud of fractions of one electron. The total probability of finding the electron somewhere is 1."
+          "text": "A wave function is a mathematical description of a state. Probability density tells us where detections are more likely when we compare equal small volumes."
+        },
+        {
+          "kind": "example",
+          "level": "essential",
+          "text": "Prepare many atoms in the same state and measure an electron’s position in each. Each measurement gives one location. The pattern of locations shows where the electron is likely to be found."
         }
       ],
       "page_number": 1,
@@ -26,7 +26,8 @@
       "source_section_ids": [
         "2.6"
       ],
-      "transition": "Give the probability map a precise mathematical meaning."
+      "transition": "Give the probability map a precise mathematical meaning.",
+      "objective": "Distinguish an electron’s orbital from a fixed path around the nucleus."
     },
     {
       "title": "Interpret the wave function",
@@ -55,8 +56,23 @@
       "transition": "Label the allowed states systematically, beginning with the shell."
     },
     {
-      "title": "Let n identify the shell",
+      "title": "Quantum numbers and orbitals",
       "blocks": [
+        {
+          "kind": "definition",
+          "level": "essential",
+          "text": "Quantum numbers are allowed numerical labels for the state of a particle. Three quantum numbers specify an atomic orbital."
+        },
+        {
+          "kind": "explanation",
+          "level": "foundation",
+          "text": "They describe the shell, subshell and orientation of the orbital. A fourth label describes the electron’s spin projection."
+        },
+        {
+          "kind": "example",
+          "level": "essential",
+          "text": "Read the label 2p. The number 2 identifies the second shell and the letter p identifies a subshell. Another quantum number distinguishes the orbitals within it."
+        },
         {
           "kind": "explanation",
           "text": "The principal quantum number n=1, 2, 3,… identifies a shell. Larger n generally means larger orbital size. For hydrogen-like atoms, the basic energy depends on n alone.",
@@ -78,7 +94,8 @@
       "source_section_ids": [
         "2.6.1"
       ],
-      "transition": "Within each shell, distinguish subshells and spatial states."
+      "transition": "Within each shell, distinguish subshells and spatial states.",
+      "objective": "Identify which information each quantum number supplies."
     },
     {
       "title": "Use l and mₗ to distinguish orbitals",
@@ -133,8 +150,23 @@
       "transition": "Use the labels to interpret the simplest orbital shape."
     },
     {
-      "title": "Understand spherical s orbitals",
+      "title": "Shapes of atomic orbitals",
       "blocks": [
+        {
+          "kind": "definition",
+          "level": "essential",
+          "text": "An orbital shape describes the spatial distribution of electron probability in an atomic state."
+        },
+        {
+          "kind": "explanation",
+          "level": "foundation",
+          "text": "A boundary surface encloses a chosen large fraction of that probability. It is a way to draw the distribution, not a physical wall."
+        },
+        {
+          "kind": "example",
+          "level": "essential",
+          "text": "Compare two points at equal distance from the nucleus in a 1s orbital. Their probability densities are equal regardless of direction. This is why the 1s orbital is represented by a sphere."
+        },
         {
           "kind": "explanation",
           "text": "An s orbital has spherical symmetry: at a fixed distance from the nucleus, probability density is independent of direction. The 1s orbital has no node; 2s has a radial node.",
@@ -156,7 +188,8 @@
       "source_section_ids": [
         "2.6.2"
       ],
-      "transition": "Compare spherical distributions with directional p and d shapes."
+      "transition": "Compare spherical distributions with directional p and d shapes.",
+      "objective": "Relate orbital shape to where an electron is likely to be found."
     },
     {
       "title": "Read p and d orbital drawings",

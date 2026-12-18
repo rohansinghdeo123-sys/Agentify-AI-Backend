@@ -4,23 +4,29 @@
     {
       "page_number": 1,
       "id": "teacher-ch9-unit1-page01",
-      "title": "From cooking fuel to carbon skeletons",
+      "title": "Hydrocarbons",
       "source_section_ids": [
         "unit_ncert_class_11_chemistry_chapter_9_hydrocarbons_269ed2ce74"
       ],
       "blocks": [
         {
-          "kind": "example",
-          "text": "LPG in a kitchen and petrol in a vehicle are familiar uses of hydrocarbons. These fuels contain compounds made only of carbon and hydrogen. Their structures also make hydrocarbons useful starting materials for polymers and many other chemicals, so the chapter is about more than burning fuels.",
-          "level": "essential"
+          "kind": "definition",
+          "level": "essential",
+          "text": "A hydrocarbon is a compound made only of carbon and hydrogen."
         },
         {
-          "kind": "definition",
-          "text": "A hydrocarbon contains only C and H. Carbon–carbon bond types separate saturated compounds, containing only single bonds, from unsaturated compounds with multiple bonds. Aromatic hydrocarbons form a special class of cyclic structures with characteristic stability and reactions.",
-          "level": "essential"
+          "kind": "explanation",
+          "level": "foundation",
+          "text": "A saturated hydrocarbon has only single bonds between carbon atoms. An unsaturated hydrocarbon has at least one carbon–carbon double or triple bond."
+        },
+        {
+          "kind": "example",
+          "level": "essential",
+          "text": "Compare ethane, CH₃–CH₃, with ethene, CH₂=CH₂. Both contain only carbon and hydrogen. The single bond makes ethane saturated while the double bond makes ethene unsaturated."
         }
       ],
-      "transition": "The carbon–carbon bonds and skeleton give a useful first classification."
+      "transition": "The carbon–carbon bonds and skeleton give a useful first classification.",
+      "objective": "Classify a hydrocarbon by looking at the bonds between its carbon atoms."
     },
     {
       "page_number": 2,

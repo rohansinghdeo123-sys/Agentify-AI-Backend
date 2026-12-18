@@ -4,25 +4,30 @@
     {
       "page_number": 1,
       "id": "u05-page-01",
-      "title": "A chemical equation is an amount map",
+      "title": "Stoichiometry",
       "source_section_ids": [
         "1.10"
       ],
       "blocks": [
         {
-          "kind": "explanation",
-          "text": "A recipe tells you how much of each ingredient belongs in a batch. A chemical equation also gives an amount relationship, but its numbers follow conservation of atoms rather than a cook’s preference. How could we predict the water formed when a known mass of methane burns?",
-          "level": "essential"
+          "kind": "definition",
+          "level": "essential",
+          "text": "Stoichiometry is the calculation of the amounts of substances consumed or formed in a chemical reaction."
         },
         {
-          "kind": "definition",
-          "text": "Stoichiometry deals with calculating the amounts of reactants used and products formed in a chemical reaction. Reactants are the starting substances; products are the substances formed. A balanced equation is the starting point for every such calculation.",
-          "level": "essential"
+          "kind": "explanation",
+          "level": "foundation",
+          "text": "The starting substances are reactants and the substances formed are products. A balanced equation tells us how many moles of each react or form."
+        },
+        {
+          "kind": "explanation",
+          "level": "foundation",
+          "text": "In an equation the symbols (g), (l) and (s) mean gas, liquid and solid."
         },
         {
           "kind": "example",
-          "text": "For methane combustion: CH₄(g) + 2O₂(g) → CO₂(g) + 2H₂O(g). The numbers before formulas are stoichiometric coefficients. The unwritten coefficient before CH₄ and CO₂ is 1. The labels (g), (l) and (s) mean gas, liquid and solid.",
-          "level": "essential"
+          "level": "essential",
+          "text": "For methane combustion, CH₄(g) + 2O₂(g) → CO₂(g) + 2H₂O(g). Read the numbers before the formulas, called coefficients. An unwritten coefficient means 1, so 1 mol of methane needs 2 mol of oxygen and gives 2 mol of water."
         },
         {
           "kind": "explanation",
@@ -35,20 +40,31 @@
           "level": "foundation"
         }
       ],
-      "transition": "Before using these amount relationships, we must check that the equation really conserves every element."
+      "transition": "Before using these amount relationships, we must check that the equation really conserves every element.",
+      "objective": "Read a balanced equation to relate amounts of reactants and products."
     },
     {
       "page_number": 2,
       "id": "u05-page-02",
-      "title": "Balance atoms without changing substances",
+      "title": "Balancing a chemical equation",
       "source_section_ids": [
         "1.10.box.balancing"
       ],
       "blocks": [
         {
+          "kind": "definition",
+          "level": "essential",
+          "text": "A balanced chemical equation has the same number of atoms of each element on both sides and conserves total charge."
+        },
+        {
           "kind": "explanation",
-          "text": "A subscript is part of a substance’s identity. H₂O and H₂O₂ are different compounds. A coefficient tells us how many molecules or moles of the same substance are involved. Balancing changes coefficients, never the formula subscripts.",
-          "level": "essential"
+          "level": "foundation",
+          "text": "The numbers before formulas are coefficients. They change how many particles react. Subscripts are part of a substance’s identity, so leave them unchanged."
+        },
+        {
+          "kind": "example",
+          "level": "essential",
+          "text": "Read 2H₂O as two water molecules. Together they contain four hydrogen atoms and two oxygen atoms. Writing H₂O₂ instead would change the substance to hydrogen peroxide."
         },
         {
           "kind": "worked_example",
@@ -66,7 +82,8 @@
           "level": "essential"
         }
       ],
-      "transition": "With a balanced equation, we can now follow a numerical route from a measured mass to a product amount."
+      "transition": "With a balanced equation, we can now follow a numerical route from a measured mass to a product amount.",
+      "objective": "Make the number of atoms of every element match on both sides."
     },
     {
       "page_number": 3,
@@ -102,20 +119,25 @@
     {
       "page_number": 4,
       "id": "u05-page-04",
-      "title": "The reactant that runs out sets the limit",
+      "title": "Limiting reagent",
       "source_section_ids": [
         "1.10.1"
       ],
       "blocks": [
         {
-          "kind": "explanation",
-          "text": "Suppose each sandwich needs two bread slices and one filling portion. Extra filling cannot make another sandwich after the bread has run out. Likewise, adding plenty of one reactant cannot compensate for a shortage of another in a reaction’s required ratio.",
-          "level": "essential"
-        },
-        {
           "kind": "definition",
           "text": "The limiting reagent is the reactant consumed first; it limits the maximum amount of product. An excess reagent is present beyond the amount required to react with the limiting reagent. Identify the limit using the balanced equation, not just the smallest mass or the smallest number of moles.",
           "level": "essential"
+        },
+        {
+          "kind": "explanation",
+          "level": "foundation",
+          "text": "Compare what each reactant could produce if the others were plentiful. The smallest possible yield determines when the reaction runs out of one reactant."
+        },
+        {
+          "kind": "example",
+          "level": "essential",
+          "text": "In the formation of ammonia, one mole of nitrogen needs three moles of hydrogen. Supply only two moles of hydrogen with one mole of nitrogen. The hydrogen runs out first and limits how much ammonia can form."
         },
         {
           "kind": "worked_example",
@@ -133,7 +155,8 @@
           "level": "essential"
         }
       ],
-      "transition": "Many laboratory reactants are dissolved in liquids, so the next step is to express the amount present in a solution."
+      "transition": "Many laboratory reactants are dissolved in liquids, so the next step is to express the amount present in a solution.",
+      "objective": "Identify which reactant sets the maximum amount of product."
     },
     {
       "page_number": 5,
@@ -144,13 +167,23 @@
       ],
       "blocks": [
         {
-          "kind": "explanation",
-          "text": "Two glasses can contain the same amount of water but different amounts of dissolved salt. A solution’s volume alone does not tell us how much solute is available for reaction. We need a concentration: a measure of how much solute is present in a specified amount of solution or solvent.",
+          "kind": "definition",
+          "text": "A solution is a homogeneous mixture, uniform throughout. The solute is the dissolved substance and the solvent is the substance in which it dissolves. In the salt-water example, salt is the solute and water is the solvent. Solution means the complete mixture.",
           "level": "essential"
         },
         {
-          "kind": "definition",
-          "text": "A solution is a homogeneous mixture, uniform throughout. The solute is the dissolved substance and the solvent is the substance in which it dissolves. In the salt-water example, salt is the solute and water is the solvent. Solution means the complete mixture.",
+          "kind": "explanation",
+          "level": "foundation",
+          "text": "A uniform mixture has the same composition throughout. For mass percentage, compare the mass of what dissolved with the mass of the entire mixture."
+        },
+        {
+          "kind": "example",
+          "level": "essential",
+          "text": "Dissolve some salt in water. The salt is the solute and the water is the solvent. To find the salt percentage by mass, divide the salt mass by their combined mass and multiply by 100."
+        },
+        {
+          "kind": "explanation",
+          "text": "Two glasses can contain the same amount of water but different amounts of dissolved salt. A solution’s volume alone does not tell us how much solute is available for reaction. We need a concentration: a measure of how much solute is present in a specified amount of solution or solvent.",
           "level": "essential"
         },
         {
@@ -169,7 +202,8 @@
           "level": "essential"
         }
       ],
-      "transition": "Mass percentage compares masses. Mole fraction compares the numbers of moles contributed by the components."
+      "transition": "Mass percentage compares masses. Mole fraction compares the numbers of moles contributed by the components.",
+      "objective": "Identify the solute and solvent and express concentration by mass."
     },
     {
       "page_number": 6,

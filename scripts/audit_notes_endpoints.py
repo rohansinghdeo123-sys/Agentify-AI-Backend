@@ -79,6 +79,11 @@ def _assert_lesson(notes, curriculum, expected_unit=None):
     assert pages and len({p['id'] for p in pages})==len(pages),'Missing/duplicate pages'
     assert [p['page_number'] for p in pages]==list(range(1,len(pages)+1)),'Nonsequential pages'
     assert {sid for page in pages for sid in page['source_section_ids']}==allowed,'Missing/unrelated mapped subtopic'
+    for sid in allowed:
+        first = next(page for page in pages if sid in page['source_section_ids'])
+        assert first.get('objective') and first['blocks'][0]['kind'] == 'definition', 'Missing concept opening'
+        if notes['proficiency'] == 'new_to_it':
+            assert first['blocks'][1]['kind'] == 'explanation', 'Missing beginner explanation'
     assert notes['estimated_minutes']==unit['estimated_minutes'],'Topic duration changed'
     assert 0<=notes['saved_page']<len(pages),'Invalid saved position'
     assert notes['saved_page_id']==pages[notes['saved_page']]['id'],'Page ID/index disagree'

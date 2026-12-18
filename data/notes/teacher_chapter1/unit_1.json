@@ -4,7 +4,7 @@
     {
       "page_number": 1,
       "id": "teacher-ch1-measurement-01",
-      "title": "From “a little” to a useful measurement",
+      "title": "Measuring a physical quantity",
       "source_section_ids": [
         "1.3",
         "1.3.1",
@@ -12,9 +12,19 @@
       ],
       "blocks": [
         {
+          "kind": "definition",
+          "level": "essential",
+          "text": "Measurement compares a physical quantity with a standard unit. A measured value has a number and a unit."
+        },
+        {
+          "kind": "explanation",
+          "level": "foundation",
+          "text": "The unit tells you the size of one step on the scale. The number tells you how many such steps the quantity represents."
+        },
+        {
           "kind": "example",
-          "text": "Imagine two people preparing a sample: one says “take a little”, while the other reports a measured quantity with its unit. Which instruction could another student repeat reliably? Chemistry needs observations that people can compare and reproduce.",
-          "level": "essential"
+          "level": "essential",
+          "text": "Read a length of 6.0 cm. The number 6.0 tells you how many units to count. The symbol cm tells you each unit is a centimetre."
         },
         {
           "kind": "explanation",
@@ -22,35 +32,36 @@
           "level": "essential"
         },
         {
-          "kind": "definition",
-          "text": "A measurement of a physical quantity has two parts: a numerical value and a unit. In 6.0 cm, 6.0 tells us how many units and cm identifies the unit. A number without its unit may not tell us what was measured.",
-          "level": "essential"
-        },
-        {
           "kind": "misconception",
           "text": "Measuring a property and observing a reaction answer different questions. Measuring a melting point does not by itself mean that the sample has become a different chemical substance.",
           "level": "essential"
-        },
-        {
-          "kind": "explanation",
-          "text": "A unit is an agreed standard used for comparison. Specifying it lets someone interpret the numerical value instead of guessing what “6.0” means.",
-          "level": "foundation"
         }
       ],
-      "transition": "Agreed units make measurements comparable across laboratories and countries."
+      "transition": "Agreed units make measurements comparable across laboratories and countries.",
+      "objective": "Identify both parts of a measurement and explain why both matter."
     },
     {
       "page_number": 2,
       "id": "teacher-ch1-measurement-02",
-      "title": "SI units and prefixes: keep the quantity clear",
+      "title": "The International System of Units",
       "source_section_ids": [
         "1.3.3"
       ],
       "blocks": [
         {
+          "kind": "definition",
+          "level": "essential",
+          "text": "The International System of Units (SI) is an agreed system of measurement based on seven base units."
+        },
+        {
           "kind": "explanation",
-          "text": "If one person measures length in centimetres and another in metres, their numbers can differ even when they measure the same length. The International System of Units, abbreviated SI, provides internationally agreed units and definitions.",
-          "level": "essential"
+          "level": "foundation",
+          "text": "A base unit is a starting standard. Other units can be constructed by multiplying or dividing base units."
+        },
+        {
+          "kind": "example",
+          "level": "essential",
+          "text": "Read a length of 100 cm. Each centimetre is one hundredth of a metre. Expressing the same length in the SI base unit gives 1 m."
         },
         {
           "kind": "definition",
@@ -83,26 +94,37 @@
           "level": "extension"
         }
       ],
-      "transition": "Let us apply units to two quantities that are often confused, then to occupied space."
+      "transition": "Let us apply units to two quantities that are often confused, then to occupied space.",
+      "objective": "Identify the standard units used for physical quantities."
     },
     {
       "page_number": 3,
       "id": "teacher-ch1-measurement-03",
-      "title": "Mass, weight and volume are different quantities",
+      "title": "Mass, weight and volume",
       "source_section_ids": [
         "1.3.4",
         "1.3.5"
       ],
       "blocks": [
         {
+          "kind": "definition",
+          "level": "essential",
+          "text": "Mass measures the amount of matter in an object, weight is the gravitational force on it and volume is the space it occupies."
+        },
+        {
+          "kind": "explanation",
+          "level": "foundation",
+          "text": "A change of location can change the strength of gravity. That changes weight even when the object contains exactly the same matter."
+        },
+        {
           "kind": "example",
           "text": "Moving an object to a place with different gravity changes the gravitational force on it. It does not, by that movement alone, change the amount of matter in the object. This is why mass and weight need different meanings.",
           "level": "essential"
         },
         {
-          "kind": "definition",
-          "text": "Mass is the amount of matter present in a substance; weight is the force exerted by gravity on an object. For a given object, mass remains constant on changing location, while weight can vary with gravity. An analytical balance is used for accurate mass measurements in the laboratory.",
-          "level": "essential"
+          "kind": "explanation",
+          "level": "essential",
+          "text": "For a given mass, the weight is greater where the gravitational field is stronger."
         },
         {
           "kind": "formula",
@@ -125,24 +147,30 @@
           "level": "essential"
         }
       ],
-      "transition": "Mass and volume together let us compare how much matter occupies a particular space."
+      "transition": "Mass and volume together let us compare how much matter occupies a particular space.",
+      "objective": "Distinguish the amount of matter, the force of gravity and the space occupied."
     },
     {
       "page_number": 4,
       "id": "teacher-ch1-measurement-04",
-      "title": "Density: how much mass fits in a volume?",
+      "title": "Density",
       "source_section_ids": [
         "1.3.6"
       ],
       "blocks": [
         {
-          "kind": "example",
-          "text": "Two samples can occupy the same volume and still have different masses. Comparing mass alone is not enough when sample sizes differ. We need mass for each unit of volume.",
+          "kind": "definition",
+          "text": "Density is mass per unit volume. “Per unit volume” means the mass associated with one chosen unit of volume. Dividing mass by volume removes the effect of simply taking a larger sample of the same uniform material under the same conditions.",
           "level": "essential"
         },
         {
-          "kind": "definition",
-          "text": "Density is mass per unit volume. “Per unit volume” means the mass associated with one chosen unit of volume. Dividing mass by volume removes the effect of simply taking a larger sample of the same uniform material under the same conditions.",
+          "kind": "explanation",
+          "level": "foundation",
+          "text": "Compare the same volume of each material. The heavier sample at the same location has more mass in that volume and is denser."
+        },
+        {
+          "kind": "example",
+          "text": "Two samples can occupy the same volume and still have different masses. Comparing mass alone is not enough when sample sizes differ. We need mass for each unit of volume.",
           "level": "essential"
         },
         {
@@ -166,16 +194,27 @@
           "level": "foundation"
         }
       ],
-      "transition": "Measurements also need a clear temperature scale, since a bare temperature number is ambiguous."
+      "transition": "Measurements also need a clear temperature scale, since a bare temperature number is ambiguous.",
+      "objective": "Compare the masses of equal volumes of different substances."
     },
     {
       "page_number": 5,
       "id": "teacher-ch1-measurement-05",
-      "title": "Temperature scales and meaningful conversions",
+      "title": "Temperature and its scales",
       "source_section_ids": [
         "1.3.7"
       ],
       "blocks": [
+        {
+          "kind": "definition",
+          "level": "essential",
+          "text": "Temperature is a physical quantity that determines the direction of heat transfer between bodies in thermal contact."
+        },
+        {
+          "kind": "explanation",
+          "level": "foundation",
+          "text": "Heat flows spontaneously from the higher temperature to the lower one. Different scales assign different numbers to the same temperature."
+        },
         {
           "kind": "example",
           "text": "A reading of 27 means different temperatures on different scales. Before comparing two thermometer readings, ask which scale each uses. The scale is part of the measurement, not an optional label.",
@@ -207,25 +246,31 @@
           "level": "essential"
         }
       ],
-      "transition": "Even a correctly stated unit cannot make an instrument infinitely precise; we now need to handle the numbers carefully."
+      "transition": "Even a correctly stated unit cannot make an instrument infinitely precise; we now need to handle the numbers carefully.",
+      "objective": "Explain why a temperature reading needs a scale."
     },
     {
       "page_number": 6,
       "id": "teacher-ch1-measurement-06",
-      "title": "Uncertainty and a manageable way to write numbers",
+      "title": "Measurement uncertainty and scientific notation",
       "source_section_ids": [
         "1.4",
         "1.4.1"
       ],
       "blocks": [
         {
-          "kind": "example",
-          "text": "A balance reading of 9.4 g gives less detail than 9.4213 g. Instruments and the person reading them have limitations. Reporting more digits than a measurement supports creates a misleading impression of certainty.",
+          "kind": "definition",
+          "text": "Experimental measurements have uncertainty: the reported value cannot be treated as perfectly exact. Scientific notation, also called exponential notation, makes very large and very small numbers easier to write and calculate with.",
           "level": "essential"
         },
         {
-          "kind": "definition",
-          "text": "Experimental measurements have uncertainty: the reported value cannot be treated as perfectly exact. Scientific notation, also called exponential notation, makes very large and very small numbers easier to write and calculate with.",
+          "kind": "explanation",
+          "level": "foundation",
+          "text": "An instrument limits how finely we can measure. Moving a decimal point and compensating with a power of ten changes the notation but cannot improve that precision."
+        },
+        {
+          "kind": "example",
+          "text": "A balance reading of 9.4 g gives less detail than 9.4213 g. Instruments and the person reading them have limitations. Reporting more digits than a measurement supports creates a misleading impression of certainty.",
           "level": "essential"
         },
         {
@@ -254,12 +299,13 @@
           "level": "foundation"
         }
       ],
-      "transition": "Scientific notation organises a number; significant figures tell us how much precision its digits represent."
+      "transition": "Scientific notation organises a number; significant figures tell us how much precision its digits represent.",
+      "objective": "Distinguish the precision of a reading from how its value is written."
     },
     {
       "page_number": 7,
       "id": "teacher-ch1-measurement-07",
-      "title": "Which digits are significant?",
+      "title": "Significant figures",
       "source_section_ids": [
         "1.4.2"
       ],
@@ -268,6 +314,11 @@
           "kind": "definition",
           "text": "Significant figures are the meaningful digits known with certainty together with the first estimated or uncertain digit. They communicate the precision of a measurement, not simply the number of characters written.",
           "level": "essential"
+        },
+        {
+          "kind": "explanation",
+          "level": "foundation",
+          "text": "Start with the first meaningful digit and include the last digit the instrument allows you to estimate. Zeros that only locate the decimal point do not count."
         },
         {
           "kind": "example",
@@ -295,7 +346,8 @@
           "level": "essential"
         }
       ],
-      "transition": "Next, distinguish precision from accuracy and apply the correct reporting rules to calculations."
+      "transition": "Next, distinguish precision from accuracy and apply the correct reporting rules to calculations.",
+      "objective": "Decide which digits in a measurement carry information about precision."
     },
     {
       "page_number": 8,
@@ -341,15 +393,25 @@
     {
       "page_number": 9,
       "id": "teacher-ch1-measurement-09",
-      "title": "Let the units choose the conversion factor",
+      "title": "Dimensional analysis",
       "source_section_ids": [
         "1.4.3"
       ],
       "blocks": [
         {
+          "kind": "definition",
+          "level": "essential",
+          "text": "Dimensional analysis, also called the unit factor or factor label method, uses relationships between units to convert quantities or check calculations."
+        },
+        {
           "kind": "explanation",
-          "text": "Suppose a metal piece is 3 inches long but the required answer is in centimetres. Dimensional analysis, also called the unit factor or factor label method, arranges a conversion so the unwanted unit cancels.",
-          "level": "essential"
+          "level": "foundation",
+          "text": "A conversion factor is a ratio of equal quantities. Arrange it so that the original unit cancels and the required unit remains."
+        },
+        {
+          "kind": "example",
+          "level": "essential",
+          "text": "Convert a length of 3 inches to centimetres. Write the conversion factor with inches below and centimetres above. The inch units cancel and the answer is in centimetres."
         },
         {
           "kind": "formula",
@@ -377,7 +439,8 @@
           "level": "foundation"
         }
       ],
-      "transition": "Finish by checking that you can choose a property, a unit, a numerical method and an appropriate final precision."
+      "transition": "Finish by checking that you can choose a property, a unit, a numerical method and an appropriate final precision.",
+      "objective": "Convert a measurement to a different unit without changing the quantity."
     },
     {
       "page_number": 10,

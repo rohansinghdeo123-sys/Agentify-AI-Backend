@@ -4,23 +4,29 @@
     {
       "page_number": 1,
       "id": "teacher-ch9-unit3-page01",
-      "title": "Similar formulas, different boiling points",
+      "title": "Alkane structure and boiling point",
       "source_section_ids": [
         "unit_ncert_class_11_chemistry_chapter_9_hydrocarbons_5d388f4543"
       ],
       "blocks": [
         {
-          "kind": "example",
-          "text": "Pentane and a branched C5H12 isomer have identical molecular masses, yet boil at different temperatures. The difference cannot be explained by atom counts alone. Molecular shape changes the attractions between neighbouring molecules, linking structure to a measurable property.",
-          "level": "essential"
+          "kind": "definition",
+          "level": "essential",
+          "text": "The boiling point is the temperature at which a liquid’s vapour pressure equals the external pressure. In alkanes it depends partly on the attractions between molecules."
         },
         {
           "kind": "explanation",
-          "text": "We first use this idea to explain alkane properties, then study halogen substitution and combustion. Physical separation changes intermolecular arrangements; a chemical reaction breaks and makes bonds. Keep those two kinds of change distinct.",
-          "level": "essential"
+          "level": "foundation",
+          "text": "Nearby alkane molecules attract one another weakly. More contact between molecules generally strengthens these attractions, so more energy is needed to separate them."
+        },
+        {
+          "kind": "example",
+          "level": "essential",
+          "text": "Compare straight-chain pentane with a more branched isomer of C₅H₁₂. Branching makes the molecule more compact and reduces contact. The branched isomer generally boils at a lower temperature at the same pressure."
         }
       ],
-      "transition": "First consider the attractions between separate alkane molecules."
+      "transition": "First consider the attractions between separate alkane molecules.",
+      "objective": "Explain how branching affects the boiling points of isomeric alkanes."
     },
     {
       "page_number": 2,

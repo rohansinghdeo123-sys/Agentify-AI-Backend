@@ -4,23 +4,29 @@
     {
       "page_number": 1,
       "id": "teacher-ch9-unit2-page01",
-      "title": "Make the right alkane, not just any fuel",
+      "title": "Alkyl groups and alkane names",
       "source_section_ids": [
         "unit_ncert_class_11_chemistry_chapter_9_hydrocarbons_78624c8196"
       ],
       "blocks": [
         {
-          "kind": "example",
-          "text": "A synthesis problem asks for a particular carbon chain. The preparation must create that chain without quietly adding or removing a carbon. Naming and carbon-count checks are therefore practical tools for deciding which starting material and reaction are suitable.",
-          "level": "essential"
+          "kind": "definition",
+          "level": "essential",
+          "text": "An alkyl group is the group obtained formally by removing one hydrogen atom from an alkane."
         },
         {
           "kind": "explanation",
-          "text": "This unit reviews alkyl naming and then compares hydrogenation, reduction, Wurtz coupling, decarboxylation and Kolbe electrolysis. Each route has a characteristic carbon relationship. The last step connects alkane structures with their broad physical properties.",
-          "level": "essential"
+          "level": "foundation",
+          "text": "An alkane is an open-chain saturated hydrocarbon. Removing a hydrogen in a drawing leaves one place where the group can attach to a parent chain."
+        },
+        {
+          "kind": "example",
+          "level": "essential",
+          "text": "Start with methane, CH₄. Remove one hydrogen in the drawing to give the methyl group, –CH₃. Attach it to the middle carbon of propane and the result is 2-methylpropane."
         }
       ],
-      "transition": "An unambiguous target begins with a correct parent and substituent name."
+      "transition": "An unambiguous target begins with a correct parent and substituent name.",
+      "objective": "Identify the branch and the parent chain in a simple alkane."
     },
     {
       "page_number": 2,

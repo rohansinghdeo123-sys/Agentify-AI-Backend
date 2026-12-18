@@ -2,17 +2,22 @@
   "unit_id": "unit_ncert_class_11_chemistry_chapter_6_equilibrium_5be83987b9",
   "pages": [
     {
-      "title": "Different starting mixtures obey one relationship",
+      "title": "The equilibrium constant",
       "blocks": [
-        {
-          "kind": "explanation",
-          "level": "essential",
-          "text": " A reversible reaction can settle at different concentrations after different starting amounts. Yet at one temperature those equilibrium compositions obey a common ratio. That relationship lets us compare mixtures without demanding identical starting recipes."
-        },
         {
           "kind": "definition",
           "level": "essential",
-          "text": " K(c) is an equilibrium constant written using equilibrium molar concentrations. Its numerical value belongs to a specified balanced equation and temperature."
+          "text": "The concentration equilibrium constant K(c) is the product of the equilibrium concentrations of the products divided by that of the reactants, each concentration raised to its balanced coefficient."
+        },
+        {
+          "kind": "explanation",
+          "level": "foundation",
+          "text": "Concentration tells us how much substance is present per unit volume. The equation tells us how to combine those concentrations. The ratio can stay fixed even when individual concentrations differ."
+        },
+        {
+          "kind": "example",
+          "level": "essential",
+          "text": "For A ⇌ B, both coefficients are one. Divide the equilibrium concentration of B by that of A. A different starting mixture at the same temperature gives the same equilibrium ratio."
         }
       ],
       "source_section_ids": [
@@ -20,7 +25,8 @@
       ],
       "transition": "The balanced coefficients determine how to build the ratio.",
       "id": "chem11-ch06-u02-p01",
-      "page_number": 1
+      "page_number": 1,
+      "objective": "Explain what stays the same when different mixtures reach equilibrium at a fixed temperature."
     },
     {
       "title": "Coefficients become concentration powers",

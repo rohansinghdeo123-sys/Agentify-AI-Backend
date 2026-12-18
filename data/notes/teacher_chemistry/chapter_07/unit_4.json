@@ -2,17 +2,27 @@
   "unit_id": "unit_ncert_class_11_chemistry_chapter_7_redox_reactions_412d2a7d8e",
   "pages": [
     {
-      "title": "A colour change can measure electron transfer",
+      "title": "Redox titration",
       "blocks": [
-        {
-          "kind": "explanation",
-          "level": "essential",
-          "text": " A redox reaction can determine an unknown solution concentration when its stoichiometry is known. Instead of an acid–base pH endpoint, we may watch a redox-sensitive colour change indicating that the analyte has been consumed."
-        },
         {
           "kind": "definition",
           "level": "essential",
-          "text": " A redox titration measures an oxidant or reductant by reaction with a known amount of its counterpart. The equivalence point follows the balanced mole ratio; the observed endpoint is the experimental signal near it."
+          "text": "A redox titration determines the amount of an oxidising or reducing substance by reacting it with a measured volume of a solution of known concentration."
+        },
+        {
+          "kind": "explanation",
+          "level": "foundation",
+          "text": "The oxidising agent accepts electrons and the reducing agent supplies them. The equivalence point is reached when they have reacted in the exact ratio given by the balanced equation."
+        },
+        {
+          "kind": "explanation",
+          "level": "essential",
+          "text": "The equivalence point follows the balanced mole ratio. The endpoint is the observed signal, such as a colour change, near that point."
+        },
+        {
+          "kind": "example",
+          "level": "essential",
+          "text": "Add a suitable coloured reagent to the sample until a persistent colour change marks the endpoint. This visible signal estimates the equivalence point. Use the volume added and the reaction ratio to calculate the unknown amount."
         }
       ],
       "source_section_ids": [
@@ -21,20 +31,17 @@
       "transition": "Some coloured reagents can provide their own endpoint signal.",
       "id": "chem11-ch07-u05-p01",
       "page_number": 1,
-      "objectives": {
-        "new_to_it": "Connect a colour change to a known amount of electron transfer in a redox titration.",
-        "know_the_basics": "Use a balanced mole ratio in a titration and connect the two half-reactions in a cell.",
-        "mostly_confident": "Find hidden assumptions in a titration calculation or a comparison of electrode potentials."
-      },
       "practice": [
         {
           "question": "What is the difference between the equivalence point and the observed endpoint in a redox titration?",
           "difficulty": "foundation",
           "evidence": [
-            1
+            2,
+            3
           ]
         }
-      ]
+      ],
+      "objective": "Explain how a redox reaction can reveal an unknown concentration."
     },
     {
       "title": "Permanganate is a self-indicator",

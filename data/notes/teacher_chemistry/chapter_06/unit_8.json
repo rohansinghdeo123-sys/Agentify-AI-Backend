@@ -2,17 +2,22 @@
   "unit_id": "unit_ncert_class_11_chemistry_chapter_6_equilibrium_b5d42bc694",
   "pages": [
     {
-      "title": "A nearly insoluble solid still exchanges ions",
+      "title": "Solubility equilibrium and the solubility product",
       "blocks": [
-        {
-          "kind": "explanation",
-          "level": "essential",
-          "text": " Silver chloride appears insoluble, but a small amount dissolves. In a saturated solution touching solid AgCl, ions leave and return to the crystal continuously. A small equilibrium concentration is different from exactly zero dissolution."
-        },
         {
           "kind": "definition",
           "level": "essential",
-          "text": " The solubility product K(sp) is the equilibrium constant for dissolution of a sparingly soluble ionic solid into its ions under specified conditions."
+          "text": "The solubility product K(sp) is the equilibrium constant for the dissolution of a sparingly soluble ionic solid into its ions."
+        },
+        {
+          "kind": "explanation",
+          "level": "foundation",
+          "text": "Sparingly soluble means only a small amount dissolves. In a saturated solution in contact with the solid, ions leave and rejoin the solid at equal rates."
+        },
+        {
+          "kind": "example",
+          "level": "essential",
+          "text": "Place excess silver chloride in water. A little dissolves to give silver ions and chloride ions. At equilibrium the rates balance even though undissolved silver chloride remains."
         }
       ],
       "source_section_ids": [
@@ -20,7 +25,8 @@
       ],
       "transition": "Write the dissolution equation before writing its product.",
       "id": "chem11-ch06-u09-p01",
-      "page_number": 1
+      "page_number": 1,
+      "objective": "Explain how a solid can remain in balance with its dissolved ions."
     },
     {
       "title": "Stoichiometry determines the concentration powers",

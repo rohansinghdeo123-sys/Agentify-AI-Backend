@@ -3,22 +3,22 @@
   "title": "From Element Families to the Modern Periodic Table",
   "pages": [
     {
-      "title": "Organise a growing collection of elements",
+      "title": "Periodic classification of elements",
       "blocks": [
         {
-          "kind": "explanation",
-          "text": "Imagine learning every element as an unrelated list of facts. A classification system helps us find similarities and predict behaviour, much as arranging books by subject helps locate related ideas.",
-          "level": "essential"
+          "kind": "definition",
+          "level": "essential",
+          "text": "Periodic classification arranges elements so that elements with similar properties recur at regular stages. The modern table orders elements by increasing atomic number."
         },
         {
           "kind": "explanation",
-          "text": "The periodic table is powerful because it organises chemical evidence. Its historical development shows how scientists tested possible patterns and refined the quantity used for ordering.",
-          "level": "essential"
+          "level": "foundation",
+          "text": "Atomic number counts the protons in an atom. As this number increases, similar patterns of outer electrons recur, so elements in the same column often behave alike."
         },
         {
           "kind": "example",
-          "level": "foundation",
-          "text": "A family classification makes an unfamiliar item less unfamiliar: knowing it belongs to a set suggests properties to test. In chemistry, those predictions must be checked experimentally. Family membership suggests behaviour; it does not make all members identical."
+          "level": "essential",
+          "text": "Lithium and sodium both have one electron in their outermost shell. Both readily form ions with charge +1. Their similar behaviour helps explain why they belong in the same group."
         }
       ],
       "page_number": 1,
@@ -26,7 +26,8 @@
       "source_section_ids": [
         "unit_ncert_class_11_chemistry_chapter_3_classification_of_elements_and_periodicity_in_properties_100b2ef3e7"
       ],
-      "transition": "Begin with an early attempt to recognise small chemical families."
+      "transition": "Begin with an early attempt to recognise small chemical families.",
+      "objective": "Explain how grouping elements helps us predict their properties."
     },
     {
       "title": "Recognise Döbereiner’s triads",

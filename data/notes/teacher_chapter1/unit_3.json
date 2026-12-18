@@ -4,26 +4,26 @@
     {
       "page_number": 1,
       "id": "masses-01",
-      "title": "How could we weigh just one atom?",
+      "title": "Atomic mass",
       "source_section_ids": [
         "1.7",
         "1.7.1"
       ],
       "blocks": [
         {
-          "kind": "example",
-          "text": "You can put a piece of metal on a balance, but imagine trying to place just one atom on it. The mass of one atom is so small that ordinary gram measurements become awkward to write and compare.",
-          "level": "essential"
+          "kind": "definition",
+          "level": "essential",
+          "text": "Atomic mass is the mass of an atom, usually expressed in unified atomic mass units (u)."
         },
         {
           "kind": "explanation",
-          "text": "Chemists need a convenient way to compare these tiny masses. Instead of writing a long string of decimal zeroes every time, we compare atomic masses with an agreed tiny reference mass.",
-          "level": "essential"
+          "level": "foundation",
+          "text": "An atom is so light that its mass in grams is awkward to write. A very small standard unit makes comparisons easier."
         },
         {
-          "kind": "connection",
-          "text": "This is the same reason a small length is easier to discuss in millimetres than in fractions of a kilometre. Choosing a useful unit changes the number we write, not the physical quantity itself.",
-          "level": "foundation"
+          "kind": "example",
+          "level": "essential",
+          "text": "A carbon-12 atom has a mass of exactly 12 u. Divide that mass into twelve equal parts. One part defines 1 u."
         },
         {
           "kind": "explanation",
@@ -31,7 +31,8 @@
           "level": "essential"
         }
       ],
-      "transition": "Let’s construct the reference unit before using atomic-mass numbers."
+      "transition": "Let’s construct the reference unit before using atomic-mass numbers.",
+      "objective": "Explain how a common reference lets us compare the masses of atoms."
     },
     {
       "page_number": 2,
@@ -113,11 +114,21 @@
     {
       "page_number": 4,
       "id": "masses-04",
-      "title": "Why an element can need an average mass",
+      "title": "Average atomic mass",
       "source_section_ids": [
         "1.7.2"
       ],
       "blocks": [
+        {
+          "kind": "definition",
+          "level": "essential",
+          "text": "Average atomic mass is the weighted mean of the masses of an element’s isotopes in a sample."
+        },
+        {
+          "kind": "explanation",
+          "level": "foundation",
+          "text": "Isotopes are atoms of the same element with different masses. Weighting means that an isotope contributes in proportion to how often it occurs."
+        },
         {
           "kind": "example",
           "text": "Imagine two kinds of the same item, one slightly heavier than the other. If nearly all the items are the lighter kind, their average mass should be close to the lighter mass—not halfway between the two.",
@@ -144,7 +155,8 @@
           "level": "foundation"
         }
       ],
-      "transition": "Use the actual carbon-isotope data to see how a weighted average is calculated."
+      "transition": "Use the actual carbon-isotope data to see how a weighted average is calculated.",
+      "objective": "Use the abundance of each isotope to explain the average atomic mass."
     },
     {
       "page_number": 5,
@@ -185,20 +197,25 @@
     {
       "page_number": 6,
       "id": "masses-06",
-      "title": "Read a formula before adding masses",
+      "title": "Molecular mass",
       "source_section_ids": [
         "1.7.3"
       ],
       "blocks": [
         {
-          "kind": "explanation",
-          "text": "A molecular formula is a compact inventory of the atoms in one molecule. In CH₄, C has no written subscript, so there is one carbon atom. H has subscript 4, so there are four hydrogen atoms. Counting first prevents the most common mass-calculation error.",
-          "level": "essential"
-        },
-        {
           "kind": "definition",
           "text": "Molecular mass is the sum of the atomic masses of all atoms present in a molecule. Multiply each element’s atomic mass by its atom count and add the contributions. The molecular mass is expressed in u.",
           "level": "essential"
+        },
+        {
+          "kind": "explanation",
+          "level": "foundation",
+          "text": "Use the small lower numbers, called subscripts, to count atoms. An element without a written subscript contributes one atom."
+        },
+        {
+          "kind": "example",
+          "level": "essential",
+          "text": "Read the formula CH₄. Carbon has no written subscript, so count one carbon atom. Hydrogen has subscript 4, so include four hydrogen atoms when adding masses."
         },
         {
           "kind": "worked_example",
@@ -216,7 +233,8 @@
           "level": "essential"
         }
       ],
-      "transition": "Water gives another chance to connect atom counts, units and final-answer precision."
+      "transition": "Water gives another chance to connect atom counts, units and final-answer precision.",
+      "objective": "Find the mass of a molecule from the atoms in its formula."
     },
     {
       "page_number": 7,
@@ -301,20 +319,30 @@
     {
       "page_number": 9,
       "id": "masses-09",
-      "title": "Ionic solids: use formula mass",
+      "title": "Formula mass",
       "source_section_ids": [
         "1.7.4"
       ],
       "blocks": [
+        {
+          "kind": "definition",
+          "level": "essential",
+          "text": "Formula mass is the sum of the atomic masses represented by a substance’s formula unit."
+        },
+        {
+          "kind": "explanation",
+          "level": "foundation",
+          "text": "In an ionic solid, a formula unit gives the simplest whole-number ratio of the ions. Count each ion in that ratio before adding the masses."
+        },
         {
           "kind": "example",
           "text": "A sodium chloride crystal is not a collection of separate NaCl molecules. Its sodium and chloride ions form a repeating three-dimensional arrangement. An ion is a charged particle; Na⁺ is positive and Cl⁻ is negative.",
           "level": "essential"
         },
         {
-          "kind": "definition",
-          "text": "For such a substance, use formula mass: add the atomic masses represented by the formula unit. A formula unit gives the simplest whole-number ratio of ions; NaCl expresses one sodium ion for each chloride ion.",
-          "level": "essential"
+          "kind": "explanation",
+          "level": "essential",
+          "text": "Count one sodium ion and one chloride ion per NaCl formula unit. Their ratio is 1 to 1."
         },
         {
           "kind": "worked_example",
@@ -332,7 +360,8 @@
           "level": "extension"
         }
       ],
-      "transition": "Now practise choosing the reference unit, the right average and the right kind of formula calculation."
+      "transition": "Now practise choosing the reference unit, the right average and the right kind of formula calculation.",
+      "objective": "Find the mass represented by one formula unit of an ionic compound."
     },
     {
       "page_number": 10,

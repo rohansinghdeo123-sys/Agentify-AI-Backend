@@ -65,6 +65,54 @@ def all_blocks(lesson):
     return [b for p in lesson["pages"] for b in p["blocks"]]
 
 
+@pytest.mark.parametrize("mode", PROFICIENCIES)
+def test_concept_and_mapped_goal_precede_a_story_and_its_prerequisites(physics, mode):
+    first = physics["sections"][0]
+    first["objectives"] = {mode: "Imagine pushing a shopping trolley."}
+    first["blocks"].insert(0, block("prerequisite", "Velocity includes direction as well as speed.", "foundation"))
+    page = compile_adaptive_lesson(physics, proficiency=mode)["pages"][0]
+    assert page["title"] == "Force and acceleration"
+    assert page["title"] in page["objective"]
+    assert page["blocks"][0]["text"].startswith("A force is")
+    if mode == "new_to_it":
+        assert [b["kind"] for b in page["blocks"][:4]] == ["definition", "explanation", "prerequisite", "example"]
+        assert len(page["blocks"][3]["worked_steps"]) >= 2
+
+
+@pytest.mark.parametrize(("title", "story", "definition", "explanation"), [
+    ("Motion in a plane", "Imagine a ball thrown across a field.",
+     "Motion in a plane is motion in two dimensions.",
+     "Two independent coordinates describe where the object is."),
+    ("Differential calculus", "In 1684 a paper appeared.",
+     "Differential calculus studies rates of change.",
+     "The derivative tells us how fast a quantity changes at a point."),
+    ("Chemical bond", "Hydrogen is a gas at room temperature.",
+     "A chemical bond is an attraction holding atoms or ions together.",
+     "Energy must be supplied to separate bonded atoms."),
+])
+def test_extracted_prose_uses_the_definition_instead_of_guessing_sentence_one(
+        physics, title, story, definition, explanation):
+    physics["unit"]["ncert_subtopics"][0]["title"] = title
+    section = physics["sections"][0]
+    del section["blocks"]
+    section["text"] = " ".join((story, definition, explanation))
+    page = compile_adaptive_lesson(physics)["pages"][0]
+    assert page["title"] == title
+    assert [b["text"] for b in page["blocks"]] == [definition, explanation, story]
+
+
+def test_context_on_an_earlier_page_keeps_its_citation_within_the_same_skill(physics):
+    first, second, _ = physics["sections"]
+    observation = first["blocks"][0]
+    second["blocks"] = first["blocks"][1:]
+    first["blocks"] = [observation]
+    lesson = compile_adaptive_lesson(physics)
+    lead = lesson["pages"][0]["blocks"][0]
+    assert lead["kind"] == "definition" and lead["source_pages"] == [2]
+    assert next(b for b in all_blocks(lesson) if b["text"] == observation["text"])["source_pages"] == [1]
+    assert lesson["covered_subtopic_ids"] == ["force", "balance"]
+
+
 def test_three_views_are_different_and_decrease_depth_without_losing_core_science(physics):
     views = [compile_adaptive_lesson(physics,proficiency=p) for p in PROFICIENCIES]
     assert len({tuple(page["text"] for page in lesson["pages"]) for lesson in views}) == 3

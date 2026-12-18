@@ -56,7 +56,7 @@ DATA_DIR = BASE_DIR / "data"
 RAW_NCERT_DIR = DATA_DIR / "raw" / "ncert"
 APPROVED_STATUSES = {"approved", "published"}
 DEFAULT_VERSION = "v1"
-CONTENT_GENERATION_PROMPT_VERSION = "ncert-learning-units-v2"
+CONTENT_GENERATION_PROMPT_VERSION = "ncert-learning-units-v3"
 CONTENT_GENERATION_TEMPERATURE = 0.1
 CONTENT_GENERATION_MAX_TOKENS = 4096
 # Groq's current low-tier reviewer route rejects a single request when prompt
@@ -73,6 +73,17 @@ CONTENT_GENERATION_GROQ_BATCH_DELAY_SECONDS = 61.0
 CONTENT_GENERATION_SYSTEM_PROMPT = (
     "You convert NCERT textbook pages into strict structured concept JSON. "
     "Use ONLY the supplied page text. Do not add outside facts. "
+    "Keep NCERT section order. Name the actual concept in title. Start learning_objectives "
+    "with what the learner should understand about that concept, never an anecdote or experiment. "
+    "Write definition as a short, self-contained scientific definition or governing principle "
+    "that also works as a confident learner's recap. Begin core_explanation with its meaning "
+    "in everyday language. Explain new terms at first use and briefly clarify any necessary "
+    "prerequisites before applications. Make the first item of examples a simple guided example. "
+    "Use at least two short sentences, one per step, ending with why it demonstrates the idea. "
+    "Follow with relationships, conditions and applications "
+    "for learners who know the basics. Never open with a story, analogy, observation, history "
+    "or unexplained equation. Check every claim, analogy, unit and equation against the cited "
+    "pages. Omit unsupported material. Do not promote an example without a foundation to a topic. "
     "Create a small set of meaningful learning units, not one item per heading or subheading. "
     "Merge a definition with its explanation, properties, formulas, examples, applications, "
     "and special cases whenever they teach the same underlying idea. Do not create standalone "
@@ -974,6 +985,7 @@ def build_coverage_report(
     # only a title. Check the actual fields the notes reader can teach from on
     # every approval, including edits made after the original ingestion report.
     from services.notes_formula_values import formula_blocks
+    from services.notes_opening import has_foundation
     current_issues = [issue for issue in issues if issue.get("check") not in {
         "notes_teaching_coverage", "notes_topic_identity", "notes_formula_structure", "notes_mode_coverage",
     }]
@@ -1017,12 +1029,13 @@ def build_coverage_report(
         mistakes = value("common_mistakes")
         for item in mistakes if isinstance(mistakes, list) else []:
             texts.extend(item.values() if isinstance(item, dict) else [item])
-        if not any(isinstance(text, str) and text.strip() for text in texts):
+        if not has_foundation(value("definition"), value("core_explanation"), value("key_points")):
+            has_content = any(isinstance(text, str) and text.strip() for text in texts)
             concept_id = str(value("concept_id") or f"concept_{index+1}")
             missing_teaching.append(concept_id)
             current_issues.append({"severity":"error", "check":"notes_teaching_coverage",
-                "concept_id":concept_id, "issues":["missing_teaching_content"],
-                "message":"This topic has no readable teaching content for Study Lab Notes."})
+                "concept_id":concept_id, "issues":["missing_concept_opening" if has_content else "missing_teaching_content"],
+                "message":"Provide a source-backed definition or principle before examples and applications."})
     if has_note_checks and (missing_note_checks or invalid_note_checks):
         current_issues.append({
             "severity": "error", "check": "notes_mode_coverage",

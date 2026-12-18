@@ -4,23 +4,29 @@
     {
       "page_number": 1,
       "id": "teacher-ch9-unit9-page01",
-      "title": "Why does benzene preserve its ring?",
+      "title": "Delocalisation and stability of benzene",
       "source_section_ids": [
         "unit_ncert_class_11_chemistry_chapter_9_hydrocarbons_ece0f0ec2f"
       ],
       "blocks": [
         {
-          "kind": "example",
-          "text": "An alkene commonly adds reagents across C=C, but benzene usually replaces a ring hydrogen while retaining its carbon framework. A count of three drawn double bonds cannot explain this contrast. Benzene’s actual delocalised electron structure supplies the missing reason.",
-          "level": "essential"
+          "kind": "definition",
+          "level": "essential",
+          "text": "Delocalisation means electrons are spread over more than two atoms. In benzene six π electrons are shared over the ring of six carbon atoms."
         },
         {
           "kind": "explanation",
-          "text": "This combined final unit connects resonance and aromaticity with preparation, electrophilic substitution, directive effects and structure-deduction applications. The central question is how a stable π system responds to a reagent without losing its characteristic stability permanently.",
-          "level": "essential"
+          "level": "foundation",
+          "text": "No single pair of neighbouring carbon atoms permanently owns a particular π pair. The ring has a continuous region of shared electron density above and below its plane."
+        },
+        {
+          "kind": "example",
+          "level": "essential",
+          "text": "Draw the two arrangements of alternating single and double bonds for benzene. Both describe the same ring but neither alone describes its bonding. The actual molecule has six equal carbon–carbon bond lengths."
         }
       ],
-      "transition": "The first clue is the equal bonding around benzene’s planar ring."
+      "transition": "The first clue is the equal bonding around benzene’s planar ring.",
+      "objective": "Explain why the six carbon–carbon bonds in benzene are equivalent."
     },
     {
       "page_number": 2,
@@ -156,12 +162,27 @@
     {
       "page_number": 8,
       "id": "teacher-ch9-unit9-page08",
-      "title": "An existing group directs the next substitution",
+      "title": "Substituent effects in aromatic substitution",
       "source_section_ids": [
         "unit_ncert_class_11_chemistry_chapter_9_hydrocarbons_ece0f0ec2f",
         "unit_ncert_class_11_chemistry_chapter_9_hydrocarbons_92903dca06"
       ],
       "blocks": [
+        {
+          "kind": "definition",
+          "level": "essential",
+          "text": "A substituent is a group attached to the ring. Its directing effect is the preference it creates for substitution at particular ring positions."
+        },
+        {
+          "kind": "explanation",
+          "level": "foundation",
+          "text": "Count the attached group’s position as 1. Positions 2 and 6 are ortho, 3 and 5 are meta, and 4 is para. The preferred positions and the reaction rate are separate effects."
+        },
+        {
+          "kind": "example",
+          "level": "essential",
+          "text": "Take a benzene ring with an –OH group at position 1. The group favours a second substitution next to it or opposite it. These are the ortho and para positions."
+        },
         {
           "kind": "explanation",
           "text": "Electron-donating groups such as –OH, –NH2 and alkyl commonly activate a benzene ring and direct further substitution mainly to ortho/para positions. Strong withdrawing groups such as –NO2, –CN and –CHO generally deactivate the ring and direct meta in the simple comparisons.",
@@ -173,7 +194,8 @@
           "level": "essential"
         }
       ],
-      "transition": "A final structure problem uses alkene cleavage rather than aromatic substitution."
+      "transition": "A final structure problem uses alkene cleavage rather than aromatic substitution.",
+      "objective": "Predict how a group on a benzene ring affects where the next group attaches."
     },
     {
       "page_number": 9,

@@ -2,17 +2,22 @@
   "unit_id": "unit_ncert_class_11_chemistry_chapter_6_equilibrium_b41a0af67a",
   "pages": [
     {
-      "title": "A catalyst changes the route, not the destination",
+      "title": "Catalysts and equilibrium",
       "blocks": [
-        {
-          "kind": "explanation",
-          "level": "essential",
-          "text": " A catalyst can make product appear faster. Does that prove it increases equilibrium yield? A new pathway can speed both directions while preserving their final balance."
-        },
         {
           "kind": "definition",
           "level": "essential",
-          "text": " A catalyst increases the rate of reaching equilibrium without changing K or equilibrium composition at the same conditions. It cannot make a strongly reactant-favoured equilibrium product-favoured."
+          "text": "A catalyst increases the reaction rate by providing another reaction pathway without changing the equilibrium constant at a given temperature."
+        },
+        {
+          "kind": "explanation",
+          "level": "foundation",
+          "text": "The catalyst speeds up both directions of a reversible reaction. It changes the waiting time while leaving the final balance unchanged."
+        },
+        {
+          "kind": "example",
+          "level": "essential",
+          "text": "Start with identical mixtures under the same conditions and add a suitable catalyst to one. The catalysed mixture reaches equilibrium sooner. Both have the same equilibrium composition."
         }
       ],
       "source_section_ids": [
@@ -20,7 +25,8 @@
       ],
       "transition": "Temperature, unlike a catalyst, can alter the final ratio.",
       "id": "chem11-ch06-u05-p01",
-      "page_number": 1
+      "page_number": 1,
+      "objective": "Distinguish how fast equilibrium is reached from the composition at equilibrium."
     },
     {
       "title": "Temperature affects rate and equilibrium differently",

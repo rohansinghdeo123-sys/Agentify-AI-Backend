@@ -4,23 +4,29 @@
     {
       "page_number": 1,
       "id": "teacher-ch8-unit9-page01",
-      "title": "Solve a laboratory problem in the right order",
+      "title": "Purification of organic compounds",
       "source_section_ids": [
         "unit_ncert_class_11_chemistry_chapter_8_organic_chemistry_some_basic_principles_and_techniques_4c54425608"
       ],
       "blocks": [
         {
-          "kind": "example",
-          "text": "A student obtains an impure organic liquid and wants to identify it. A sensible sequence is to purify it, examine composition and then interpret its structure and reactions. A correct reaction name cannot compensate for testing an impure or chemically unprepared sample.",
-          "level": "essential"
+          "kind": "definition",
+          "level": "essential",
+          "text": "Purification separates a desired substance from impurities by using differences in physical properties such as solubility or boiling point."
         },
         {
           "kind": "explanation",
-          "text": "This application unit revisits the chapter through decisions: which physical contrast separates a mixture, which chemical conversion makes an element detectable, and which electron change explains a reaction. Each question requires a reason rather than a memorised method name.",
-          "level": "essential"
+          "level": "foundation",
+          "text": "Solubility tells us how much can dissolve at a given temperature. If two substances dissolve differently, one can sometimes be recovered while the other stays dissolved."
+        },
+        {
+          "kind": "example",
+          "level": "essential",
+          "text": "Dissolve an impure solid in a suitable hot solvent. On cooling, the desired compound becomes much less soluble and forms crystals. If the impurities stay dissolved, filtering collects a purer solid."
         }
       ],
-      "transition": "Start with the physical contrast that would purify a solid."
+      "transition": "Start with the physical contrast that would purify a solid.",
+      "objective": "Choose a separation method by comparing the properties of a compound and its impurities."
     },
     {
       "page_number": 2,

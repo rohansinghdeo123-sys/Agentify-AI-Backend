@@ -2,12 +2,22 @@
   "unit_id": "unit_ncert_class_11_chemistry_chapter_5_thermodynamics_b0c3239b69",
   "pages": [
     {
-      "title": "The way a gas expands changes its work",
+      "title": "Pressure–volume work",
       "blocks": [
         {
-          "kind": "explanation",
+          "kind": "definition",
           "level": "essential",
-          "text": " Imagine letting a piston move against a fixed weight, then letting it move through many tiny pressure adjustments. The initial and final volumes may match, but the external resistance along the way differs. Work must therefore account for the path."
+          "text": "Pressure–volume work is energy transferred when a system expands or contracts against an external pressure."
+        },
+        {
+          "kind": "explanation",
+          "level": "foundation",
+          "text": "Pressure is force per unit area. As a gas expands it can push a piston outwards. The greater the opposing pressure for the same volume change, the more work the gas does."
+        },
+        {
+          "kind": "example",
+          "level": "essential",
+          "text": "Let a gas lift a weighted piston. The piston moves because the expanding gas pushes it. With a larger constant load and the same rise, the gas transfers more energy as work."
         },
         {
           "kind": "formula",
@@ -20,7 +30,8 @@
       ],
       "transition": "One special path stays extremely close to mechanical balance throughout.",
       "id": "chem11-ch05-u03-p01",
-      "page_number": 1
+      "page_number": 1,
+      "objective": "Explain how the pressure opposing expansion affects the work a gas does."
     },
     {
       "title": "Reversible is an ideal limiting path",
@@ -127,7 +138,7 @@
       "page_number": 5
     },
     {
-      "title": "Amount-dependent properties and heat capacity",
+      "title": "Extensive and intensive properties",
       "blocks": [
         {
           "kind": "definition",
@@ -135,14 +146,19 @@
           "text": " Extensive properties depend on sample amount, such as U, H, volume and heat capacity C. Intensive properties do not scale with amount, such as temperature, pressure and density. Molar and specific heat capacities are also intensive."
         },
         {
-          "kind": "formula",
-          "level": "essential",
-          "text": " q = CΔT = mcΔT = nC(m)ΔT when heat capacity is approximately constant over the range. C has units J K⁻¹; specific heat c has J g⁻¹ K⁻¹ if mass m is in g; molar heat capacity C(m) has J mol⁻¹ K⁻¹."
+          "kind": "explanation",
+          "level": "foundation",
+          "text": "Compare half a sample with the original at the same conditions. A property that halves with the amount is extensive. A property that stays the same is intensive."
         },
         {
           "kind": "example",
           "level": "essential",
-          "text": " Splitting a uniform cup of water into equal halves halves its total heat capacity, but leaves the specific heat and temperature unchanged."
+          "text": "Divide a uniform sample of water into two equal parts. Each part has half the original heat capacity but the same temperature. Heat capacity is extensive and temperature is intensive."
+        },
+        {
+          "kind": "formula",
+          "level": "essential",
+          "text": " q = CΔT = mcΔT = nC(m)ΔT when heat capacity is approximately constant over the range. C has units J K⁻¹; specific heat c has J g⁻¹ K⁻¹ if mass m is in g; molar heat capacity C(m) has J mol⁻¹ K⁻¹."
         }
       ],
       "source_section_ids": [
@@ -150,7 +166,8 @@
       ],
       "transition": "Heating at constant pressure requires more energy than at constant volume for an ideal gas.",
       "id": "chem11-ch05-u03-p06",
-      "page_number": 6
+      "page_number": 6,
+      "objective": "Predict which properties change when a uniform sample is divided."
     },
     {
       "title": "Why the two ideal-gas heat capacities differ",

@@ -3,17 +3,22 @@
   "title": "Hybridisation in Simple Molecules and Hydrocarbons",
   "pages": [
     {
-      "title": "Use orbital direction to explain a molecular shape",
+      "title": "Hybridisation and bond directions",
       "blocks": [
         {
-          "kind": "explanation",
-          "text": "A straight BeCl₂ molecule, flat BF₃ and tetrahedral CH₄ require different arrangements of bonding orbitals. Hybridisation provides directed combinations of orbitals suitable for these patterns.",
-          "level": "essential"
+          "kind": "definition",
+          "level": "essential",
+          "text": "Hybridisation is the mixing of atomic orbitals of comparable energy on one atom to form new orbitals called hybrid orbitals."
         },
         {
           "kind": "explanation",
-          "text": "Begin with the number of electron domains and the bonding requirements. A hybridisation label should explain a known pattern, not replace electron counting or become a magic shape rule.",
-          "level": "essential"
+          "level": "foundation",
+          "text": "The new orbitals point in particular directions. The number of orbitals is conserved, so combining two orbitals gives two new ones."
+        },
+        {
+          "kind": "example",
+          "level": "essential",
+          "text": "Combine one s and one p orbital to form two sp hybrid orbitals. They point in opposite directions. This describes the two straight-line bonds of gaseous monomeric BeCl₂."
         }
       ],
       "page_number": 1,
@@ -21,7 +26,8 @@
       "source_section_ids": [
         "unit_ncert_class_11_chemistry_chapter_4_chemical_bonding_and_molecular_structure_52587b0f4f"
       ],
-      "transition": "Check what orbital mixing changes and what it conserves."
+      "transition": "Check what orbital mixing changes and what it conserves.",
+      "objective": "Relate the mixing of atomic orbitals to the directions of bonds."
     },
     {
       "title": "Understand the mixing conditions",

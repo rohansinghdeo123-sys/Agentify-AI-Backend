@@ -4,23 +4,29 @@
     {
       "page_number": 1,
       "id": "teacher-ch9-unit8-page01",
-      "title": "Follow the triple bond one addition at a time",
+      "title": "Addition reactions of alkynes",
       "source_section_ids": [
         "unit_ncert_class_11_chemistry_chapter_9_hydrocarbons_01a8f9ca57"
       ],
       "blocks": [
         {
-          "kind": "example",
-          "text": "Adding one molecule of H2 to an alkyne does not automatically give the same product as adding two. The number of reagent equivalents and the catalyst decide whether unsaturation remains. Product prediction begins by counting the π bonds available to react.",
-          "level": "essential"
+          "kind": "definition",
+          "level": "essential",
+          "text": "An addition reaction joins atoms or groups to the carbons of a multiple bond while reducing its bond order."
         },
         {
           "kind": "explanation",
-          "text": "We examine alkyne hydrogenation, halogen and hydrogen-halide additions, hydration and ethyne polymerisation. The final pages introduce benzene’s names and the evidence that its structure requires more than a simple alternating-bond drawing.",
-          "level": "essential"
+          "level": "foundation",
+          "text": "A triple bond has one sigma bond and two pi (π) bonds. The two π bonds allow addition to proceed in two stages under suitable conditions."
+        },
+        {
+          "kind": "example",
+          "level": "essential",
+          "text": "Start with ethyne, C₂H₂. Adding one molecule of H₂ gives ethene, C₂H₄, with a double bond. Adding another gives ethane, C₂H₆, with a single bond."
         }
       ],
-      "transition": "Begin by counting how much hydrogen removes one or both π bonds."
+      "transition": "Begin by counting how much hydrogen removes one or both π bonds.",
+      "objective": "Track the change in bond order at each stage of hydrogen addition."
     },
     {
       "page_number": 2,

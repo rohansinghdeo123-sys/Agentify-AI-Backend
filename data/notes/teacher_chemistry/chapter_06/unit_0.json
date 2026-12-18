@@ -2,17 +2,22 @@
   "unit_id": "unit_ncert_class_11_chemistry_chapter_6_equilibrium_065da76778",
   "pages": [
     {
-      "title": "A bottle can look still while molecules move",
+      "title": "Dynamic equilibrium",
       "blocks": [
-        {
-          "kind": "explanation",
-          "level": "essential",
-          "text": " Water in a closed bottle eventually maintains a steady liquid level. Has evaporation stopped? Molecules still leave the liquid, while others return from the vapour. An unchanging appearance can hide two continuing processes."
-        },
         {
           "kind": "definition",
           "level": "essential",
-          "text": " Dynamic equilibrium means opposing processes occur at equal rates, giving no net macroscopic change under fixed conditions. Dynamic means microscopic activity continues."
+          "text": "Dynamic equilibrium is a state in which opposing processes occur at equal rates, so measurable properties remain constant under fixed conditions."
+        },
+        {
+          "kind": "explanation",
+          "level": "foundation",
+          "text": "A rate tells us how much changes per unit time. Equal rates mean that each process reverses as much change as the other produces."
+        },
+        {
+          "kind": "example",
+          "level": "essential",
+          "text": "In a closed bottle at constant temperature, some liquid water evaporates and some vapour condenses. Eventually equal numbers of molecules leave and return in a given time on average. The liquid level then stays steady."
         }
       ],
       "source_section_ids": [
@@ -20,7 +25,8 @@
       ],
       "transition": "Watch the returning process develop above a liquid.",
       "id": "chem11-ch06-u01-p01",
-      "page_number": 1
+      "page_number": 1,
+      "objective": "Explain how opposing processes can continue without a visible change."
     },
     {
       "title": "Evaporation meets condensation",

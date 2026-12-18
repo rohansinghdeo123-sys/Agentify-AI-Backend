@@ -4,23 +4,29 @@
     {
       "page_number": 1,
       "id": "teacher-ch8-unit5-page01",
-      "title": "Why can the same bond respond differently?",
+      "title": "The electromeric effect",
       "source_section_ids": [
         "unit_ncert_class_11_chemistry_chapter_8_organic_chemistry_some_basic_principles_and_techniques_235995632e"
       ],
       "blocks": [
         {
-          "kind": "example",
-          "text": "A multiple bond has electrons that can respond to an approaching reagent, while an alkyl group can help stabilise a neighbouring electron-deficient centre. We need to distinguish these effects before turning to a separate practical question: how to isolate a pure organic product.",
-          "level": "essential"
+          "kind": "definition",
+          "level": "essential",
+          "text": "The electromeric effect is the temporary complete transfer of a pair of π electrons to one of the atoms of a multiple bond under the influence of an attacking reagent."
         },
         {
           "kind": "explanation",
-          "text": "This unit follows the mapped NCERT sequence: the electromeric effect, hyperconjugation and then basic purification methods. Electron effects explain reactivity; purification exploits measurable physical differences such as solubility and boiling point. Neither requires memorising an unexplained list of names.",
-          "level": "essential"
+          "level": "foundation",
+          "text": "A double bond contains one sigma bond and one pi (π) bond. The pi electrons are more exposed, so an approaching particle can affect them strongly."
+        },
+        {
+          "kind": "example",
+          "level": "essential",
+          "text": "Consider a carbon–oxygen double bond approached by an electron-pair donor. As the donor bonds to carbon, the π pair moves to oxygen. Oxygen receives both electrons of that pair."
         }
       ],
-      "transition": "First examine the temporary π-electron response to a reagent."
+      "transition": "First examine the temporary π-electron response to a reagent.",
+      "objective": "Explain how an approaching reagent can change the distribution of a shared electron pair."
     },
     {
       "page_number": 2,

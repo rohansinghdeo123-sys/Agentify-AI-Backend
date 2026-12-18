@@ -2,17 +2,22 @@
   "unit_id": "unit_ncert_class_11_chemistry_chapter_6_equilibrium_3ce2e05aac",
   "pages": [
     {
-      "title": "Acid–base behaviour can occur without a proton",
+      "title": "Lewis acids and bases",
       "blocks": [
-        {
-          "kind": "explanation",
-          "level": "essential",
-          "text": " BF₃ and NH₃ can combine even though no proton is transferred. A broader acid–base idea follows an electron pair instead. This describes a bond-forming interaction beyond the proton-transfer definition."
-        },
         {
           "kind": "definition",
           "level": "essential",
-          "text": " A Lewis acid accepts an electron pair; a Lewis base donates an electron pair. The donated pair is used in forming a bond, rather than transferred as two separate redox electrons."
+          "text": "A Lewis acid accepts an electron pair and a Lewis base donates an electron pair to form a bond."
+        },
+        {
+          "kind": "explanation",
+          "level": "foundation",
+          "text": "A lone pair is a pair of electrons on one atom that is available for bonding. The donor supplies both electrons of the new shared pair."
+        },
+        {
+          "kind": "example",
+          "level": "essential",
+          "text": "Nitrogen in NH₃ has a lone pair and boron in BF₃ can accept it. Nitrogen supplies the pair to form a bond with boron. NH₃ is the Lewis base and BF₃ is the Lewis acid."
         }
       ],
       "source_section_ids": [
@@ -20,7 +25,8 @@
       ],
       "transition": "Identify the electron-pair donor and acceptor in a concrete example.",
       "id": "chem11-ch06-u06-p01",
-      "page_number": 1
+      "page_number": 1,
+      "objective": "Identify which particle supplies an electron pair and which accepts it."
     },
     {
       "title": "The BF₃–NH₃ adduct",

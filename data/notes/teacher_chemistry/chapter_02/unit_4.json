@@ -3,17 +3,22 @@
   "title": "From Orbits to Quantum Mechanics",
   "pages": [
     {
-      "title": "Can matter behave like a wave?",
+      "title": "Wave behaviour of matter",
       "blocks": [
         {
-          "kind": "explanation",
-          "text": "Light diffracts like a wave but exchanges energy as photons. De Broglie asked the reverse question: could material particles, including electrons, also have an associated wavelength?",
-          "level": "essential"
+          "kind": "definition",
+          "level": "essential",
+          "text": "Wave–particle duality means that matter can show both particle behaviour and wave behaviour."
         },
         {
           "kind": "explanation",
-          "text": "If an electron has wave behaviour, a tiny planet-like ball following an exact path cannot be its complete description. Experiments must decide whether the new idea works.",
-          "level": "essential"
+          "level": "foundation",
+          "text": "An electron can be detected at a single place. Where many electrons arrive can still form a pattern characteristic of waves."
+        },
+        {
+          "kind": "example",
+          "level": "essential",
+          "text": "Direct electrons at a crystal. The scattered electrons build up a diffraction pattern, with more arrivals in some directions than others. This pattern is evidence of wave behaviour."
         }
       ],
       "page_number": 1,
@@ -21,11 +26,27 @@
       "source_section_ids": [
         "2.5"
       ],
-      "transition": "Reverse the light-wave question and relate a material particle to momentum."
+      "transition": "Reverse the light-wave question and relate a material particle to momentum.",
+      "objective": "Explain what it means for a moving electron to have a wavelength."
     },
     {
-      "title": "Associate wavelength with momentum",
+      "title": "The de Broglie wavelength",
       "blocks": [
+        {
+          "kind": "definition",
+          "level": "essential",
+          "text": "The de Broglie wavelength is the wavelength associated with a moving particle. It is inversely proportional to the magnitude of its momentum."
+        },
+        {
+          "kind": "explanation",
+          "level": "foundation",
+          "text": "For ordinary low speeds, momentum is mass times velocity. Doubling its magnitude halves the wavelength."
+        },
+        {
+          "kind": "example",
+          "level": "essential",
+          "text": "Compare two electrons moving at different low speeds. The faster electron has more momentum because the masses are equal. Its associated wavelength is therefore shorter."
+        },
         {
           "kind": "formula",
           "text": "De Broglie proposed λ=h/p. For a non-relativistic particle, momentum p=mv, giving λ=h/(mv). Use λ in metres, h in J s, mass in kg and speed in m s⁻¹.",
@@ -47,7 +68,8 @@
       "source_section_ids": [
         "2.5.1"
       ],
-      "transition": "Apply the relation to an electron on an atomic length scale."
+      "transition": "Apply the relation to an electron on an atomic length scale.",
+      "objective": "Predict how the wavelength of a particle changes with its momentum."
     },
     {
       "title": "Calculate an electron wavelength",
@@ -102,8 +124,23 @@
       "transition": "The wavelength comparison exposes a deeper problem with exact trajectories."
     },
     {
-      "title": "An exact trajectory asks for too much",
+      "title": "Heisenberg’s uncertainty principle",
       "blocks": [
+        {
+          "kind": "definition",
+          "level": "essential",
+          "text": "Heisenberg’s uncertainty principle sets a lower limit on the product of the uncertainties in position and momentum along the same direction."
+        },
+        {
+          "kind": "explanation",
+          "level": "foundation",
+          "text": "Uncertainty here is the spread of possible results for identically prepared particles. Narrowing the position spread forces a larger minimum spread in momentum."
+        },
+        {
+          "kind": "example",
+          "level": "essential",
+          "text": "Prepare an electron so that its position along one axis is confined to a very narrow range. Its momentum along that axis must then have a minimum spread. A path requiring both exact position and exact momentum cannot be assigned."
+        },
         {
           "kind": "explanation",
           "text": "A classical trajectory requires simultaneously exact position and momentum. Heisenberg’s uncertainty principle says these cannot both be specified with arbitrary precision for a microscopic particle.",
@@ -125,7 +162,8 @@
       "source_section_ids": [
         "2.5.2"
       ],
-      "transition": "Write the quantitative restriction on simultaneous precision."
+      "transition": "Write the quantitative restriction on simultaneous precision.",
+      "objective": "Explain why position and momentum cannot both be perfectly sharp."
     },
     {
       "title": "State the uncertainty relation",

@@ -3,17 +3,22 @@
   "title": "Element Names, Electron Configurations and Blocks",
   "pages": [
     {
-      "title": "Find an element without memorising its address",
+      "title": "Systematic names and atomic numbers",
       "blocks": [
         {
-          "kind": "explanation",
-          "text": "If we know an element’s atomic number, we can write its electron configuration and infer its place in the table. The location is connected to structure rather than being an arbitrary address.",
-          "level": "essential"
+          "kind": "definition",
+          "level": "essential",
+          "text": "IUPAC systematic nomenclature provides a temporary name for a newly discovered element from the digits of its atomic number until a permanent name is approved."
         },
         {
           "kind": "explanation",
-          "text": "For newly studied very heavy elements, a systematic naming scheme also allows unambiguous discussion before a permanent name is approved.",
-          "level": "essential"
+          "level": "foundation",
+          "text": "Nomenclature means a set of naming rules. Each digit has a short word part, called a root. The roots are read in order."
+        },
+        {
+          "kind": "example",
+          "level": "essential",
+          "text": "For atomic number 120, read the digits 1, 2 and 0. Their roots are un, bi and nil. Joining them with the ending -ium gives unbinilium."
         }
       ],
       "page_number": 1,
@@ -21,7 +26,8 @@
       "source_section_ids": [
         "unit_ncert_class_11_chemistry_chapter_3_classification_of_elements_and_periodicity_in_properties_4a269efe31"
       ],
-      "transition": "Start with the naming code used when a permanent name is unavailable."
+      "transition": "Start with the naming code used when a permanent name is unavailable.",
+      "objective": "Read an element’s temporary systematic name from its atomic number."
     },
     {
       "title": "Build a temporary systematic name",
@@ -92,8 +98,23 @@
       "transition": "The last subshell filled identifies the first two main blocks."
     },
     {
-      "title": "Identify the s and p blocks",
+      "title": "Periodic table blocks",
       "blocks": [
+        {
+          "kind": "definition",
+          "level": "essential",
+          "text": "The s, p, d and f blocks classify elements according to the type of subshell being filled in a series."
+        },
+        {
+          "kind": "explanation",
+          "level": "foundation",
+          "text": "A subshell groups orbitals of the same type within a shell. The letter identifies which type is receiving electrons."
+        },
+        {
+          "kind": "example",
+          "level": "essential",
+          "text": "Read sodium’s outer configuration, 3s¹. The last electron occupies an s subshell. Sodium therefore belongs to the s block."
+        },
         {
           "kind": "explanation",
           "text": "The block names indicate the subshell receiving the differentiating electron. The s block has outer configurations ns¹ or ns² and mainly comprises groups 1 and 2. The p block generally has ns²np¹ to ns²np⁶, groups 13–18.",
@@ -110,7 +131,8 @@
       "source_section_ids": [
         "unit_ncert_class_11_chemistry_chapter_3_classification_of_elements_and_periodicity_in_properties_eb511aa13e"
       ],
-      "transition": "Use the outer-electron pattern to distinguish main-group columns."
+      "transition": "Use the outer-electron pattern to distinguish main-group columns.",
+      "objective": "Identify which subshell determines the block of an element."
     },
     {
       "title": "Connect main-group configurations with groups",

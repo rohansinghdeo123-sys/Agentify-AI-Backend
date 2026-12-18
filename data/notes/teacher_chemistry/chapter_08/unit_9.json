@@ -4,23 +4,29 @@
     {
       "page_number": 1,
       "id": "teacher-ch8-unit10-page01",
-      "title": "An organic analysis case file",
+      "title": "Element detection by sodium fusion",
       "source_section_ids": [
         "unit_ncert_class_11_chemistry_chapter_8_organic_chemistry_some_basic_principles_and_techniques_6e37b8a0f0"
       ],
       "blocks": [
         {
-          "kind": "example",
-          "text": "Imagine receiving an unknown organic sample with three tasks: detect heteroatoms, calculate elemental percentages and explain a simple reaction. You should not use one observation as the answer to all three. Each task calls for its own evidence and chemical reasoning.",
-          "level": "essential"
+          "kind": "definition",
+          "level": "essential",
+          "text": "Sodium fusion converts covalently bound elements such as nitrogen, sulfur and halogens in organic compounds into ionic compounds for detection."
         },
         {
           "kind": "explanation",
-          "text": "This final application unit integrates sodium-fusion evidence, gravimetric and combustion calculations, nitrogen estimation, local hybridisation and reaction classification. Worked cases use stated data and assumptions so that the result can be checked rather than guessed.",
-          "level": "essential"
+          "level": "foundation",
+          "text": "In a covalent bond atoms share electrons. Many tests require charged particles, called ions, in water. Conversion makes those ions available for testing."
+        },
+        {
+          "kind": "example",
+          "level": "essential",
+          "text": "Consider chlorine bonded to carbon in an organic sample. Sodium fusion converts the chlorine to sodium chloride. Its aqueous extract supplies chloride ions that can be tested separately."
         }
       ],
-      "transition": "First make covalently bound heteroatoms accessible to ionic tests."
+      "transition": "First make covalently bound heteroatoms accessible to ionic tests.",
+      "objective": "Explain why some elements in organic compounds need conversion before testing."
     },
     {
       "page_number": 2,

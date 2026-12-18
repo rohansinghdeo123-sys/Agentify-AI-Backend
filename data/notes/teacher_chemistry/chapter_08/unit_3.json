@@ -4,23 +4,29 @@
     {
       "page_number": 1,
       "id": "teacher-ch8-unit4-page01",
-      "title": "Where will a reaction begin?",
+      "title": "Nucleophiles and electrophiles",
       "source_section_ids": [
         "unit_ncert_class_11_chemistry_chapter_8_organic_chemistry_some_basic_principles_and_techniques_42ad8d2759"
       ],
       "blocks": [
         {
-          "kind": "example",
-          "text": "An organic molecule can contain electron-rich and electron-poor regions even when its total charge is zero. A reagent often reacts at one particular atom rather than anywhere on the skeleton. Following electron density helps us predict this first encounter.",
-          "level": "essential"
+          "kind": "definition",
+          "level": "essential",
+          "text": "A nucleophile donates an electron pair to form a bond. An electrophile accepts an electron pair to form a bond."
         },
         {
           "kind": "explanation",
-          "text": "Electron-pair donation and acceptance provide a useful language for polar reactions. We then distinguish three ideas: local bond polarity, its transmission through σ bonds, and delocalisation through adjacent p orbitals. These describe different ways in which structure controls reactivity.",
-          "level": "essential"
+          "level": "foundation",
+          "text": "A site with available electrons can form a bond with a site that lacks electrons. The pair moves from the donor towards the acceptor."
+        },
+        {
+          "kind": "example",
+          "level": "essential",
+          "text": "The hydroxide ion OH⁻ has an available pair of electrons on oxygen.\nA hydrogen ion H⁺ can accept that pair.\nA new O–H bond forms, giving water."
         }
       ],
-      "transition": "Begin with the species that can supply an electron pair."
+      "transition": "Begin with the species that can supply an electron pair.",
+      "objective": "Identify the electron-pair donor and acceptor in a polar reaction."
     },
     {
       "page_number": 2,

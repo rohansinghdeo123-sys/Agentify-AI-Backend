@@ -2,17 +2,22 @@
   "unit_id": "unit_ncert_class_11_chemistry_chapter_6_equilibrium_78a4940e9f",
   "pages": [
     {
-      "title": "Why acid strength follows more than one trend",
+      "title": "Acid strength",
       "blocks": [
         {
-          "kind": "explanation",
+          "kind": "definition",
           "level": "essential",
-          "text": " Hydrogen fluoride has a very polar bond, yet hydroiodic acid is stronger in water. A proton must both be attracted away and overcome its original bond. Bond polarity alone cannot explain every acid-strength trend."
+          "text": "Acid strength describes how readily an acid donates a proton to a base in a given medium."
         },
         {
           "kind": "explanation",
+          "level": "foundation",
+          "text": "A proton is a hydrogen ion, H⁺. When an acid transfers it to water, hydronium forms. How tightly the acid holds the hydrogen helps determine how far this happens."
+        },
+        {
+          "kind": "example",
           "level": "essential",
-          "text": " Along a group, increasing atomic size often weakens the H–A bond and favours ionisation. Across a period, increasing electronegativity can increase H–A polarity. Compare like families rather than applying one trend indiscriminately."
+          "text": "Compare HF and HI in water. The H–I bond is weaker than the H–F bond, so it is easier to break. HI transfers a proton to water much more readily than HF."
         }
       ],
       "source_section_ids": [
@@ -20,7 +25,8 @@
       ],
       "transition": "Connect those trends to proton removal and conjugate stability.",
       "id": "chem11-ch06-u08-p01",
-      "page_number": 1
+      "page_number": 1,
+      "objective": "Explain how the ease of releasing a proton affects acid strength in water."
     },
     {
       "title": "Bond strength and successive proton loss",

@@ -2,17 +2,22 @@
   "unit_id": "unit_ncert_class_11_chemistry_chapter_7_redox_reactions_f6f12e63b0",
   "pages": [
     {
-      "title": "Not every metal releases hydrogen equally",
+      "title": "Displacement of hydrogen",
       "blocks": [
         {
-          "kind": "explanation",
+          "kind": "definition",
           "level": "essential",
-          "text": " Some metals react vigorously with water while others need steam or acid. Others do not release hydrogen from ordinary non-oxidising acids. This reflects different tendencies to supply electrons, not merely different appearances."
+          "text": "Hydrogen displacement is a redox reaction in which a metal is oxidised and hydrogen in water or an acid is reduced to hydrogen gas."
         },
         {
           "kind": "explanation",
+          "level": "foundation",
+          "text": "The metal supplies electrons. Hydrogen gains them and forms H₂ molecules. Whether the reaction proceeds depends on the metal and the conditions."
+        },
+        {
+          "kind": "example",
           "level": "essential",
-          "text": " In a hydrogen-displacement reaction, the metal is oxidised and hydrogen is reduced. Reaction conditions and surface effects also influence the observed rate."
+          "text": "Consider zinc reacting with dilute hydrochloric acid. Each zinc atom gives up two electrons to become Zn²⁺. Two hydrogen ions gain those electrons and form one H₂ molecule."
         }
       ],
       "source_section_ids": [
@@ -21,20 +26,17 @@
       "transition": "Write a water reaction with the correct electron and atom account.",
       "id": "chem11-ch07-u03-p01",
       "page_number": 1,
-      "objectives": {
-        "new_to_it": "Identify where the electrons go when a metal displaces hydrogen or a halogen displaces a halide.",
-        "know_the_basics": "Use relative electron-transfer tendencies and the stated conditions to predict displacement.",
-        "mostly_confident": "Use the reaction conditions and accessible oxidation states to test exceptions."
-      },
       "practice": [
         {
           "question": "Which species supplies electrons in a metal reaction that releases hydrogen?",
           "difficulty": "foundation",
           "evidence": [
-            1
+            0,
+            2
           ]
         }
-      ]
+      ],
+      "objective": "Identify the electron donor when a metal releases hydrogen from an acid."
     },
     {
       "title": "Active metals displace hydrogen from water",

@@ -4,23 +4,29 @@
     {
       "page_number": 1,
       "id": "teacher-ch8-unit2-page01",
-      "title": "How can one name identify one structure?",
+      "title": "Classification and naming of organic compounds",
       "source_section_ids": [
         "unit_ncert_class_11_chemistry_chapter_8_organic_chemistry_some_basic_principles_and_techniques_4edb490c10"
       ],
       "blocks": [
         {
-          "kind": "example",
-          "text": "A label such as “alcohol” does not identify a particular bottle: methanol and ethanol are different compounds. A systematic name should let another chemist reconstruct the same arrangement of atoms. We first recognise the carbon skeleton and then identify the chemically important groups.",
-          "level": "essential"
+          "kind": "definition",
+          "level": "essential",
+          "text": "Organic compounds can be classified by their carbon framework and functional groups. A functional group is an atom or group that gives a compound characteristic reactions."
         },
         {
           "kind": "explanation",
-          "text": "IUPAC nomenclature is a rule-based naming system. The parent name describes the selected main skeleton, locants are numbers locating features, prefixes name substituents, and a suffix identifies the principal functional group. Each part contributes structural information.",
-          "level": "essential"
+          "level": "foundation",
+          "text": "The framework shows how the carbon atoms are connected. A systematic name describes the main framework and identifies the groups attached to it."
+        },
+        {
+          "kind": "example",
+          "level": "essential",
+          "text": "In CH₃CH₂OH two carbon atoms form an open chain. The –OH group attached to the chain makes this an alcohol. The two-carbon chain and alcohol group give the name ethanol."
         }
       ],
-      "transition": "First identify whether the skeleton is a chain, a ring or a heterocycle."
+      "transition": "First identify whether the skeleton is a chain, a ring or a heterocycle.",
+      "objective": "Use the carbon framework to begin identifying an organic compound."
     },
     {
       "page_number": 2,

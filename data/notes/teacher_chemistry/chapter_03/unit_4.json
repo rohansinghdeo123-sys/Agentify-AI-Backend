@@ -3,17 +3,22 @@
   "title": "Electronegativity and Bond Character",
   "pages": [
     {
-      "title": "Which atom pulls a shared pair more strongly?",
+      "title": "Electronegativity",
       "blocks": [
         {
-          "kind": "explanation",
-          "text": "In H₂, identical atoms share a bonding pair equally. In HCl, the two atoms do not attract that pair equally. We need a way to compare attraction inside a chemical bond.",
-          "level": "essential"
+          "kind": "definition",
+          "level": "essential",
+          "text": "Electronegativity is the tendency of an atom in a molecule to attract the shared pair of electrons towards itself."
         },
         {
           "kind": "explanation",
-          "text": "Electronegativity addresses this bonded situation. It should not be confused with the energy change when an isolated gaseous atom gains an electron.",
-          "level": "essential"
+          "level": "foundation",
+          "text": "A covalent bond contains shared electrons. If one atom attracts the pair more strongly, the electrons spend more time near that atom."
+        },
+        {
+          "kind": "example",
+          "level": "essential",
+          "text": "In H₂ the atoms attract the shared pair equally. In HCl, chlorine attracts the pair more strongly than hydrogen. The chlorine end therefore has a partial negative charge."
         }
       ],
       "page_number": 1,
@@ -21,7 +26,8 @@
       "source_section_ids": [
         "unit_ncert_class_11_chemistry_chapter_3_classification_of_elements_and_periodicity_in_properties_975425172f"
       ],
-      "transition": "Give the shared-pair attraction a clear definition."
+      "transition": "Give the shared-pair attraction a clear definition.",
+      "objective": "Predict how two bonded atoms share electrons."
     },
     {
       "title": "Define electronegativity in context",

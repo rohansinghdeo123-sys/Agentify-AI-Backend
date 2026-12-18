@@ -4,23 +4,29 @@
     {
       "page_number": 1,
       "id": "teacher-ch8-unit1-page01",
-      "title": "Why does carbon appear everywhere?",
+      "title": "Organic chemistry and carbon bonding",
       "source_section_ids": [
         "unit_ncert_class_11_chemistry_chapter_8_organic_chemistry_some_basic_principles_and_techniques_51580ba567"
       ],
       "blocks": [
         {
-          "kind": "example",
-          "text": "A cotton shirt, cooking oil and a medicine look unrelated, yet their compounds contain carbon. Organic chemistry gives us a common way to understand such substances through their bonding and structures, rather than memorising every material separately.",
-          "level": "essential"
+          "kind": "definition",
+          "level": "essential",
+          "text": "Organic chemistry studies carbon compounds, especially hydrocarbons and their derivatives. Hydrocarbons contain only carbon and hydrogen."
         },
         {
-          "kind": "definition",
-          "text": "Organic chemistry mainly studies carbon compounds. Carbon can bond to itself, forming chains and rings, and to atoms such as hydrogen, oxygen and nitrogen. This self-linking ability is catenation. Some simple carbon compounds, such as carbon oxides and carbonates, are conventionally studied in inorganic chemistry.",
-          "level": "essential"
+          "kind": "explanation",
+          "level": "foundation",
+          "text": "Carbon can form four covalent bonds, which involve sharing electrons. It can also bond to other carbon atoms, making chains and rings."
+        },
+        {
+          "kind": "example",
+          "level": "essential",
+          "text": "In methane, carbon shares a pair of electrons with each of four hydrogen atoms. In ethane, two carbon atoms share one pair with each other. Each can still bond to three hydrogen atoms, giving C₂H₆."
         }
       ],
-      "transition": "Carbon’s versatility begins with the way it shares its four outer electrons."
+      "transition": "Carbon’s versatility begins with the way it shares its four outer electrons.",
+      "objective": "Explain how carbon forms so many different compounds."
     },
     {
       "page_number": 2,
